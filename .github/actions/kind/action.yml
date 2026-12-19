@@ -1,5 +1,5 @@
 name: Verify CloudDeploy on kind
-description: Verify rollouts, rollback, scaling, monitoring and incident recovery in kind
+description: Verify rollouts, scaling, monitoring, incident recovery and PostgreSQL backups in kind
 runs:
   using: composite
   steps:
@@ -93,6 +93,14 @@ runs:
         set -euo pipefail
         export KUBECONFIG="$GITHUB_WORKSPACE/.local/kubeconfig"
         python3 -m scripts.kind_postgres
+    - name: Back up PostgreSQL, rehearse restoration, simulate data loss and verify recovery
+      shell: bash
+      env:
+        KIND_CLUSTER_UID: ${{ steps.cluster.outputs.cluster_uid }}
+      run: |
+        set -euo pipefail
+        export KUBECONFIG="$GITHUB_WORKSPACE/.local/kubeconfig"
+        python3 -m scripts.kind_backup
     - name: Show rollout diagnostics
       if: failure() && steps.cluster.outputs.owned == 'true'
       shell: bash
@@ -156,5 +164,16 @@ runs:
       with:
         name: kind-postgres-incidents
         path: reports/runs/postgres/
+        if-no-files-found: error
+        retention-days: 7
+    - name: Save PostgreSQL recovery measurements
+      if: always() && hashFiles('reports/runs/backup/recovery.json') != ''
+      uses: actions/upload-artifact@v4
+      with:
+        name: kind-postgres-recovery
+        path: |
+          reports/runs/backup/recovery.json
+          reports/runs/backup/recovery.md
+          reports/runs/backup/timeline.csv
         if-no-files-found: error
         retention-days: 7
