@@ -1,5 +1,20 @@
 # Keep two serving pods while the extra rollout pod starts or fails readiness.
 replicas: 2
+# Only the disposable CI database archives WAL. The archive dies with its PVC.
+ciPostgresArgs:
+  - postgres
+  - -c
+  - wal_level=replica
+  - -c
+  - track_commit_timestamp=on
+  - -c
+  - archive_mode=on
+  - -c
+  - >-
+    archive_command=d=/var/lib/postgresql/data/wal-archive;
+    umask 077 && mkdir -p "$d" &&
+    if test -f "$d/%f"; then cmp -s "%p" "$d/%f";
+    else cp "%p" "$d/%f.partial" && mv "$d/%f.partial" "$d/%f"; fi
 autoscaling:
   enabled: false
   min: 2

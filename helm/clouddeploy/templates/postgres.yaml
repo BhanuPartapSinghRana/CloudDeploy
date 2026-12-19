@@ -32,6 +32,9 @@ spec:
       containers:
         - name: postgres
           image: postgres:16-alpine
+          {{- with .Values.ciPostgresArgs }}
+          args: {{- toYaml . | nindent 12 }}
+          {{- end }}
           securityContext:
             allowPrivilegeEscalation: false
             capabilities: {drop: ["ALL"]}

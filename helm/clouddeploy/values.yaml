@@ -20,5 +20,6 @@ ingress:
   host: ""
   tlsSecret: ""
 localDatabase: false
+ciPostgresArgs: []
 monitoring: false
 readinessPath: /readyz

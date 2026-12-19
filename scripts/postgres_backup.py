@@ -57,7 +57,11 @@ def sql(statement, database=PRIMARY):
 
 
 def capture(database=PRIMARY):
-    state = json.loads(sql(STATE_SQL, database))
+    return parse_state(sql(STATE_SQL, database), database)
+
+
+def parse_state(data, database=PRIMARY):
+    state = json.loads(data)
     require(state.pop("database") == database, "Unexpected database connection")
     state["releases"] = canonical(state["releases"])
     return state

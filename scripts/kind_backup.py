@@ -30,7 +30,7 @@ def stage(report, name):
         event["passed"] = True
     finally:
         event.update(seconds=round(time.monotonic() - start, 4), ended_at=now())
-        print("Backup drill", event, flush=True)
+        print(report.get("drill", "Backup drill"), event, flush=True)
 
 
 def verify_target(prior):

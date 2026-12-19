@@ -31,6 +31,8 @@ for env in ("development", "staging", "production"):
         "Service",
     } <= docs.keys()
     assert ("StatefulSet" in docs) == (env == "development")
+    if env == "development":
+        assert "args" not in docs["StatefulSet"]["spec"]["template"]["spec"]["containers"][0]
     assert ("PodDisruptionBudget" in docs) == (env != "development")
     assert "Secret" not in docs
     spec = docs["Deployment"]["spec"]
@@ -62,6 +64,9 @@ for scaling in ("false", "true"):
         text=True,
     )
     docs = {d["kind"]: d for d in yaml.safe_load_all(rendered) if d}
+    args = docs["StatefulSet"]["spec"]["template"]["spec"]["containers"][0]["args"]
+    assert "archive_mode=on" in args and "track_commit_timestamp=on" in args
+    assert any(arg.startswith("archive_command=") and "wal-archive" in arg for arg in args)
     spec = docs["Deployment"]["spec"]
     if scaling == "true":
         hpa = docs["HorizontalPodAutoscaler"]["spec"]
