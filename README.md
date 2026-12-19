@@ -82,7 +82,7 @@ python scripts/cloud.py test
 python scripts/check_chart.py
 python scripts/infrastructure.py validate
 node --check app/web/dashboard.js
-actionlint
+actionlint ci/clouddeploy.yml
 ```
 
 ## Operating guides
