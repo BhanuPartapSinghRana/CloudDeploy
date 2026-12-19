@@ -1,5 +1,27 @@
 # CloudDeploy validation report
 
+## Monitoring during load
+
+[Run 50471914068](https://github.com/BhanuPartapSinghRana/CloudDeploy/actions/runs/50471914068) passed on 19 December 2026 for [932e852](https://github.com/BhanuPartapSinghRana/CloudDeploy/commit/932e8526c5c6fc73c48a15731c4a3ef11e3363e7). Twelve concurrent clients made **79,476 successful reads with zero errors** over 90.008 seconds. Prometheus 3.8.1 discovered the additional replicas, Grafana 12.3.0 returned data for all six panels, and Alertmanager 0.30.0 delivered both notifications to the in-cluster receiver.
+
+[Monitoring summary](monitoring-50471914068/monitoring.md) · [PromQL and webhook evidence](monitoring-50471914068/monitoring.json) · [Monitoring samples](monitoring-50471914068/signals.csv) · [Client report](monitoring-50471914068/performance.md) · [Load data](monitoring-50471914068/performance.json) · [HPA samples](monitoring-50471914068/autoscaling.csv)
+
+![Prometheus release read rate, server p95 latency and webhook receipt times](monitoring-50471914068/timeline.svg)
+
+| Elapsed from client start | Observation |
+| --- | --- |
+| 23.72 s | First sampled pending state for `CloudDeployCILoad`. |
+| 32.54 s | The local webhook received a firing notification. Prometheus and Alertmanager both reported the alert active in the next sample. |
+| 34.05 s | The verifier finished querying all six provisioned Grafana panels through the Prometheus data source. |
+| 54.10 s | Prometheus reported four healthy API targets and four available replicas. The two added pods served 25,006 reads during the run. |
+| 90.01 s | Load ended. The client averaged 882.99 requests/s with p95 of 45.74 ms. |
+| 132.54 s | A resolved notification arrived with matching fingerprint `7edf04e0769f2a13` and incident start. The next sample showed both systems clear. |
+| 154.13 s | The deployment was back to two ready and available replicas. |
+
+During load, Prometheus recorded 18 observations. API CPU peaked at 1.069 cores across pods and working memory reached 194 MiB. All five service rules and the separate CI rule evaluated successfully. Only the traffic-driven CI rule fired. The first three observations had insufficient history for rate and histogram calculations. The remaining 15 showed a peak 45-second rate of 1,036.63 reads/s and peak estimated server p95 of 70.99 ms. The client measures complete requests over the entire run.
+
+The [first monitoring attempt](https://github.com/BhanuPartapSinghRana/CloudDeploy/actions/runs/50470963020) failed because its latency query filtered on a method label absent from the histogram. The corrected query filters by namespace and route. An integration test now matches the selectors against the real API exposition. The rerun passed 49 unit tests and three PostgreSQL integration tests. The [job log](https://github.com/BhanuPartapSinghRana/CloudDeploy/actions/runs/50471914068/job/155735006362) confirms cluster deletion at 09:50:06 UTC. Both AWS jobs were skipped. This is a single-node CI measurement with an internal receiver. External paging and EKS were outside the test.
+
 ## Kind load and autoscaling
 
 [GitHub Actions run 50469520009](https://github.com/BhanuPartapSinghRana/CloudDeploy/actions/runs/50469520009) passed on 19 December 2026 for [ea64a55](https://github.com/BhanuPartapSinghRana/CloudDeploy/commit/ea64a553fd4daf83cfb8e8957b35c76ff9c98cf2). A separate load pod sent 12 concurrent streams of PostgreSQL-backed `GET /api/releases` requests through the Kubernetes Service. The HPA increased ready capacity from **two to four pods** and returned it to two after the load stopped.

@@ -16,10 +16,14 @@ flowchart LR
   update --> bad[Inject failing readiness probe]
   bad --> recover[Check automatic rollback and journal]
   recover --> metrics[Enable Metrics Server and CPU HPA]
-  metrics --> client[Load pod to ClusterIP Service]
+  metrics --> stack[Install kube-prometheus-stack]
+  stack --> client[Load pod to ClusterIP Service]
+  client --> data[Check Prometheus and Grafana during load]
+  data --> receiver[Verify local firing and resolved notifications]
   client --> traffic[Verify more ready pods and served requests]
   traffic --> idle[Wait for scale-in and recheck version]
   idle --> remove[Delete kind cluster]
+  receiver --> remove
   remove --> reports
   remove --> gate{Tests passed, main and AWS enabled?}
   gate -- Yes --> publish[OIDC publisher]
@@ -33,11 +37,15 @@ flowchart LR
   undo --> verify[Verify recovery and fail job]
 ```
 
-The image job uses read-only repository access. Its [local action](../.github/actions/kind/action.yml) loads the same image archive the optional publisher uses. It creates a private kubeconfig on the hosted runner, refuses an existing cluster and schedules cleanup even on failure. The application image uses `pullPolicy: Never` in CI. PostgreSQL runs in the cluster with generated credentials. The action uploads verification and performance reports separately.
+The image job uses read-only repository access. Its [local action](../.github/actions/kind/action.yml) loads the same image archive the optional publisher uses. It creates a private kubeconfig on the hosted runner, refuses an existing cluster and schedules cleanup even on failure. The application image uses `pullPolicy: Never` in CI. PostgreSQL runs in the cluster with generated credentials. The action uploads verification, performance and monitoring reports separately.
 
 The rollback test runs with a fixed replica count. After it succeeds, Helm enables the chart's HPA on the restored release. A [non-root load pod](../ci/load-pod.yaml) uses the tested image, a read-only ConfigMap containing the client, and a temporary output volume. It receives no application Secrets or service account token. Its labels exclude it from the API Service and the Deployment's CPU measurements.
 
-The [performance check](../scripts/kind_performance.py) combines HPA recommendations, Deployment readiness and application counters. Metrics Server supplies CPU usage. The runner reads the Prometheus text endpoint on each API pod before and after load. A new pod must serve successful reads and the change in total successful reads must equal the client count. No full monitoring stack or external load balancer is required for this check.
+The [performance check](../scripts/kind_performance.py) combines HPA recommendations, Deployment readiness and application counters. Metrics Server supplies CPU usage. The runner reads the Prometheus text endpoint on each API pod before and after load. A new pod must serve successful reads and the change in total successful reads must equal the client count.
+
+The [monitoring check](../scripts/kind_monitoring.py) runs alongside this same workload. The action checks the SHA-256 of kube-prometheus-stack 80.6.0 before installation. Prometheus discovers application endpoints through a ServiceMonitor. It also collects kube-state-metrics, kubelet and node exporter data. The runner uses loopback port forwards, retrieves the generated Grafana login in memory and executes the provisioned dashboard's queries through Grafana's data source proxy. It saves selected metrics and panel values without credentials.
+
+The [CI overlay](../monitoring/ci.yaml) routes only [CloudDeployCILoad](../ci/load-alert.yaml) to a [ClusterIP webhook](../ci/alert-receiver.yaml). The receiver runs as a non-root user without a service account token. Its log records receipt time, alert status, fingerprint and incident start. Verification requires an active alert during the client's measured window and matching delivery of the resolved event after load. The deployment and cluster teardown jobs do not send external notifications.
 
 After a successful main build the publisher can push to the API repository. Each environment uses a different role and a namespace RoleBinding. The runner needs network access to the EKS API. Restrict its runner group to this protected workflow. A publisher cannot deploy through EKS. A deployment role has broad control of workloads and secrets in its own namespace and must be treated as privileged there.
 

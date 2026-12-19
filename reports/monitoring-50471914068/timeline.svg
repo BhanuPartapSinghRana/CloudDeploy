@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="806" viewBox="0 0 1160 806" role="img" aria-labelledby="title desc" font-family="Segoe UI, Arial, sans-serif">
+<title id="title">Live monitoring during a CloudDeploy load test</title><desc id="desc">Alertmanager sent a firing notification 32.5 seconds into load and a resolution at 132.5 seconds. The plots show Prometheus request rate and server latency.</desc>
+<rect x="0" y="0" width="1160" height="806" rx="18" fill="#f8fafc"/>
+<text x="50" y="41" font-size="16" font-weight="700" fill="#00796d" text-anchor="start">CLOUDDEPLOY   /   KIND MONITORING</text>
+<text x="1108" y="41" font-size="15" font-weight="600" fill="#455f73" text-anchor="end">GITHUB ACTIONS    /    50471914068</text>
+<text x="50" y="88" font-size="35" font-weight="700" fill="#102f44" text-anchor="start">When traffic triggered the test alert</text>
+<text x="50" y="122" font-size="19" font-weight="500" fill="#455f73" text-anchor="start">12 clients    ·    79,476 requests    ·    90.008 seconds    ·    6 dashboard panels verified</text>
+<rect x="199" y="186" width="493" height="375" rx="0" fill="#e2f3f0"/>
+<text x="445.5" y="169" font-size="15" font-weight="700" fill="#00796d" text-anchor="middle">LOAD ACTIVE</text>
+<text x="897" y="169" font-size="15" font-weight="700" fill="#455f73" text-anchor="middle">COOLDOWN</text>
+<path d="M117 186L117 561" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="117" y="585" font-size="15" font-weight="500" fill="#455f73" text-anchor="middle">-15</text>
+<path d="M199 186L199 561" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="199" y="585" font-size="15" font-weight="500" fill="#455f73" text-anchor="middle">0</text>
+<path d="M281 186L281 561" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="281" y="585" font-size="15" font-weight="500" fill="#455f73" text-anchor="middle">15</text>
+<path d="M363 186L363 561" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="363" y="585" font-size="15" font-weight="500" fill="#455f73" text-anchor="middle">30</text>
+<path d="M445 186L445 561" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="445" y="585" font-size="15" font-weight="500" fill="#455f73" text-anchor="middle">45</text>
+<path d="M527 186L527 561" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="527" y="585" font-size="15" font-weight="500" fill="#455f73" text-anchor="middle">60</text>
+<path d="M610 186L610 561" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="610" y="585" font-size="15" font-weight="500" fill="#455f73" text-anchor="middle">75</text>
+<path d="M692 186L692 561" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="692" y="585" font-size="15" font-weight="500" fill="#455f73" text-anchor="middle">90</text>
+<path d="M774 186L774 561" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="774" y="585" font-size="15" font-weight="500" fill="#455f73" text-anchor="middle">105</text>
+<path d="M856 186L856 561" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="856" y="585" font-size="15" font-weight="500" fill="#455f73" text-anchor="middle">120</text>
+<path d="M938 186L938 561" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="938" y="585" font-size="15" font-weight="500" fill="#455f73" text-anchor="middle">135</text>
+<path d="M1020 186L1020 561" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="1020" y="585" font-size="15" font-weight="500" fill="#455f73" text-anchor="middle">150</text>
+<path d="M1102 186L1102 561" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="1102" y="585" font-size="15" font-weight="500" fill="#455f73" text-anchor="middle">165</text>
+<text x="47" y="214" font-size="19" font-weight="650" fill="#102f44" text-anchor="start">Release reads per second</text>
+<text x="1106" y="214" font-size="16" font-weight="650" fill="#00796d" text-anchor="end">Peak 1036.63 req/s</text>
+<path d="M117 355L1102 355" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="98" y="360" font-size="15" font-weight="500" fill="#455f73" text-anchor="end">0</text>
+<path d="M117 293L1102 293" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="98" y="298" font-size="15" font-weight="500" fill="#455f73" text-anchor="end">550</text>
+<path d="M117 231L1102 231" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="98" y="236" font-size="15" font-weight="500" fill="#455f73" text-anchor="end">1100</text>
+<circle cx="301" cy="337" r="3.6" fill="#00796d"/>
+<circle cx="329" cy="313" r="3.6" fill="#00796d"/>
+<circle cx="356" cy="304" r="3.6" fill="#00796d"/>
+<circle cx="384" cy="296" r="3.6" fill="#00796d"/>
+<circle cx="413" cy="285" r="3.6" fill="#00796d"/>
+<circle cx="440" cy="277" r="3.6" fill="#00796d"/>
+<circle cx="468" cy="280" r="3.6" fill="#00796d"/>
+<circle cx="495" cy="283" r="3.6" fill="#00796d"/>
+<circle cx="523" cy="283" r="3.6" fill="#00796d"/>
+<circle cx="550" cy="289" r="3.6" fill="#00796d"/>
+<circle cx="578" cy="262" r="3.6" fill="#00796d"/>
+<circle cx="605" cy="256" r="3.6" fill="#00796d"/>
+<circle cx="633" cy="248" r="3.6" fill="#00796d"/>
+<circle cx="660" cy="240" r="3.6" fill="#00796d"/>
+<circle cx="688" cy="238" r="3.6" fill="#00796d"/>
+<circle cx="715" cy="240" r="3.6" fill="#00796d"/>
+<circle cx="743" cy="260" r="3.6" fill="#00796d"/>
+<circle cx="770" cy="260" r="3.6" fill="#00796d"/>
+<circle cx="798" cy="275" r="3.6" fill="#00796d"/>
+<circle cx="825" cy="318" r="3.6" fill="#00796d"/>
+<circle cx="852" cy="318" r="3.6" fill="#00796d"/>
+<circle cx="880" cy="331" r="3.6" fill="#00796d"/>
+<circle cx="907" cy="355" r="3.6" fill="#00796d"/>
+<circle cx="935" cy="355" r="3.6" fill="#00796d"/>
+<circle cx="962" cy="355" r="3.6" fill="#00796d"/>
+<circle cx="990" cy="355" r="3.6" fill="#00796d"/>
+<circle cx="1017" cy="355" r="3.6" fill="#00796d"/>
+<circle cx="1044" cy="355" r="3.6" fill="#00796d"/>
+<circle cx="1072" cy="355" r="3.6" fill="#00796d"/>
+<path d="M301 337L329 313L356 304L384 296L413 285L440 277L468 280L495 283L523 283L550 289L578 262L605 256L633 248L660 240L688 238L715 240L743 260L770 260L798 275L825 318L852 318L880 331L907 355L935 355L962 355L990 355L1017 355L1044 355L1072 355" stroke="#00796d" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<text x="47" y="420" font-size="19" font-weight="650" fill="#102f44" text-anchor="start">Server latency, p95</text>
+<text x="1106" y="420" font-size="16" font-weight="650" fill="#6d45ca" text-anchor="end">Peak 70.99 ms</text>
+<path d="M117 561L1102 561" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="98" y="566" font-size="15" font-weight="500" fill="#455f73" text-anchor="end">0</text>
+<path d="M117 499L1102 499" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="98" y="504" font-size="15" font-weight="500" fill="#455f73" text-anchor="end">40</text>
+<path d="M117 437L1102 437" stroke="#d4e1e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="98" y="442" font-size="15" font-weight="500" fill="#455f73" text-anchor="end">80</text>
+<circle cx="301" cy="451" r="3.6" fill="#6d45ca"/>
+<circle cx="329" cy="460" r="3.6" fill="#6d45ca"/>
+<circle cx="356" cy="460" r="3.6" fill="#6d45ca"/>
+<circle cx="384" cy="467" r="3.6" fill="#6d45ca"/>
+<circle cx="413" cy="473" r="3.6" fill="#6d45ca"/>
+<circle cx="440" cy="472" r="3.6" fill="#6d45ca"/>
+<circle cx="468" cy="487" r="3.6" fill="#6d45ca"/>
+<circle cx="495" cy="491" r="3.6" fill="#6d45ca"/>
+<circle cx="523" cy="491" r="3.6" fill="#6d45ca"/>
+<circle cx="550" cy="505" r="3.6" fill="#6d45ca"/>
+<circle cx="578" cy="523" r="3.6" fill="#6d45ca"/>
+<circle cx="605" cy="523" r="3.6" fill="#6d45ca"/>
+<circle cx="633" cy="524" r="3.6" fill="#6d45ca"/>
+<circle cx="660" cy="525" r="3.6" fill="#6d45ca"/>
+<circle cx="688" cy="525" r="3.6" fill="#6d45ca"/>
+<circle cx="715" cy="525" r="3.6" fill="#6d45ca"/>
+<circle cx="743" cy="525" r="3.6" fill="#6d45ca"/>
+<circle cx="770" cy="525" r="3.6" fill="#6d45ca"/>
+<circle cx="798" cy="525" r="3.6" fill="#6d45ca"/>
+<circle cx="825" cy="525" r="3.6" fill="#6d45ca"/>
+<circle cx="852" cy="525" r="3.6" fill="#6d45ca"/>
+<circle cx="880" cy="525" r="3.6" fill="#6d45ca"/>
+<path d="M301 451L329 460L356 460L384 467L413 473L440 472L468 487L495 491L523 491L550 505L578 523L605 523L633 524L660 525L688 525L715 525L743 525L770 525L798 525L825 525L852 525L880 525" stroke="#6d45ca" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<text x="610" y="614" font-size="15" font-weight="550" fill="#455f73" text-anchor="middle">Seconds from client start</text>
+<text x="47" y="648" font-size="19" font-weight="650" fill="#102f44" text-anchor="start">Alertmanager webhook receipts</text>
+<rect x="117" y="672" width="985" height="12" rx="6" fill="#d5e1e7"/>
+<rect x="377" y="672" width="547" height="12" rx="6" fill="#e48a3d"/>
+<circle cx="377" cy="678" r="8" fill="#9a4707" stroke="#f8fafc" stroke-width="2"/>
+<text x="377" y="717" font-size="17" font-weight="700" fill="#9a4707" text-anchor="middle">Firing at 32.5 s</text>
+<circle cx="924" cy="678" r="8" fill="#00796d" stroke="#f8fafc" stroke-width="2"/>
+<text x="924" y="717" font-size="17" font-weight="700" fill="#00796d" text-anchor="middle">Resolved at 132.5 s</text>
+<text x="48" y="762" font-size="15" font-weight="400" fill="#455f73" text-anchor="start">Prometheus estimates rate and p95 over 45 seconds. Gaps indicate missing values. Dots show individual samples.</text>
+<text x="48" y="784" font-size="15" font-weight="400" fill="#455f73" text-anchor="start">The webhook timestamps mark delivery to the in-cluster receiver. The alert can remain active after traffic stops.</text>
+</svg>
