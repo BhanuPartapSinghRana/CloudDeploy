@@ -1,0 +1,28 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: clouddeploy-postgres-incidents
+  namespace: monitoring
+  labels: {release: observability}
+spec:
+  groups:
+    - name: clouddeploy-postgres-incidents
+      interval: 5s
+      rules:
+        - alert: CloudDeployCIPostgresRestart
+          expr: |
+            increase(kube_pod_container_status_restarts_total{namespace="clouddeploy-development",pod="clouddeploy-db-0",container="postgres"}[60s]) > 0
+          for: 5s
+          labels: {severity: test, scope: kind-ci}
+          annotations:
+            summary: PostgreSQL container restarted on {{ $labels.pod }}
+        # StatefulSet pods reuse their names. Match disappearance of the old UID.
+        - alert: CloudDeployCIPostgresPodLoss
+          expr: |
+            present_over_time(kube_pod_info{namespace="clouddeploy-development",pod="clouddeploy-db-0"}[60s])
+              unless on(namespace, pod, uid)
+            kube_pod_info{namespace="clouddeploy-development",pod="clouddeploy-db-0"}
+          for: 5s
+          labels: {severity: test, scope: kind-ci}
+          annotations:
+            summary: PostgreSQL pod {{ $labels.pod }} lost its original UID

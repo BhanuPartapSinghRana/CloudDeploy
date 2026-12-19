@@ -4,7 +4,13 @@ import json
 from datetime import UTC, datetime
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-CI_ALERTS = {"CloudDeployCILoad", "CloudDeployCIProcessRestart", "CloudDeployCIPodLoss"}
+CI_ALERTS = {
+    "CloudDeployCILoad",
+    "CloudDeployCIPodLoss",
+    "CloudDeployCIPostgresPodLoss",
+    "CloudDeployCIPostgresRestart",
+    "CloudDeployCIProcessRestart",
+}
 
 
 def receipts(payload):

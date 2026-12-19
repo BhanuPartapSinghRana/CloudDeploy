@@ -69,6 +69,7 @@ def install(local, *, ci=False):
         run(*K, "create", "configmap", "ci-alert-receiver", "--from-file=scripts/alert_receiver.py")
         run(*K, "apply", "-f", "ci/alert-receiver.yaml")
         run(*K, "apply", "-f", "ci/load-alert.yaml")
+        run(*K, "apply", "-f", "ci/postgres-alerts.yaml")
         run(*K, "wait", "--for=condition=Ready", "pod/ci-alert-receiver", "--timeout=45s")
     apply(
         {

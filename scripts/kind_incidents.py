@@ -161,11 +161,9 @@ def install_rules(process, loss):
     run("kubectl", "-n", NAMESPACE, "apply", "-f", "-", input=doc)
 
 
-def rules(prom):
+def rules(prom, group="clouddeploy-incidents"):
     groups = get(prom + "/api/v1/rules?type=alert")["data"]["groups"]
-    return {
-        r["name"]: r for g in groups if g["name"] == "clouddeploy-incidents" for r in g["rules"]
-    }
+    return {r["name"]: r for g in groups if g["name"] == group for r in g["rules"]}
 
 
 def wait_for_rules(prom, process, loss):
@@ -236,8 +234,8 @@ def probe(sha, journal):
     return ready.get("status") == "ready" and ready.get("version") == sha and releases == journal
 
 
-def alert_sample(prom, am, alert, target):
-    rule = rules(prom)[alert]
+def alert_sample(prom, am, alert, target, *, group="clouddeploy-incidents", uid=None):
+    rule = rules(prom, group)[alert]
     require(rule["health"] == "ok", "Incident rule evaluation failed")
 
     def matches(labels):
@@ -245,6 +243,7 @@ def alert_sample(prom, am, alert, target):
             labels.get("alertname") == alert
             and labels.get("scope") == "kind-ci"
             and labels.get("pod") == target
+            and (uid is None or labels.get("uid") == uid)
             and labels.get("namespace") == NS
         )
 

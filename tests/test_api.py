@@ -1,3 +1,4 @@
+import json
 import os
 import re
 import secrets
@@ -10,6 +11,7 @@ from psycopg.conninfo import make_conninfo
 from pydantic import ValidationError
 
 from app.main import Release, app
+from scripts import postgres_data
 from scripts.kind_monitoring import SIGNALS
 
 ENTRY = {"service": "clouddeploy", "version": "v1.2.3", "status": "success", "duration_ms": 6000}
@@ -83,6 +85,32 @@ def test_journal(client):
         assert sum(p["requests"] for p in series) >= 10
         assert sum(p["releases"] for p in series) == 2
     assert c.get("/api/overview?minutes=7").status_code == 422
+
+
+@pytest.mark.integration
+def test_sql_and_http_journal_integrity(client, monkeypatch):
+    c, auth = client
+    for status in ("success", "rolled_back"):
+        assert (
+            c.post("/api/releases", json=ENTRY | {"status": status}, headers=auth).status_code
+            == 201
+        )
+
+    with psycopg.connect(os.environ["DATABASE_URL"]) as db:
+
+        def query(*args):
+            assert args[-1] == postgres_data.SQL
+            return json.dumps(db.execute(args[-1]).fetchone()[0])
+
+        monkeypatch.setattr(postgres_data, "read", query)
+        monkeypatch.setattr(postgres_data, "get", lambda path: c.get(path).json())
+        rows, info = postgres_data.snapshot("")
+        assert info["count"] == 2 and rows[0]["status"] == "rolled_back"
+        assert info["database_id"] and info["started_at"]
+        # Same row count, different field on an older row, visible only to SQL.
+        db.execute("UPDATE releases SET duration_ms=99 WHERE id=%s", (rows[-1]["id"],))
+        with pytest.raises(RuntimeError, match="journals differ"):
+            postgres_data.snapshot("")
 
 
 @pytest.mark.integration
