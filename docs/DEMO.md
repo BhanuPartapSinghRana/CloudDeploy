@@ -15,7 +15,8 @@ Leave the repository variable `AWS_ENABLED` set to `false`. In **Actions → Clo
 7. Watch **Exercise API process termination and pod loss, verify alerts and recovery** after the load alert clears. The two [incident drills](#incident-drills) run sequentially.
 8. Watch **Verify PostgreSQL crash recovery, pod replacement, alerts and journal integrity**. Check the [database evidence](#postgresql-recovery) after both faults.
 9. Watch **Back up PostgreSQL, rehearse restoration, simulate data loss and verify recovery** and follow the [backup and restore checklist](#backup-and-restore).
-10. Confirm cluster removal and skipped AWS jobs. Open the run summary or download the artifacts within seven days. On failure, inspect the image job log and any partial reports.
+10. Watch **Verify PostgreSQL point-in-time recovery from archived WAL**. Use the [PITR checklist](#point-in-time-recovery) to compare the two timelines.
+11. Confirm cluster removal and skipped AWS jobs. Open the run summary or download the artifacts within seven days. On failure, inspect the image job log and any partial reports.
 
 | Artifact | Evidence |
 | --- | --- |
@@ -28,6 +29,7 @@ Leave the repository variable `AWS_ENABLED` set to `false`. In **Actions → Clo
 | `kind-incidents` | `incidents.md` summarizes the fault, impact and recovery. `incidents.json` contains identities, PromQL, timeline and matched receipts. `timeline.csv` records individual observations. |
 | `kind-postgres-incidents` | `incidents.md` summarizes each database fault. `incidents.json` records Kubernetes and database identities, journal digests, PromQL and receipt pairs. `timeline.csv` records readiness, liveness, journal reads and alert states. |
 | `kind-postgres-recovery` | `recovery.md` summarizes integrity and timings. `recovery.json` contains the archive digest, checkpoint fingerprints and write evidence. `timeline.csv` records UTC timestamps and duration for each phase. |
+| `kind-postgres-pitr` | `pitr.md` lists the recovery target, markers and elapsed times. `pitr.json` adds commit times, replay position, timelines, segment hashes and data fingerprints. `timeline.csv` records every phase. |
 
 The CI load alert evaluates every five seconds. It requires more than ten successful release reads per second over a 45-second rate window for ten seconds. Look for a firing notification during load and a resolved notification with the same fingerprint and start time after traffic stops. The rolling window can keep the alert active during cooldown. The five service rules retain their normal thresholds. This test verifies the notification path and checks their evaluation health. It does not force five separate incidents.
 
@@ -94,7 +96,43 @@ print("Verified report for run", r["run_id"], "commit", r["sha"])
 PY
 ```
 
-The archive is ephemeral. This demonstration tests a logical backup of one database with paused writers. Retained off-site backups, point-in-time recovery, lost volumes, cluster-wide roles, multi-node failover and RDS require separate validation.
+The logical archive is ephemeral. The following drill uses a separate physical backup and WAL archive.
+
+## Point-in-time recovery
+
+Open the [PITR results](../reports/README.md#point-in-time-recovery) or download `kind-postgres-pitr` for a new run. The [architecture diagram](ARCHITECTURE.md#point-in-time-recovery) shows how the original server and recovery copy stay separate.
+
+1. Match the starting journal in `initial` to the preceding logical restore's `after_write`. Check `base.verified`, the manifest digest and the WAL range. Both marker writes happened after the physical backup.
+2. Check that `included.committed_at` precedes `target_utc` and `excluded.committed_at` follows it. The target came from the PostgreSQL clock. The last replayed transaction can precede the target when there was no commit at that exact instant.
+3. Inspect `segments` for the base segment and the post-backup segment in `archive.last_archived_wal`. Each entry identifies a successful restore command. The workflow requires a paused server and compares all releases, dashboard samples and schema details with the target snapshot.
+4. Compare `paused.timeline` with `promoted.timeline`. The promoted copy must accept a new release without altering any recovered row. Sequence gaps are possible. The original Service should still serve the later marker, with the same journal digest it had before the copy started.
+5. Compare `verified_s` and `writable_s`. Both start when the verifier begins copying the verified base into a fresh directory. They include command transport and checks. The application stays connected to the original server throughout this drill.
+
+To check the saved evidence, point this Python snippet at the extracted JSON file. Use the same command on a saved repository report by changing the path.
+
+```sh
+python3 - pitr.json <<'PY'
+import json, sys
+from datetime import datetime
+from pathlib import Path
+
+d = json.loads(Path(sys.argv[1]).read_text())
+time = datetime.fromisoformat
+assert d["passed"] and d["base"]["verified"] and d["paused"]["paused"]
+assert (time(d["included"]["committed_at"]) <= time(d["paused"]["last_replay_at"])
+        <= time(d["target_utc"]) < time(d["excluded"]["committed_at"]))
+assert time(d["included"]["committed_at"]) < time(d["target_utc"])
+for key in ("releases", "samples", "schema_sha256", "system_id"):
+    assert d["expected"][key] == d["recovered"][key]
+segments = {s["name"] for s in d["segments"]}
+assert {d["base"]["start_segment"], d["archive"]["last_archived_wal"]} <= segments
+assert d["promoted"]["timeline"] > d["paused"]["timeline"]
+assert d["live_after_commits"]["sha256"] == d["final"]["sha256"]
+print("Checked recovery to", d["target_utc"], "in run", d["run_id"])
+PY
+```
+
+The source volume holds the WAL archive. Both servers run in the same temporary pod. Backups and WAL files are excluded from artifacts. Off-site retention, volume loss, multi-node failover, application cutover and RDS require separate validation.
 
 ## Walkthrough
 

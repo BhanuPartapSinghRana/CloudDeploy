@@ -50,8 +50,9 @@ flowchart LR
   db --> integrity[Verify alerts and committed data]
   integrity --> backup[Back up and rehearse a full restore]
   backup --> restore[Simulate data loss and verify restored data]
-  restore --> metrics[Performance, monitoring and recovery reports]
-  restore -->|main, opt-in| ecr[Immutable SHA in ECR]
+  restore --> pitr[Replay archived WAL to a UTC target on a copy]
+  pitr --> metrics[Performance, monitoring and recovery reports]
+  pitr -->|main, opt-in| ecr[Immutable SHA in ECR]
   ecr -->|OIDC + environment gates| eks[Helm on EKS]
   eks --> check{Live checks}
   check -->|OK| log[(Release journal)]
@@ -69,7 +70,9 @@ After scale-in, the [incident drills](docs/DEMO.md#incident-drills) terminate on
 
 The [PostgreSQL drills](docs/DEMO.md#postgresql-recovery) stop the server abruptly and then delete its pod after recovery. CI checks that the original volume survives, every committed release matches through SQL and FastAPI, and new writes succeed. The **kind-postgres-incidents** artifact contains [database recovery times, integrity checks and alert receipts](reports/README.md#postgresql-recovery).
 
-The final [backup and restore drill](docs/DEMO.md#backup-and-restore) pauses API writes, creates a PostgreSQL archive and tests a full restore in an empty database. Only after a successful comparison does it clear both application tables, confirm the loss and recover them from the archive. The **kind-postgres-recovery** artifact provides [measured recovery times and integrity checks](reports/README.md#backup-and-restore). The archive stays in runner memory.
+The [logical backup drill](docs/DEMO.md#backup-and-restore) pauses API writes, creates a PostgreSQL archive and tests a full restore in an empty database. Only after a successful comparison does it clear both application tables, confirm the loss and recover them from the archive. The **kind-postgres-recovery** artifact provides [measured recovery times and integrity checks](reports/README.md#backup-and-restore). The archive stays in runner memory.
+
+The [point-in-time recovery drill](docs/DEMO.md#point-in-time-recovery) takes a physical backup, records a UTC target between two API writes and replays archived write-ahead log (WAL) segments on an isolated copy. CI checks that the earlier write survived and the later write stayed on the source. The **kind-postgres-pitr** artifact records [the recovery boundary, data comparisons and timings](reports/README.md#point-in-time-recovery).
 
 AWS releases require a successful kind test, the AWS opt-in and configured trust relationships. Development runs automatically when enabled. Staging and production use manual dispatch on main with GitHub environment protection. See [pipeline and Kubernetes diagrams](docs/ARCHITECTURE.md).
 

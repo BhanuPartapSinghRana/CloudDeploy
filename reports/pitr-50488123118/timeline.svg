@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="952" viewBox="0 0 1160 952" role="img" aria-labelledby="title desc" font-family="Segoe UI,Arial,sans-serif">
+<title id="title">PostgreSQL point-in-time recovery</title>
+<desc id="desc">In run 50488123118, two commits bracketed the target timestamp. The copy kept release 42, excluded release 43 and matched all 10 releases and 72 samples at the target. The lower chart shows elapsed times for all ten phases.</desc>
+<rect x="0" y="0" width="1160" height="952" rx="18" fill="#F5F8FC"/>
+<text x="47" y="41" font-size="16" font-weight="700" text-anchor="start" fill="#007467">CLOUDDEPLOY    /    POSTGRESQL</text>
+<text x="1112" y="41" font-size="15" font-weight="600" text-anchor="end" fill="#496579">GITHUB ACTIONS    /    50488123118</text>
+<text x="45" y="90" font-size="37" font-weight="700" text-anchor="start" fill="#102E47">Point-in-time recovery from archived WAL</text>
+<text x="47" y="138" font-size="29" font-weight="700" text-anchor="start" fill="#007467">2.8950 s</text>
+<text x="47" y="165" font-size="17" font-weight="600" text-anchor="start" fill="#496579">Verified target data</text>
+<text x="414" y="138" font-size="29" font-weight="700" text-anchor="start" fill="#007467">3.9990 s</text>
+<text x="414" y="165" font-size="17" font-weight="600" text-anchor="start" fill="#496579">Verified write on promoted copy</text>
+<text x="800" y="138" font-size="29" font-weight="700" text-anchor="start" fill="#007467">32 MiB</text>
+<text x="800" y="165" font-size="17" font-weight="600" text-anchor="start" fill="#496579">2 archived segments read</text>
+<path d="M378 114 L378 170" stroke="#DFE7EF" stroke-width="1" fill="none"/>
+<path d="M765 114 L765 170" stroke="#DFE7EF" stroke-width="1" fill="none"/>
+<rect x="27" y="194" width="1106" height="286" rx="13" fill="#FFFFFF"/>
+<text x="49" y="232" font-size="22" font-weight="700" text-anchor="start" fill="#102E47">Where replay stopped</text>
+<text x="1109" y="231" font-size="16" font-weight="600" text-anchor="end" fill="#496579">PostgreSQL clock    /    2026-12-19 UTC</text>
+<path d="M214 267 L908 267" stroke="#007467" stroke-width="5" fill="none"/>
+<path d="M908 267 L946 267" stroke="#EBCFC6" stroke-width="5" fill="none"/>
+<path d="M214 267 L214 298" stroke="#007467" stroke-width="1.5" fill="none"/>
+<circle cx="214" cy="267" r="9" fill="#007467" stroke="#FFF" stroke-width="3"/>
+<text x="214" y="323" font-size="18" font-weight="700" text-anchor="middle" fill="#007467">Release 42 included</text>
+<text x="214" y="351" font-size="21" font-weight="600" text-anchor="middle" fill="#102E47">12:52:26.307841</text>
+<path d="M908 267 L580 298" stroke="#185AA6" stroke-width="1.5" fill="none"/>
+<circle cx="908" cy="267" r="9" fill="#185AA6" stroke="#FFF" stroke-width="3"/>
+<text x="580" y="323" font-size="18" font-weight="700" text-anchor="middle" fill="#185AA6">Recovery target</text>
+<text x="580" y="351" font-size="21" font-weight="600" text-anchor="middle" fill="#102E47">12:52:26.587850</text>
+<path d="M946 267 L946 298" stroke="#AE422A" stroke-width="1.5" fill="none"/>
+<circle cx="946" cy="267" r="9" fill="#AE422A" stroke="#FFF" stroke-width="3"/>
+<text x="946" y="323" font-size="18" font-weight="700" text-anchor="middle" fill="#AE422A">Release 43 excluded</text>
+<text x="946" y="351" font-size="21" font-weight="600" text-anchor="middle" fill="#102E47">12:52:26.602997</text>
+<path d="M49 373 L1110 373" stroke="#DFE7EF" stroke-width="1" fill="none"/>
+<text x="49" y="408" font-size="20" font-weight="600" text-anchor="start" fill="#102E47">Target and recovered copy matched all 10 releases, 72 dashboard samples and the schema.</text>
+<text x="49" y="446" font-size="18" font-weight="500" text-anchor="start" fill="#496579">Timeline 1 kept both commits. Timeline 2 accepted a new write with ID 75 after promotion.</text>
+<rect x="27" y="497" width="1106" height="394" rx="13" fill="#FFFFFF"/>
+<text x="49" y="534" font-size="22" font-weight="700" text-anchor="start" fill="#102E47">Elapsed time by phase</text>
+<text x="1106" y="534" font-size="16" font-weight="600" text-anchor="end" fill="#007467">Recovery and verification in teal</text>
+<path d="M402.0 578 L402.0 868" stroke="#DFE7EF" stroke-width="1" fill="none"/>
+<text x="402.0" y="569" font-size="15" font-weight="500" text-anchor="middle" fill="#496579">0 s</text>
+<path d="M517.2 578 L517.2 868" stroke="#DFE7EF" stroke-width="1" fill="none"/>
+<text x="517.2" y="569" font-size="15" font-weight="500" text-anchor="middle" fill="#496579">0.6 s</text>
+<path d="M632.4 578 L632.4 868" stroke="#DFE7EF" stroke-width="1" fill="none"/>
+<text x="632.4" y="569" font-size="15" font-weight="500" text-anchor="middle" fill="#496579">1.2 s</text>
+<path d="M747.6 578 L747.6 868" stroke="#DFE7EF" stroke-width="1" fill="none"/>
+<text x="747.6" y="569" font-size="15" font-weight="500" text-anchor="middle" fill="#496579">1.8 s</text>
+<path d="M862.8 578 L862.8 868" stroke="#DFE7EF" stroke-width="1" fill="none"/>
+<text x="862.8" y="569" font-size="15" font-weight="500" text-anchor="middle" fill="#496579">2.4 s</text>
+<path d="M978.0 578 L978.0 868" stroke="#DFE7EF" stroke-width="1" fill="none"/>
+<text x="978.0" y="569" font-size="15" font-weight="500" text-anchor="middle" fill="#496579">3 s</text>
+<text x="50" y="600.0" font-size="17" font-weight="500" text-anchor="start" fill="#102E47">Verify cluster and primary</text>
+<rect x="402" y="587.0" width="226.44" height="14" rx="3" fill="#185AA6"/>
+<text x="1106" y="600.0" font-size="16" font-weight="600" text-anchor="end" fill="#102E47">1.1794 s</text>
+<text x="50" y="628.6" font-size="17" font-weight="500" text-anchor="start" fill="#102E47">Take and verify physical backup</text>
+<rect x="402" y="615.6" width="538.23" height="14" rx="3" fill="#185AA6"/>
+<text x="1106" y="628.6" font-size="16" font-weight="600" text-anchor="end" fill="#102E47">2.8033 s</text>
+<text x="50" y="657.2" font-size="17" font-weight="500" text-anchor="start" fill="#102E47">Commit markers around UTC target</text>
+<rect x="402" y="644.2" width="146.65" height="14" rx="3" fill="#185AA6"/>
+<text x="1106" y="657.2" font-size="16" font-weight="600" text-anchor="end" fill="#102E47">0.7638 s</text>
+<text x="50" y="685.8" font-size="17" font-weight="500" text-anchor="start" fill="#102E47">Switch WAL and verify archive</text>
+<rect x="402" y="672.8" width="163.93" height="14" rx="3" fill="#185AA6"/>
+<text x="1106" y="685.8" font-size="16" font-weight="600" text-anchor="end" fill="#102E47">0.8538 s</text>
+<text x="50" y="714.4" font-size="17" font-weight="500" text-anchor="start" fill="#102E47">Start isolated recovery</text>
+<rect x="402" y="701.4" width="319.64" height="14" rx="3" fill="#007467"/>
+<text x="1106" y="714.4" font-size="16" font-weight="600" text-anchor="end" fill="#102E47">1.6648 s</text>
+<text x="50" y="743.0" font-size="17" font-weight="500" text-anchor="start" fill="#102E47">Confirm target pause and WAL reads</text>
+<rect x="402" y="730.0" width="197.36" height="14" rx="3" fill="#007467"/>
+<text x="1106" y="743.0" font-size="16" font-weight="600" text-anchor="end" fill="#102E47">1.0279 s</text>
+<text x="50" y="771.6" font-size="17" font-weight="500" text-anchor="start" fill="#102E47">Compare target contents</text>
+<rect x="402" y="758.6" width="38.8" height="14" rx="3" fill="#007467"/>
+<text x="1106" y="771.6" font-size="16" font-weight="600" text-anchor="end" fill="#102E47">0.2021 s</text>
+<text x="50" y="800.2" font-size="17" font-weight="500" text-anchor="start" fill="#102E47">Promote and verify a write</text>
+<rect x="402" y="787.2" width="211.83" height="14" rx="3" fill="#007467"/>
+<text x="1106" y="800.2" font-size="16" font-weight="600" text-anchor="end" fill="#102E47">1.1033 s</text>
+<text x="50" y="828.8" font-size="17" font-weight="500" text-anchor="start" fill="#102E47">Stop recovery copy</text>
+<rect x="402" y="815.8" width="41.43" height="14" rx="3" fill="#6544A5"/>
+<text x="1106" y="828.8" font-size="16" font-weight="600" text-anchor="end" fill="#102E47">0.2158 s</text>
+<text x="50" y="857.4" font-size="17" font-weight="500" text-anchor="start" fill="#102E47">Verify original Service and journal</text>
+<rect x="402" y="844.4" width="193.06" height="14" rx="3" fill="#6544A5"/>
+<text x="1106" y="857.4" font-size="16" font-weight="600" text-anchor="end" fill="#102E47">1.0055 s</text>
+<text x="47" y="928" font-size="17" font-weight="500" text-anchor="start" fill="#496579">Both recovery intervals start when the job begins copying the verified base backup. The Service stayed on the source.</text>
+</svg>

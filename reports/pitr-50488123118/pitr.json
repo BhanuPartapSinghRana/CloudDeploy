@@ -1,0 +1,217 @@
+{
+  "drill": "PITR",
+  "run_id": "50488123118",
+  "attempt": "1",
+  "sha": "3e483b85b7b4ecb11edad656efd6603b477ca6a0",
+  "passed": true,
+  "timeline": [
+    {
+      "phase": "Verify cluster and primary",
+      "started_at": "2026-12-19T12:52:22.109766+00:00",
+      "passed": true,
+      "seconds": 1.1794,
+      "ended_at": "2026-12-19T12:52:23.289161+00:00"
+    },
+    {
+      "phase": "Take and verify physical backup",
+      "started_at": "2026-12-19T12:52:23.289221+00:00",
+      "passed": true,
+      "seconds": 2.8033,
+      "ended_at": "2026-12-19T12:52:26.092511+00:00"
+    },
+    {
+      "phase": "Commit markers around UTC target",
+      "started_at": "2026-12-19T12:52:26.092579+00:00",
+      "passed": true,
+      "seconds": 0.7638,
+      "ended_at": "2026-12-19T12:52:26.856414+00:00"
+    },
+    {
+      "phase": "Switch WAL and verify archive",
+      "started_at": "2026-12-19T12:52:26.856470+00:00",
+      "passed": true,
+      "seconds": 0.8538,
+      "ended_at": "2026-12-19T12:52:27.710329+00:00"
+    },
+    {
+      "phase": "Start isolated recovery",
+      "started_at": "2026-12-19T12:52:27.710465+00:00",
+      "passed": true,
+      "seconds": 1.6648,
+      "ended_at": "2026-12-19T12:52:29.375292+00:00"
+    },
+    {
+      "phase": "Confirm target pause and WAL reads",
+      "started_at": "2026-12-19T12:52:29.375360+00:00",
+      "passed": true,
+      "seconds": 1.0279,
+      "ended_at": "2026-12-19T12:52:30.403291+00:00"
+    },
+    {
+      "phase": "Compare target contents",
+      "started_at": "2026-12-19T12:52:30.403362+00:00",
+      "passed": true,
+      "seconds": 0.2021,
+      "ended_at": "2026-12-19T12:52:30.605506+00:00"
+    },
+    {
+      "phase": "Promote and verify a write",
+      "started_at": "2026-12-19T12:52:30.606169+00:00",
+      "passed": true,
+      "seconds": 1.1033,
+      "ended_at": "2026-12-19T12:52:31.709468+00:00"
+    },
+    {
+      "phase": "Stop recovery copy",
+      "started_at": "2026-12-19T12:52:31.709528+00:00",
+      "passed": true,
+      "seconds": 0.2158,
+      "ended_at": "2026-12-19T12:52:31.925323+00:00"
+    },
+    {
+      "phase": "Verify original Service and journal",
+      "started_at": "2026-12-19T12:52:31.925427+00:00",
+      "passed": true,
+      "seconds": 1.0055,
+      "ended_at": "2026-12-19T12:52:32.930906+00:00"
+    }
+  ],
+  "primary": {
+    "system_id": "7720993874435940381",
+    "archive_mode": "on",
+    "wal_level": "replica",
+    "commit_times": "on",
+    "full_pages": "on",
+    "segment_bytes": 16777216,
+    "in_recovery": false,
+    "timeline": 1,
+    "archive_failures": 0
+  },
+  "initial": {
+    "database_id": "7720993874435940381",
+    "started_at": "2026-12-19T12:51:03.812224+00:00",
+    "in_recovery": false,
+    "fsync": "on",
+    "synchronous_commit": "on",
+    "count": 9,
+    "sha256": "5575c2c9c9388eecd7c5d44cf426de9ea16150449bcaa2c01590ae356a923f9b"
+  },
+  "base": {
+    "manifest_sha256": "f79bbb3158558acb632b43b8fd262e864c8e3542470321b81ecc2fe9f0676cc2",
+    "files": 1273,
+    "bytes": 31285552,
+    "wal_range": {
+      "Timeline": 1,
+      "Start-LSN": "0/3000028",
+      "End-LSN": "0/3000100"
+    },
+    "start_segment": "000000010000000000000003",
+    "verified": true
+  },
+  "included": {
+    "id": 42,
+    "xid": "890",
+    "committed_at": "2026-12-19T12:52:26.307841+00:00"
+  },
+  "target_utc": "2026-12-19T12:52:26.587850+00:00",
+  "excluded": {
+    "id": 43,
+    "xid": "891",
+    "committed_at": "2026-12-19T12:52:26.602997+00:00"
+  },
+  "expected": {
+    "releases": {
+      "count": 10,
+      "sha256": "d3ea973f5e302b6e46c1b540524dabcbc248e4f13d28202698d389dc73291a76"
+    },
+    "samples": {
+      "count": 72,
+      "sha256": "40140da5d5b65b4b71b995dac1da91b547bdf9f9642ffeae2322502579bac92a"
+    },
+    "schema_sha256": "b802793e873205bb22f830c1482d20cd31ec6c8f37bd939b5c3d424c0df9b396",
+    "sequence": {
+      "last_value": 42,
+      "is_called": true
+    },
+    "system_id": "7720993874435940381",
+    "server_version": "16.16"
+  },
+  "live_after_commits": {
+    "count": 11,
+    "sha256": "7ea41b8a621b0b518ed2e7c976c504cf073ea7f5cc6df25ffc6ed45b41c1fdd8"
+  },
+  "archive": {
+    "archived_count": 4,
+    "last_archived_wal": "000000010000000000000004",
+    "failed_count": 0,
+    "present": 16777216
+  },
+  "paused": {
+    "in_recovery": true,
+    "paused": true,
+    "replay_lsn": "0/4002110",
+    "last_replay_at": "2026-12-19T12:52:26.307841+00:00",
+    "timeline": 1,
+    "archive_mode": "off",
+    "tcp": ""
+  },
+  "segments": [
+    {
+      "name": "000000010000000000000003",
+      "bytes": 16777216,
+      "sha256": "1fe4aef3d26c305d898afc72bc3b891d30b2b5813078283c61223ceb89b4c117"
+    },
+    {
+      "name": "000000010000000000000004",
+      "bytes": 16777216,
+      "sha256": "af3764cccac71e076a55ddc2e68966218ed08a852ae9cdabd5f6e1b100a59ec2"
+    }
+  ],
+  "recovered": {
+    "releases": {
+      "count": 10,
+      "sha256": "d3ea973f5e302b6e46c1b540524dabcbc248e4f13d28202698d389dc73291a76"
+    },
+    "samples": {
+      "count": 72,
+      "sha256": "40140da5d5b65b4b71b995dac1da91b547bdf9f9642ffeae2322502579bac92a"
+    },
+    "schema_sha256": "b802793e873205bb22f830c1482d20cd31ec6c8f37bd939b5c3d424c0df9b396",
+    "sequence": {
+      "last_value": 74,
+      "is_called": true
+    },
+    "system_id": "7720993874435940381",
+    "server_version": "16.16"
+  },
+  "verified_s": 2.895,
+  "promoted": {
+    "in_recovery": false,
+    "paused": false,
+    "replay_lsn": "0/4002110",
+    "last_replay_at": "2026-12-19T12:52:26.307841+00:00",
+    "timeline": 2,
+    "archive_mode": "off",
+    "tcp": ""
+  },
+  "copy_write": {
+    "id": 75,
+    "count": 11,
+    "sha256": "ce2ae1884629e07d5c01d4e833b1602b0a527c82634b1b42edc03d6bd6cf013e"
+  },
+  "writable_s": 3.999,
+  "final": {
+    "database_id": "7720993874435940381",
+    "started_at": "2026-12-19T12:51:03.812224+00:00",
+    "in_recovery": false,
+    "fsync": "on",
+    "synchronous_commit": "on",
+    "count": 11,
+    "sha256": "7ea41b8a621b0b518ed2e7c976c504cf073ea7f5cc6df25ffc6ed45b41c1fdd8"
+  },
+  "ready": {
+    "status": "ready",
+    "environment": "development",
+    "version": "3e483b85b7b4ecb11edad656efd6603b477ca6a0"
+  }
+}

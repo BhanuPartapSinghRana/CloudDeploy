@@ -1,5 +1,27 @@
 # CloudDeploy validation report
 
+## Point-in-time recovery
+
+[Run 50488123118](https://github.com/BhanuPartapSinghRana/CloudDeploy/actions/runs/50488123118) passed on 19 December 2026 for [3e483b8](https://github.com/BhanuPartapSinghRana/CloudDeploy/commit/3e483b85b7b4ecb11edad656efd6603b477ca6a0). **The recovered copy included release 42 and excluded release 43, which committed 15.147 ms after the target.** All 10 releases and 72 dashboard samples matched the target snapshot, along with the schema fingerprint.
+
+[Recovery report](pitr-50488123118/pitr.md) · [Commit times, WAL evidence and data fingerprints](pitr-50488123118/pitr.json) · [10 phase timings](pitr-50488123118/timeline.csv) · [Verification guide](../docs/DEMO.md#point-in-time-recovery)
+
+| Event | UTC | Outcome |
+| --- | --- | --- |
+| Release 42 committed | 12:52:26.307841 | Present on the source and recovered copy |
+| Recovery target | 12:52:26.587850 | PostgreSQL paused at WAL position `0/4002110` |
+| Release 43 committed | 12:52:26.602997 | Present only on the original timeline |
+
+![PostgreSQL point-in-time recovery boundary, data checks and phase durations](pitr-50488123118/timeline.svg)
+
+**Archive evidence.** PostgreSQL 16.16 produced a 31,285,552-byte physical backup with no bundled WAL. Creating and verifying it took 2.8033 s. The backup ended at WAL position `0/3000100`, before either marker existed. The recovery copy fetched two 16 MiB segments from the archive and advanced past that position. Its last replayed transaction had the exact commit time of release 42. The archiver reported zero failures.
+
+**Independent histories.** PostgreSQL paused on timeline 1 for the comparison. The data and schema matched. The sequence value advanced from 42 to 74 during physical recovery. The verifier left that gap in place. After promotion to timeline 2 the copy accepted release 75 and preserved the ten recovered releases. The source retained its original eleven releases, including 43. Its journal digest stayed unchanged through the copy's write and shutdown.
+
+**Timing and scope.** From the start of copying the verified base, target verification took **2.8950 s** and a verified write on the promoted copy took **3.9990 s**. These overlapping intervals include command transport and checks. The Service stayed on the source. Both instances used the same ephemeral kind pod and the archive shared the source volume. This drill measured neither application failover nor recovery from loss of that volume.
+
+**Validation and cleanup.** All 97 unit tests, six integration tests and ten PITR phases passed. The [job log](https://github.com/BhanuPartapSinghRana/CloudDeploy/actions/runs/50488123118/job/155784911790) confirms the kind cluster was gone at 12:52:40 UTC. Both AWS jobs were skipped. The artifact contains only the Markdown, JSON and CSV reports.
+
 ## Backup and restore
 
 [Run 50483491569](https://github.com/BhanuPartapSinghRana/CloudDeploy/actions/runs/50483491569) passed on 19 December 2026 for [d5c4efe](https://github.com/BhanuPartapSinghRana/CloudDeploy/commit/d5c4efe3c3b6709bebc389aedfb3727e573663c0). **All 8 releases and 74 dashboard samples were recovered** after both tables were emptied and the release sequence was reset. Both API replicas returned and an authenticated write received the next ID.
@@ -19,7 +41,7 @@
 
 **Integrity checks.** The seven releases from the preceding incident checks matched the initial journal. A marker with ID 40 became the eighth release before backup. A full restore to a clean database matched the source before the workflow committed the loss. A new connection then found zero rows in each table and a reset sequence. The in-place restore reproduced every row, the schema fingerprint and the original sequence state. After both health probes passed, the API accepted release 41. SQL and FastAPI agreed on all nine releases.
 
-**Timing and scope.** The intervals overlap. Stopping writers and bringing the replicas back took most of the maintenance interval. The times include command transport and checks on one PostgreSQL 16.16 instance with paused writers. They cannot predict production downtime. The runner held the archive in memory and discarded it after the drill. Off-site storage, point-in-time recovery and volume loss remain untested.
+**Timing and scope.** The intervals overlap. Stopping writers and bringing the replicas back took most of the maintenance interval. The times include command transport and checks on one PostgreSQL 16.16 instance with paused writers. They cannot predict production downtime. The runner held the archive in memory and discarded it after the drill. This logical restore covered neither off-site storage nor volume loss. The [point-in-time test](#point-in-time-recovery) uses a separate physical backup.
 
 **Validation and cleanup.** All 85 unit tests and five integration tests passed. The [job log](https://github.com/BhanuPartapSinghRana/CloudDeploy/actions/runs/50483491569/job/155770721017) confirms removal of the kind cluster at 12:02:42 UTC. AWS publishing and deployment were skipped.
 

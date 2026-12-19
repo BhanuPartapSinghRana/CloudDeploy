@@ -39,7 +39,11 @@ flowchart LR
   loss --> restore[Restore data and sequence from archive]
   restore --> verifyData[Compare both tables and verify API reads and writes]
   abort --> remove[Delete kind cluster]
-  verifyData --> remove
+  verifyData --> physical[Verify physical backup against WAL archive]
+  physical --> markers[Capture target between two API commits]
+  markers --> replayCopy[Recover a copy and compare both tables at target]
+  replayCopy --> promote[Promote copy and prove separate writes]
+  promote --> remove
   remove --> reports
   remove --> gate{Tests passed, main and AWS enabled?}
   gate -- Yes --> publish[OIDC publisher]
@@ -80,6 +84,34 @@ The [archive code](../scripts/postgres_backup.py) runs the matching PostgreSQL t
 The original schema remains in place. A [data-only pg_restore](https://www.postgresql.org/docs/16/app-pgrestore.html) uses the same verified bytes and runs in a single transaction. The comparison covers both tables, their column definitions, constraints, indexes and release identity sequence. Sample latency values use PostgreSQL's binary float representation. After restoration the action scales the API back to two, verifies the Service and writes one more release. On failure, diagnostics and cluster cleanup still run. Only [report files](../scripts/backup_report.py) are eligible for upload.
 
 After a successful main build the publisher can push to the API repository. Each environment uses a different role and a namespace RoleBinding. The runner needs network access to the EKS API. Restrict its runner group to this protected workflow. A publisher cannot deploy through EKS. A deployment role has broad control of workloads and secrets in its own namespace and must be treated as privileged there.
+
+## Point-in-time recovery
+
+The [CI Helm profile](../helm/clouddeploy/ci.yaml) enables [continuous WAL archiving](https://www.postgresql.org/docs/16/continuous-archiving.html) and [commit timestamp tracking](https://www.postgresql.org/docs/16/runtime-config-replication.html#GUC-TRACK-COMMIT-TIMESTAMP) on the development StatefulSet. PostgreSQL writes each completed segment to a temporary file on the same disposable volume, outside `PGDATA`, then renames it. If a file already exists the command accepts only identical bytes. Ordinary development, staging and production values leave these extra arguments empty.
+
+```mermaid
+flowchart TD
+  api[FastAPI] --> source[(Original PostgreSQL)]
+  source -->|archive_command| wal[(WAL archive on temporary PVC)]
+  source -->|pg_basebackup without WAL| base[Physical backup]
+  base --> verify[pg_verifybackup]
+  wal --> verify
+  verify -->|Copy base into a new directory| copy[(Socket-only PostgreSQL)]
+  wal -->|restore_command| copy
+  copy --> pause{Paused at requested time?}
+  pause -->|Yes| compare{Do both tables match the target?}
+  compare -->|Match| fork[Promote on a new timeline and test a write]
+  fork --> recheck[Check the original Service still serves both markers]
+  pause -->|No| stop[Fail the drill and clean up]
+  compare -->|Mismatch| stop
+```
+
+1. The [workflow verifier](../scripts/kind_pitr.py) checks cluster ownership, storage, database identity and the journal from the preceding logical restore. The [PostgreSQL helper](../scripts/postgres_pitr.py) takes a physical [base backup](https://www.postgresql.org/docs/16/app-pgbasebackup.html) with `--wal-method=none`. It checks the SHA-256 manifest and required WAL with [pg_verifybackup](https://www.postgresql.org/docs/16/app-pgverifybackup.html), and confirms the backup contains no WAL files.
+2. FastAPI commits the first marker after the backup. A short transaction holds shared table locks while PostgreSQL reads both tables and its UTC clock. After the second marker, the verifier checks the actual transaction commit times on either side of the target. It requests a WAL switch and waits for the completed segment to reach the archive.
+3. PostgreSQL starts on a private Unix socket using a copy of the backup, `recovery.signal`, an archive-only restore command and [time-based recovery with a pause](https://www.postgresql.org/docs/16/runtime-config-wal.html#RUNTIME-CONFIG-WAL-RECOVERY-TARGET). There is no replication connection or TCP listener. The verifier checks the replay timestamp and the actual segment reads, including the segment archived after the backup. It compares the complete target release journal, sample rows, schema and system identity before promotion.
+4. Resuming replay at the target starts a new timeline. The verifier tests a write on that timeline, stops the copy and checks the original journal through SQL, FastAPI and the Kubernetes Service. The [report writer](../scripts/pitr_report.py) exports only measurements, identifiers and fingerprints. PostgreSQL files and the WAL archive disappear with the pod and cluster.
+
+This arrangement tests the recovery procedure within one failure domain. It cannot demonstrate survival of volume loss, off-site durability, production recovery times or application failover.
 
 ## Runtime
 
