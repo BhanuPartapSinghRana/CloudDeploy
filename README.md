@@ -48,8 +48,10 @@ flowchart LR
   faults --> heal[Check automatic recovery + alert delivery]
   heal --> db[PostgreSQL crash + pod replacement]
   db --> integrity[Verify alerts and committed data]
-  integrity --> metrics[Performance, monitoring and incident reports]
-  integrity -->|main, opt-in| ecr[Immutable SHA in ECR]
+  integrity --> backup[Back up and rehearse a full restore]
+  backup --> restore[Simulate data loss and verify restored data]
+  restore --> metrics[Performance, monitoring and recovery reports]
+  restore -->|main, opt-in| ecr[Immutable SHA in ECR]
   ecr -->|OIDC + environment gates| eks[Helm on EKS]
   eks --> check{Live checks}
   check -->|OK| log[(Release journal)]
@@ -66,6 +68,8 @@ The **kind-monitoring** artifact records [live monitoring checks](reports/README
 After scale-in, the [incident drills](docs/DEMO.md#incident-drills) terminate one API process and remove a different API pod, one at a time. Kubernetes restores each replica. The **kind-incidents** artifact records [recovery times and alert deliveries](reports/README.md#application-failure-drills), pod identities and Service checks.
 
 The [PostgreSQL drills](docs/DEMO.md#postgresql-recovery) stop the server abruptly and then delete its pod after recovery. CI checks that the original volume survives, every committed release matches through SQL and FastAPI, and new writes succeed. The **kind-postgres-incidents** artifact contains [database recovery times, integrity checks and alert receipts](reports/README.md#postgresql-recovery).
+
+The final [backup and restore drill](docs/DEMO.md#backup-and-restore) pauses API writes, creates a PostgreSQL archive and tests a full restore in an empty database. Only after a successful comparison does it clear both application tables, confirm the loss and recover them from the archive. The **kind-postgres-recovery** artifact provides [measured recovery times and integrity checks](reports/README.md#backup-and-restore). The archive stays in runner memory.
 
 AWS releases require a successful kind test, the AWS opt-in and configured trust relationships. Development runs automatically when enabled. Staging and production use manual dispatch on main with GitHub environment protection. See [pipeline and Kubernetes diagrams](docs/ARCHITECTURE.md).
 

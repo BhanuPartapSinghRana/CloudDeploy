@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="960" viewBox="0 0 1160 960" role="img" aria-labelledby="title desc" font-family="Segoe UI,Arial,sans-serif">
+<title id="title">PostgreSQL backup and restore on kind</title>
+<desc id="desc">A full trial restore matched the source. After both tables were emptied, the same archive recovered 8 releases and 74 samples. The chart lists elapsed times for all twelve phases of run 50483491569.</desc>
+<rect x="0" y="0" width="1160" height="960" rx="18" fill="#F5F8FC"/>
+<text x="47" y="41" font-size="16" font-weight="700" text-anchor="start" fill="#007467">CLOUDDEPLOY    /    BACKUP AND RESTORE</text>
+<text x="1112" y="41" font-size="15" font-weight="600" text-anchor="end" fill="#496579">GITHUB ACTIONS    /    50483491569</text>
+<text x="45" y="90" font-size="37" font-weight="700" text-anchor="start" fill="#102E47">PostgreSQL recovery on temporary kind</text>
+<text x="47" y="138" font-size="29" font-weight="700" text-anchor="start" fill="#007467">0.822 s</text>
+<text x="47" y="165" font-size="17" font-weight="600" text-anchor="start" fill="#496579">Loss to verified data</text>
+<text x="417" y="138" font-size="29" font-weight="700" text-anchor="start" fill="#007467">7.522 s</text>
+<text x="417" y="165" font-size="17" font-weight="600" text-anchor="start" fill="#496579">Loss to verified API reads</text>
+<text x="790" y="138" font-size="29" font-weight="700" text-anchor="start" fill="#007467">16.698 s</text>
+<text x="790" y="165" font-size="17" font-weight="600" text-anchor="start" fill="#496579">Full maintenance interval</text>
+<path d="M390 114 L390 170" stroke="#DFE7EF" fill="none"/>
+<path d="M760 114 L760 170" stroke="#DFE7EF" fill="none"/>
+<rect x="27" y="195" width="1106" height="238" rx="13" fill="#FFFFFF"/>
+<text x="49" y="231" font-size="22" font-weight="700" text-anchor="start" fill="#102E47">Integrity checks</text>
+<text x="1106" y="230" font-size="16" font-weight="600" text-anchor="end" fill="#496579">Custom archive   /   4,979 bytes</text>
+<text x="50" y="275" font-size="17" font-weight="600" text-anchor="start" fill="#496579">Checkpoint</text>
+<text x="365" y="275" font-size="18" font-weight="700" text-anchor="middle" fill="#185AA6">Source</text>
+<text x="365" y="318" font-size="21" font-weight="700" text-anchor="middle" fill="#185AA6">8</text>
+<text x="365" y="358" font-size="21" font-weight="700" text-anchor="middle" fill="#185AA6">74</text>
+<text x="365" y="398" font-size="17" font-weight="700" text-anchor="middle" fill="#185AA6">40 · called</text>
+<text x="575" y="275" font-size="18" font-weight="700" text-anchor="middle" fill="#007467">Trial restore</text>
+<text x="575" y="318" font-size="21" font-weight="700" text-anchor="middle" fill="#007467">8</text>
+<text x="575" y="358" font-size="21" font-weight="700" text-anchor="middle" fill="#007467">74</text>
+<text x="575" y="398" font-size="17" font-weight="700" text-anchor="middle" fill="#007467">40 · called</text>
+<rect x="687" y="249" width="196" height="167" rx="10" fill="#FFF1EE"/>
+<text x="785" y="275" font-size="18" font-weight="700" text-anchor="middle" fill="#B43C31">After loss</text>
+<text x="785" y="318" font-size="21" font-weight="700" text-anchor="middle" fill="#B43C31">0</text>
+<text x="785" y="358" font-size="21" font-weight="700" text-anchor="middle" fill="#B43C31">0</text>
+<text x="785" y="398" font-size="17" font-weight="700" text-anchor="middle" fill="#B43C31">1 · reset</text>
+<rect x="897" y="249" width="196" height="167" rx="10" fill="#E9F8F3"/>
+<text x="995" y="275" font-size="18" font-weight="700" text-anchor="middle" fill="#007467">Restored</text>
+<text x="995" y="318" font-size="21" font-weight="700" text-anchor="middle" fill="#007467">8</text>
+<text x="995" y="358" font-size="21" font-weight="700" text-anchor="middle" fill="#007467">74</text>
+<text x="995" y="398" font-size="17" font-weight="700" text-anchor="middle" fill="#007467">40 · called</text>
+<path d="M49 289 L1108 289" stroke="#DFE7EF" fill="none"/>
+<text x="50" y="318" font-size="18" font-weight="600" text-anchor="start" fill="#102E47">Release rows</text>
+<text x="50" y="358" font-size="18" font-weight="600" text-anchor="start" fill="#102E47">Sample rows</text>
+<text x="50" y="398" font-size="18" font-weight="600" text-anchor="start" fill="#102E47">Release sequence</text>
+<rect x="27" y="450" width="1106" height="450" rx="13" fill="#FFFFFF"/>
+<text x="49" y="488" font-size="22" font-weight="700" text-anchor="start" fill="#102E47">Elapsed time by phase</text>
+<text x="1106" y="487" font-size="17" font-weight="700" text-anchor="end" fill="#007467">12 checks passed    /    New release ID 41</text>
+<path d="M338.0 534 L338.0 877" stroke="#DFE7EF" fill="none"/>
+<text x="338.0" y="524" font-size="15" font-weight="500" text-anchor="middle" fill="#496579">0 s</text>
+<path d="M466.8 534 L466.8 877" stroke="#DFE7EF" fill="none"/>
+<text x="466.8" y="524" font-size="15" font-weight="500" text-anchor="middle" fill="#496579">2 s</text>
+<path d="M595.6 534 L595.6 877" stroke="#DFE7EF" fill="none"/>
+<text x="595.6" y="524" font-size="15" font-weight="500" text-anchor="middle" fill="#496579">4 s</text>
+<path d="M724.4 534 L724.4 877" stroke="#DFE7EF" fill="none"/>
+<text x="724.4" y="524" font-size="15" font-weight="500" text-anchor="middle" fill="#496579">6 s</text>
+<path d="M853.2 534 L853.2 877" stroke="#DFE7EF" fill="none"/>
+<text x="853.2" y="524" font-size="15" font-weight="500" text-anchor="middle" fill="#496579">8 s</text>
+<path d="M982.0 534 L982.0 877" stroke="#DFE7EF" fill="none"/>
+<text x="982.0" y="524" font-size="15" font-weight="500" text-anchor="middle" fill="#496579">10 s</text>
+<text x="50" y="557.0" font-size="17" font-weight="500" text-anchor="start" fill="#102E47">Preflight and marker</text>
+<rect x="338" y="544.0" width="59.49" height="14" rx="3" fill="#185AA6"/>
+<text x="1106" y="557.0" font-size="16" font-weight="600" text-anchor="end" fill="#102E47">0.9238 s</text>
+<text x="50" y="585.6" font-size="17" font-weight="500" text-anchor="start" fill="#102E47">Pause API writers</text>
+<rect x="338" y="572.6" width="468.36" height="14" rx="3" fill="#185AA6"/>
+<text x="1106" y="585.6" font-size="16" font-weight="600" text-anchor="end" fill="#102E47">7.2726 s</text>
+<text x="50" y="614.2" font-size="17" font-weight="500" text-anchor="start" fill="#102E47">Capture baseline</text>
+<rect x="338" y="601.2" width="7.87" height="14" rx="3" fill="#185AA6"/>
+<text x="1106" y="614.2" font-size="16" font-weight="600" text-anchor="end" fill="#102E47">0.1222 s</text>
+<text x="50" y="642.8" font-size="17" font-weight="500" text-anchor="start" fill="#102E47">Create backup</text>
+<rect x="338" y="629.8" width="12.87" height="14" rx="3" fill="#185AA6"/>
+<text x="1106" y="642.8" font-size="16" font-weight="600" text-anchor="end" fill="#102E47">0.1999 s</text>
+<text x="50" y="671.4" font-size="17" font-weight="500" text-anchor="start" fill="#102E47">Rehearse full restore</text>
+<rect x="338" y="658.4" width="75.75" height="14" rx="3" fill="#185AA6"/>
+<text x="1106" y="671.4" font-size="16" font-weight="600" text-anchor="end" fill="#102E47">1.1762 s</text>
+<text x="50" y="700.0" font-size="17" font-weight="500" text-anchor="start" fill="#102E47">Commit simulated loss</text>
+<rect x="338" y="687.0" width="44.15" height="14" rx="3" fill="#B43C31"/>
+<text x="1106" y="700.0" font-size="16" font-weight="600" text-anchor="end" fill="#102E47">0.6855 s</text>
+<text x="50" y="728.6" font-size="17" font-weight="500" text-anchor="start" fill="#102E47">Verify empty tables</text>
+<rect x="338" y="715.6" width="12.06" height="14" rx="3" fill="#B43C31"/>
+<text x="1106" y="728.6" font-size="16" font-weight="600" text-anchor="end" fill="#102E47">0.1872 s</text>
+<text x="50" y="757.2" font-size="17" font-weight="500" text-anchor="start" fill="#102E47">Restore application data</text>
+<rect x="338" y="744.2" width="31.86" height="14" rx="3" fill="#007467"/>
+<text x="1106" y="757.2" font-size="16" font-weight="600" text-anchor="end" fill="#102E47">0.4947 s</text>
+<text x="50" y="785.8" font-size="17" font-weight="500" text-anchor="start" fill="#102E47">Compare restored database</text>
+<rect x="338" y="772.8" width="9.02" height="14" rx="3" fill="#007467"/>
+<text x="1106" y="785.8" font-size="16" font-weight="600" text-anchor="end" fill="#102E47">0.1400 s</text>
+<text x="50" y="814.4" font-size="17" font-weight="500" text-anchor="start" fill="#102E47">Resume API replicas</text>
+<rect x="338" y="801.4" width="422.61" height="14" rx="3" fill="#007467"/>
+<text x="1106" y="814.4" font-size="16" font-weight="600" text-anchor="end" fill="#102E47">6.5622 s</text>
+<text x="50" y="843.0" font-size="17" font-weight="500" text-anchor="start" fill="#102E47">Verify Service reads</text>
+<rect x="338" y="830.0" width="8.86" height="14" rx="3" fill="#007467"/>
+<text x="1106" y="843.0" font-size="16" font-weight="600" text-anchor="end" fill="#102E47">0.1375 s</text>
+<text x="50" y="871.6" font-size="17" font-weight="500" text-anchor="start" fill="#102E47">Commit and read new release</text>
+<rect x="338" y="858.6" width="42.37" height="14" rx="3" fill="#007467"/>
+<text x="1106" y="871.6" font-size="16" font-weight="600" text-anchor="end" fill="#102E47">0.6579 s</text>
+<text x="47" y="935" font-size="17" font-weight="500" text-anchor="start" fill="#496579">The maintenance interval runs from the API pause request through verified Service reads. It includes the trial restore.</text>
+</svg>

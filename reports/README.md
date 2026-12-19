@@ -1,5 +1,28 @@
 # CloudDeploy validation report
 
+## Backup and restore
+
+[Run 50483491569](https://github.com/BhanuPartapSinghRana/CloudDeploy/actions/runs/50483491569) passed on 19 December 2026 for [d5c4efe](https://github.com/BhanuPartapSinghRana/CloudDeploy/commit/d5c4efe3c3b6709bebc389aedfb3727e573663c0). **All 8 releases and 74 dashboard samples were recovered** after both tables were emptied and the release sequence was reset. Both API replicas returned and an authenticated write received the next ID.
+
+[Recovery report](backup-50483491569/recovery.md) · [Checkpoint fingerprints and write evidence](backup-50483491569/recovery.json) · [12 phase timings](backup-50483491569/timeline.csv) · [Demo and verification commands](../docs/DEMO.md#backup-and-restore)
+
+| Measured interval | Elapsed |
+| --- | ---: |
+| Create a 4,979-byte PostgreSQL archive | 0.1999 s |
+| Rehearse a full restore into an empty database and compare it | 1.1762 s |
+| Restore data into the original schema, including target checks | 0.4947 s |
+| Confirmed loss to verified database contents | 0.8221 s |
+| Confirmed loss to verified API reads through the Kubernetes Service | 7.5220 s |
+| API pause request to verified Service reads, including backup and rehearsal | 16.6982 s |
+
+![PostgreSQL backup, committed data loss, restored rows and elapsed time by phase](backup-50483491569/timeline.svg)
+
+**Integrity checks.** The seven releases from the preceding incident checks matched the initial journal. A marker with ID 40 became the eighth release before backup. A full restore to a clean database matched the source before the workflow committed the loss. A new connection then found zero rows in each table and a reset sequence. The in-place restore reproduced every row, the schema fingerprint and the original sequence state. After both health probes passed, the API accepted release 41. SQL and FastAPI agreed on all nine releases.
+
+**Timing and scope.** The intervals overlap. Stopping writers and bringing the replicas back took most of the maintenance interval. The times include command transport and checks on one PostgreSQL 16.16 instance with paused writers. They cannot predict production downtime. The runner held the archive in memory and discarded it after the drill. Off-site storage, point-in-time recovery and volume loss remain untested.
+
+**Validation and cleanup.** All 85 unit tests and five integration tests passed. The [job log](https://github.com/BhanuPartapSinghRana/CloudDeploy/actions/runs/50483491569/job/155770721017) confirms removal of the kind cluster at 12:02:42 UTC. AWS publishing and deployment were skipped.
+
 ## PostgreSQL recovery
 
 [Run 50480581391](https://github.com/BhanuPartapSinghRana/CloudDeploy/actions/runs/50480581391) passed on 19 December 2026 for [15ad467](https://github.com/BhanuPartapSinghRana/CloudDeploy/commit/15ad467051017a8b7d39fb92c0de8b30554b98fa). **Both faults recovered automatically and every committed release survived.** The API process remained live while database-backed requests briefly returned HTTP 503.

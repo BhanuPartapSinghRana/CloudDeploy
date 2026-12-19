@@ -31,7 +31,15 @@ flowchart LR
   crash --> replay[Verify automatic recovery, alert and journal]
   replay --> recreate[Delete database pod and retain PVC]
   recreate --> persist[Verify new pod UID, alert, rows and writes]
-  persist --> remove[Delete kind cluster]
+  persist --> pause[Pause API writers and capture both tables]
+  pause --> dump[Stream pg_dump to runner memory]
+  dump --> testRestore{Full restore matches source?}
+  testRestore -- No --> abort[Fail without clearing tables]
+  testRestore -- Yes --> loss[Commit row loss and verify empty tables]
+  loss --> restore[Restore data and sequence from archive]
+  restore --> verifyData[Compare both tables and verify API reads and writes]
+  abort --> remove[Delete kind cluster]
+  verifyData --> remove
   remove --> reports
   remove --> gate{Tests passed, main and AWS enabled?}
   gate -- Yes --> publish[OIDC publisher]
@@ -64,6 +72,12 @@ The restart rule detects an increase in the API container restart counter. The p
 The [database verifier](../scripts/kind_postgres.py) requires a successful API incident report for the current run and SHA. It checks the isolated cluster, the Helm StatefulSet, the named PostgreSQL container and the bound volume claim before each fault. The kubelet restarts the crashed server. The StatefulSet controller replaces the deleted pod under the same name with a new UID. The second alert compares pod UIDs so a replacement between scrapes cannot hide the loss of the original pod.
 
 The [data comparison](../scripts/postgres_data.py) reads all releases directly through a local Unix socket inside PostgreSQL and independently through FastAPI. CI normalizes timestamp offsets to UTC, compares every field in descending ID order and records row counts and SHA-256 digests. The API page is limited to 100 rows. A larger journal fails the drill to prevent a partial comparison. Every marker write must return HTTP 201 and append exactly one row. The [report writer](../scripts/postgres_report.py) omits credentials and row contents.
+
+The [backup drill](../scripts/kind_backup.py) accepts only the preceding successful PostgreSQL report for the same run and commit. It checks cluster ownership, StatefulSet, database pod, claim, volume and the live journal. An authenticated marker identifies this run and attempt. Scaling the API to zero uses Kubernetes [HPA maintenance mode](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/#implicit-maintenance-mode-deactivation). The job waits for terminating pods to exit so their final dashboard writes are included.
+
+The [archive code](../scripts/postgres_backup.py) runs the matching PostgreSQL tools inside the database pod. A binary stream carries one [custom-format pg_dump](https://www.postgresql.org/docs/16/app-pgdump.html) to runner memory. The job verifies the digest and archive contents, restores into a fresh database created from `template0`, compares it with the source and removes that copy. Before clearing data the verifier checks the source again. Inside an exclusive transaction it checks the database name, system identifier, counts and marker. After committing it verifies empty tables and a reset sequence with another connection.
+
+The original schema remains in place. A [data-only pg_restore](https://www.postgresql.org/docs/16/app-pgrestore.html) uses the same verified bytes and runs in a single transaction. The comparison covers both tables, their column definitions, constraints, indexes and release identity sequence. Sample latency values use PostgreSQL's binary float representation. After restoration the action scales the API back to two, verifies the Service and writes one more release. On failure, diagnostics and cluster cleanup still run. Only [report files](../scripts/backup_report.py) are eligible for upload.
 
 After a successful main build the publisher can push to the API repository. Each environment uses a different role and a namespace RoleBinding. The runner needs network access to the EKS API. Restrict its runner group to this protected workflow. A publisher cannot deploy through EKS. A deployment role has broad control of workloads and secrets in its own namespace and must be treated as privileged there.
 

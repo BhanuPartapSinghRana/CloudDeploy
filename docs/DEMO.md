@@ -14,7 +14,8 @@ Leave the repository variable `AWS_ENABLED` set to `false`. In **Actions → Clo
 6. In the same step, find **Deploy Prometheus, Grafana and Alertmanager in kind** and **Verify dashboards, alerts, load and HPA scale-out and scale-in**. The stack starts before the load client. The log shows request rate, Prometheus rule state and whether Alertmanager currently has an active alert.
 7. Watch **Exercise API process termination and pod loss, verify alerts and recovery** after the load alert clears. The two [incident drills](#incident-drills) run sequentially.
 8. Watch **Verify PostgreSQL crash recovery, pod replacement, alerts and journal integrity**. Check the [database evidence](#postgresql-recovery) after both faults.
-9. Confirm cluster removal and skipped AWS jobs. Open the run summary or download the artifacts within seven days. On failure, inspect the image job log and any partial reports.
+9. Watch **Back up PostgreSQL, rehearse restoration, simulate data loss and verify recovery** and follow the [backup and restore checklist](#backup-and-restore).
+10. Confirm cluster removal and skipped AWS jobs. Open the run summary or download the artifacts within seven days. On failure, inspect the image job log and any partial reports.
 
 | Artifact | Evidence |
 | --- | --- |
@@ -26,6 +27,7 @@ Leave the repository variable `AWS_ENABLED` set to `false`. In **Actions → Clo
 | `kind-monitoring` | `monitoring.json` contains component versions, PromQL, observed values, states and webhook evidence. `signals.csv` aligns the sampled metrics with elapsed client time. |
 | `kind-incidents` | `incidents.md` summarizes the fault, impact and recovery. `incidents.json` contains identities, PromQL, timeline and matched receipts. `timeline.csv` records individual observations. |
 | `kind-postgres-incidents` | `incidents.md` summarizes each database fault. `incidents.json` records Kubernetes and database identities, journal digests, PromQL and receipt pairs. `timeline.csv` records readiness, liveness, journal reads and alert states. |
+| `kind-postgres-recovery` | `recovery.md` summarizes integrity and timings. `recovery.json` contains the archive digest, checkpoint fingerprints and write evidence. `timeline.csv` records UTC timestamps and duration for each phase. |
 
 The CI load alert evaluates every five seconds. It requires more than ten successful release reads per second over a 45-second rate window for ten seconds. Look for a firing notification during load and a resolved notification with the same fingerprint and start time after traffic stops. The rolling window can keep the alert active during cooldown. The five service rules retain their normal thresholds. This test verifies the notification path and checks their evaluation health. It does not force five separate incidents.
 
@@ -62,7 +64,37 @@ The database drills run against `clouddeploy-db-0` in the hosted development clu
 3. Inspect the probe timeline from one pinned API pod. A database outage can return HTTP 503 for readiness and journal reads while liveness stays HTTP 200. These are separate requests, and their statuses can differ as connections recover. CI checks the full journal again through the Kubernetes Service after each new write.
 4. Match the old pod UID in Prometheus and Alertmanager and check the firing and resolved webhook receipts share a fingerprint and start time. Each rule evaluates every five seconds with a five-second hold and 60-second lookback. Delivery can occur after the database is healthy again.
 
-This test covers one PostgreSQL instance and its existing volume. Volume loss, backup restore, multi-node failover, transactional behavior of uncommitted writes and RDS are outside its scope. The dashboard counters continue to change and are excluded from the journal comparison.
+These two incidents cover one PostgreSQL instance and its existing volume. Dashboard counters keep changing during the incidents. The next drill pauses writers to compare dashboard data as well.
+
+## Backup and restore
+
+Open the [measured backup report](../reports/README.md#backup-and-restore) or inspect the `kind-postgres-recovery` artifact from the same run. The job pauses the API during this test. It uses only the disposable kind database.
+
+1. Check that `initial` in `recovery.json` matches `final_data` in the PostgreSQL incident artifact. A new authenticated marker becomes the last release before backup.
+2. Compare `source` with `trial`. The full restore must reproduce all release and sample rows, schema checks and sequence state in a clean database before the job can clear any source rows.
+3. Check `empty` for two zero counts, a reset identity sequence and the original schema fingerprint. The check reads committed state from a new connection.
+4. Compare `restored` with `source`. Every field and digest must agree. After two API replicas return, check `ready`, `live` and `after_write`. The new marker must receive the next ID and appear in the SQL and HTTP journal with every prior record.
+5. Compare `loss_to_verified_s`, `loss_to_service_s` and `maintenance_s`. The first two start at confirmation of the loss transaction. The maintenance interval starts earlier, at the scale-down request. It includes the backup and rehearsal. These workflow observations cannot establish exact client outage times.
+
+To check the reported fingerprints yourself, run this from the repository in a POSIX shell with GitHub CLI and Python 3. Set `RUN_ID` to the number in the Actions URL. You can also run the Python portion on the saved `reports/backup-<run-id>/recovery.json` after the artifact expires.
+
+```sh
+gh run download "${RUN_ID:?Set RUN_ID first}" -n kind-postgres-recovery -D ".local/backup-$RUN_ID"
+python3 - ".local/backup-$RUN_ID/recovery.json" <<'PY'
+import json, sys
+from pathlib import Path
+
+r = json.loads(Path(sys.argv[1]).read_text())
+assert r["passed"] and r["source"] == r["trial"] == r["restored"]
+for table in ("releases", "samples"):
+    assert r["source"][table]["count"] > 0 and r["empty"][table]["count"] == 0
+    print(table, r["restored"][table])
+assert r["after_write"]["marker_id"] == r["restored"]["sequence"]["last_value"] + 1
+print("Verified report for run", r["run_id"], "commit", r["sha"])
+PY
+```
+
+The archive is ephemeral. This demonstration tests a logical backup of one database with paused writers. Retained off-site backups, point-in-time recovery, lost volumes, cluster-wide roles, multi-node failover and RDS require separate validation.
 
 ## Walkthrough
 

@@ -1,0 +1,209 @@
+{
+  "run_id": "50483491569",
+  "attempt": "1",
+  "sha": "d5c4efe3c3b6709bebc389aedfb3727e573663c0",
+  "passed": true,
+  "timeline": [
+    {
+      "phase": "Preflight and marker",
+      "started_at": "2026-12-19T12:02:17.312979+00:00",
+      "passed": true,
+      "seconds": 0.9238,
+      "ended_at": "2026-12-19T12:02:18.236781+00:00"
+    },
+    {
+      "phase": "Pause API writers",
+      "started_at": "2026-12-19T12:02:18.236832+00:00",
+      "passed": true,
+      "seconds": 7.2726,
+      "ended_at": "2026-12-19T12:02:25.509422+00:00"
+    },
+    {
+      "phase": "Capture baseline",
+      "started_at": "2026-12-19T12:02:25.509584+00:00",
+      "passed": true,
+      "seconds": 0.1222,
+      "ended_at": "2026-12-19T12:02:25.631827+00:00"
+    },
+    {
+      "phase": "Create backup",
+      "started_at": "2026-12-19T12:02:25.631870+00:00",
+      "passed": true,
+      "seconds": 0.1999,
+      "ended_at": "2026-12-19T12:02:25.831748+00:00"
+    },
+    {
+      "phase": "Rehearse full restore",
+      "started_at": "2026-12-19T12:02:25.831812+00:00",
+      "passed": true,
+      "seconds": 1.1762,
+      "ended_at": "2026-12-19T12:02:27.008040+00:00"
+    },
+    {
+      "phase": "Commit simulated loss",
+      "started_at": "2026-12-19T12:02:27.008160+00:00",
+      "passed": true,
+      "seconds": 0.6855,
+      "ended_at": "2026-12-19T12:02:27.693701+00:00"
+    },
+    {
+      "phase": "Verify empty tables",
+      "started_at": "2026-12-19T12:02:27.693777+00:00",
+      "passed": true,
+      "seconds": 0.1872,
+      "ended_at": "2026-12-19T12:02:27.881021+00:00"
+    },
+    {
+      "phase": "Restore application data",
+      "started_at": "2026-12-19T12:02:27.881097+00:00",
+      "passed": true,
+      "seconds": 0.4947,
+      "ended_at": "2026-12-19T12:02:28.375822+00:00"
+    },
+    {
+      "phase": "Compare restored database",
+      "started_at": "2026-12-19T12:02:28.375888+00:00",
+      "passed": true,
+      "seconds": 0.14,
+      "ended_at": "2026-12-19T12:02:28.515899+00:00"
+    },
+    {
+      "phase": "Resume API replicas",
+      "started_at": "2026-12-19T12:02:28.515949+00:00",
+      "passed": true,
+      "seconds": 6.5622,
+      "ended_at": "2026-12-19T12:02:35.078197+00:00"
+    },
+    {
+      "phase": "Verify Service reads",
+      "started_at": "2026-12-19T12:02:35.078255+00:00",
+      "passed": true,
+      "seconds": 0.1375,
+      "ended_at": "2026-12-19T12:02:35.215746+00:00"
+    },
+    {
+      "phase": "Commit and read new release",
+      "started_at": "2026-12-19T12:02:35.215795+00:00",
+      "passed": true,
+      "seconds": 0.6579,
+      "ended_at": "2026-12-19T12:02:35.873705+00:00"
+    }
+  ],
+  "initial": {
+    "database_id": "7720981141702078497",
+    "started_at": "2026-12-19T12:01:18.545248+00:00",
+    "in_recovery": false,
+    "fsync": "on",
+    "synchronous_commit": "on",
+    "count": 7,
+    "sha256": "1fa9502b92dc402a47fbd97081382597af6778de1d9f3f1294f397468ea365ed"
+  },
+  "before_write": {
+    "database_id": "7720981141702078497",
+    "started_at": "2026-12-19T12:01:18.545248+00:00",
+    "in_recovery": false,
+    "fsync": "on",
+    "synchronous_commit": "on",
+    "count": 8,
+    "sha256": "407124876d03478c92c7594ea1b358ebc3db643f38ca003b2c535d71ebd0c4cb",
+    "marker_id": 40,
+    "marker_version": "backup-50483491569-1"
+  },
+  "source": {
+    "releases": {
+      "count": 8,
+      "sha256": "407124876d03478c92c7594ea1b358ebc3db643f38ca003b2c535d71ebd0c4cb"
+    },
+    "samples": {
+      "count": 74,
+      "sha256": "9d3b01c33c7efcac74c150dcf1cbe0cd12e7028f0c076b2cff8ddbfa1bfacd16"
+    },
+    "schema_sha256": "b802793e873205bb22f830c1482d20cd31ec6c8f37bd939b5c3d424c0df9b396",
+    "sequence": {
+      "last_value": 40,
+      "is_called": true
+    },
+    "system_id": "7720981141702078497",
+    "server_version": "16.16"
+  },
+  "archive": {
+    "format": "custom",
+    "bytes": 4979,
+    "sha256": "d2f2de5d5402f75db01d8f30ee435d2beedc5d0afed199017bb7d9a207286f57"
+  },
+  "trial": {
+    "releases": {
+      "count": 8,
+      "sha256": "407124876d03478c92c7594ea1b358ebc3db643f38ca003b2c535d71ebd0c4cb"
+    },
+    "samples": {
+      "count": 74,
+      "sha256": "9d3b01c33c7efcac74c150dcf1cbe0cd12e7028f0c076b2cff8ddbfa1bfacd16"
+    },
+    "schema_sha256": "b802793e873205bb22f830c1482d20cd31ec6c8f37bd939b5c3d424c0df9b396",
+    "sequence": {
+      "last_value": 40,
+      "is_called": true
+    },
+    "system_id": "7720981141702078497",
+    "server_version": "16.16"
+  },
+  "empty": {
+    "releases": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "samples": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "schema_sha256": "b802793e873205bb22f830c1482d20cd31ec6c8f37bd939b5c3d424c0df9b396",
+    "sequence": {
+      "last_value": 1,
+      "is_called": false
+    },
+    "system_id": "7720981141702078497",
+    "server_version": "16.16"
+  },
+  "restored": {
+    "releases": {
+      "count": 8,
+      "sha256": "407124876d03478c92c7594ea1b358ebc3db643f38ca003b2c535d71ebd0c4cb"
+    },
+    "samples": {
+      "count": 74,
+      "sha256": "9d3b01c33c7efcac74c150dcf1cbe0cd12e7028f0c076b2cff8ddbfa1bfacd16"
+    },
+    "schema_sha256": "b802793e873205bb22f830c1482d20cd31ec6c8f37bd939b5c3d424c0df9b396",
+    "sequence": {
+      "last_value": 40,
+      "is_called": true
+    },
+    "system_id": "7720981141702078497",
+    "server_version": "16.16"
+  },
+  "loss_to_verified_s": 0.8221,
+  "ready": {
+    "status": "ready",
+    "environment": "development",
+    "version": "d5c4efe3c3b6709bebc389aedfb3727e573663c0"
+  },
+  "live": {
+    "status": "ok",
+    "version": "d5c4efe3c3b6709bebc389aedfb3727e573663c0"
+  },
+  "available": 2,
+  "maintenance_s": 16.6982,
+  "loss_to_service_s": 7.522,
+  "after_write": {
+    "database_id": "7720981141702078497",
+    "started_at": "2026-12-19T12:01:18.545248+00:00",
+    "in_recovery": false,
+    "fsync": "on",
+    "synchronous_commit": "on",
+    "count": 9,
+    "sha256": "4c48feaace10eecf181c1b3731dfc78723f71c81b060622a60b472dcbf871f17",
+    "marker_id": 41,
+    "marker_version": "backup-50483491569-1-restored"
+  }
+}
