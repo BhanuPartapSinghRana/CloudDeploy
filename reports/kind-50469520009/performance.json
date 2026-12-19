@@ -1,0 +1,582 @@
+{
+  "sha": "ea64a553fd4daf83cfb8e8957b35c76ff9c98cf2",
+  "passed": true,
+  "samples": [
+    {
+      "at": "2026-12-19T09:19:24.235371+00:00",
+      "phase": "baseline",
+      "cpu_percent": null,
+      "desired": 0,
+      "replicas": 1,
+      "ready": 1,
+      "available": 1,
+      "active": false
+    },
+    {
+      "at": "2026-12-19T09:19:29.333595+00:00",
+      "phase": "baseline",
+      "cpu_percent": null,
+      "desired": 0,
+      "replicas": 1,
+      "ready": 1,
+      "available": 1,
+      "active": false
+    },
+    {
+      "at": "2026-12-19T09:19:34.430463+00:00",
+      "phase": "baseline",
+      "cpu_percent": null,
+      "desired": 0,
+      "replicas": 1,
+      "ready": 1,
+      "available": 1,
+      "active": false
+    },
+    {
+      "at": "2026-12-19T09:19:39.565943+00:00",
+      "phase": "baseline",
+      "cpu_percent": null,
+      "desired": 2,
+      "replicas": 2,
+      "ready": 1,
+      "available": 1,
+      "active": false
+    },
+    {
+      "at": "2026-12-19T09:19:44.662222+00:00",
+      "phase": "baseline",
+      "cpu_percent": null,
+      "desired": 2,
+      "replicas": 2,
+      "ready": 2,
+      "available": 1,
+      "active": false
+    },
+    {
+      "at": "2026-12-19T09:19:49.760437+00:00",
+      "phase": "baseline",
+      "cpu_percent": null,
+      "desired": 2,
+      "replicas": 2,
+      "ready": 2,
+      "available": 2,
+      "active": false
+    },
+    {
+      "at": "2026-12-19T09:19:54.857354+00:00",
+      "phase": "baseline",
+      "cpu_percent": 5,
+      "desired": 2,
+      "replicas": 2,
+      "ready": 2,
+      "available": 2,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:19:59.965034+00:00",
+      "phase": "baseline",
+      "cpu_percent": 5,
+      "desired": 2,
+      "replicas": 2,
+      "ready": 2,
+      "available": 2,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:20:04.650524+00:00",
+      "phase": "load",
+      "cpu_percent": 5,
+      "desired": 2,
+      "replicas": 2,
+      "ready": 2,
+      "available": 2,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:20:08.963988+00:00",
+      "phase": "load",
+      "cpu_percent": 5,
+      "desired": 2,
+      "replicas": 2,
+      "ready": 2,
+      "available": 2,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:20:13.251839+00:00",
+      "phase": "load",
+      "cpu_percent": 5,
+      "desired": 2,
+      "replicas": 2,
+      "ready": 2,
+      "available": 2,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:20:17.555197+00:00",
+      "phase": "load",
+      "cpu_percent": 5,
+      "desired": 2,
+      "replicas": 2,
+      "ready": 2,
+      "available": 2,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:20:21.843687+00:00",
+      "phase": "load",
+      "cpu_percent": 5,
+      "desired": 2,
+      "replicas": 2,
+      "ready": 2,
+      "available": 2,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:20:26.210606+00:00",
+      "phase": "load",
+      "cpu_percent": 318,
+      "desired": 4,
+      "replicas": 4,
+      "ready": 2,
+      "available": 2,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:20:30.556526+00:00",
+      "phase": "load",
+      "cpu_percent": 318,
+      "desired": 4,
+      "replicas": 4,
+      "ready": 4,
+      "available": 2,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:20:34.921711+00:00",
+      "phase": "load",
+      "cpu_percent": 318,
+      "desired": 4,
+      "replicas": 4,
+      "ready": 4,
+      "available": 4,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:20:39.278613+00:00",
+      "phase": "load",
+      "cpu_percent": 888,
+      "desired": 4,
+      "replicas": 4,
+      "ready": 4,
+      "available": 4,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:20:43.640601+00:00",
+      "phase": "load",
+      "cpu_percent": 888,
+      "desired": 4,
+      "replicas": 4,
+      "ready": 4,
+      "available": 4,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:20:47.970443+00:00",
+      "phase": "load",
+      "cpu_percent": 888,
+      "desired": 4,
+      "replicas": 4,
+      "ready": 4,
+      "available": 4,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:20:52.324873+00:00",
+      "phase": "load",
+      "cpu_percent": 888,
+      "desired": 4,
+      "replicas": 4,
+      "ready": 4,
+      "available": 4,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:20:56.641089+00:00",
+      "phase": "load",
+      "cpu_percent": 722,
+      "desired": 4,
+      "replicas": 4,
+      "ready": 4,
+      "available": 4,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:21:00.985513+00:00",
+      "phase": "load",
+      "cpu_percent": 722,
+      "desired": 4,
+      "replicas": 4,
+      "ready": 4,
+      "available": 4,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:21:05.305865+00:00",
+      "phase": "load",
+      "cpu_percent": 722,
+      "desired": 4,
+      "replicas": 4,
+      "ready": 4,
+      "available": 4,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:21:09.638544+00:00",
+      "phase": "load",
+      "cpu_percent": 736,
+      "desired": 4,
+      "replicas": 4,
+      "ready": 4,
+      "available": 4,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:21:13.971646+00:00",
+      "phase": "load",
+      "cpu_percent": 736,
+      "desired": 4,
+      "replicas": 4,
+      "ready": 4,
+      "available": 4,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:21:18.335705+00:00",
+      "phase": "load",
+      "cpu_percent": 736,
+      "desired": 4,
+      "replicas": 4,
+      "ready": 4,
+      "available": 4,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:21:22.690750+00:00",
+      "phase": "load",
+      "cpu_percent": 736,
+      "desired": 4,
+      "replicas": 4,
+      "ready": 4,
+      "available": 4,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:21:27.058493+00:00",
+      "phase": "load",
+      "cpu_percent": 751,
+      "desired": 4,
+      "replicas": 4,
+      "ready": 4,
+      "available": 4,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:21:31.390368+00:00",
+      "phase": "load",
+      "cpu_percent": 751,
+      "desired": 4,
+      "replicas": 4,
+      "ready": 4,
+      "available": 4,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:21:35.844510+00:00",
+      "phase": "cooldown",
+      "cpu_percent": 751,
+      "desired": 4,
+      "replicas": 4,
+      "ready": 4,
+      "available": 4,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:21:40.944580+00:00",
+      "phase": "cooldown",
+      "cpu_percent": 723,
+      "desired": 4,
+      "replicas": 4,
+      "ready": 4,
+      "available": 4,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:21:46.042070+00:00",
+      "phase": "cooldown",
+      "cpu_percent": 723,
+      "desired": 4,
+      "replicas": 4,
+      "ready": 4,
+      "available": 4,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:21:51.141568+00:00",
+      "phase": "cooldown",
+      "cpu_percent": 723,
+      "desired": 4,
+      "replicas": 4,
+      "ready": 4,
+      "available": 4,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:21:56.241326+00:00",
+      "phase": "cooldown",
+      "cpu_percent": 400,
+      "desired": 4,
+      "replicas": 4,
+      "ready": 4,
+      "available": 4,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:22:01.337507+00:00",
+      "phase": "cooldown",
+      "cpu_percent": 400,
+      "desired": 4,
+      "replicas": 4,
+      "ready": 4,
+      "available": 4,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:22:06.437700+00:00",
+      "phase": "cooldown",
+      "cpu_percent": 400,
+      "desired": 4,
+      "replicas": 4,
+      "ready": 4,
+      "available": 4,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:22:11.538156+00:00",
+      "phase": "cooldown",
+      "cpu_percent": 6,
+      "desired": 4,
+      "replicas": 4,
+      "ready": 4,
+      "available": 4,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:22:16.634834+00:00",
+      "phase": "cooldown",
+      "cpu_percent": 6,
+      "desired": 4,
+      "replicas": 4,
+      "ready": 4,
+      "available": 4,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:22:21.735521+00:00",
+      "phase": "cooldown",
+      "cpu_percent": 6,
+      "desired": 4,
+      "replicas": 4,
+      "ready": 4,
+      "available": 4,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:22:26.829639+00:00",
+      "phase": "cooldown",
+      "cpu_percent": 5,
+      "desired": 2,
+      "replicas": 2,
+      "ready": 2,
+      "available": 2,
+      "active": true
+    },
+    {
+      "at": "2026-12-19T09:22:31.938532+00:00",
+      "phase": "cooldown",
+      "cpu_percent": 5,
+      "desired": 2,
+      "replicas": 2,
+      "ready": 2,
+      "available": 2,
+      "active": true
+    }
+  ],
+  "hpa": {
+    "min": 2,
+    "max": 4,
+    "target": 50,
+    "stabilization_s": 30,
+    "cpu_request": "40m"
+  },
+  "before": {
+    "clouddeploy-7fdf8d6d57-9c299": 0,
+    "clouddeploy-7fdf8d6d57-gk9fj": 0
+  },
+  "load": {
+    "started_at": "2026-12-19T09:20:01.340825+00:00",
+    "url": "http://clouddeploy.clouddeploy-development.svc.cluster.local/api/releases",
+    "users": 12,
+    "duration_s": 90.018,
+    "requests": 63115,
+    "status": {
+      "200": 63115
+    },
+    "errors": 0,
+    "requests_per_second": 701.14,
+    "latency_ms": {
+      "mean": 17.1,
+      "p50": 13.03,
+      "p95": 49.71,
+      "p99": 73.96,
+      "p100": 168.26
+    },
+    "requests_per_connection": 10,
+    "intervals": [
+      {
+        "start_s": 0,
+        "requests": 5358,
+        "errors": 0,
+        "latency_ms": {
+          "mean": 22.43,
+          "p50": 15.04,
+          "p95": 71.52,
+          "p99": 82.18,
+          "p100": 142.24
+        }
+      },
+      {
+        "start_s": 10,
+        "requests": 5302,
+        "errors": 0,
+        "latency_ms": {
+          "mean": 22.6,
+          "p50": 15.29,
+          "p95": 71.54,
+          "p99": 83.11,
+          "p100": 107.34
+        }
+      },
+      {
+        "start_s": 20,
+        "requests": 5029,
+        "errors": 0,
+        "latency_ms": {
+          "mean": 23.84,
+          "p50": 17.71,
+          "p95": 63.76,
+          "p99": 83.8,
+          "p100": 168.26
+        }
+      },
+      {
+        "start_s": 30,
+        "requests": 7828,
+        "errors": 0,
+        "latency_ms": {
+          "mean": 15.31,
+          "p50": 12.58,
+          "p95": 36.79,
+          "p99": 54.81,
+          "p100": 102.77
+        }
+      },
+      {
+        "start_s": 40,
+        "requests": 8013,
+        "errors": 0,
+        "latency_ms": {
+          "mean": 14.97,
+          "p50": 12.35,
+          "p95": 35.9,
+          "p99": 52.69,
+          "p100": 145.96
+        }
+      },
+      {
+        "start_s": 50,
+        "requests": 7858,
+        "errors": 0,
+        "latency_ms": {
+          "mean": 15.25,
+          "p50": 12.32,
+          "p95": 36.78,
+          "p99": 57.79,
+          "p100": 134.18
+        }
+      },
+      {
+        "start_s": 60,
+        "requests": 7961,
+        "errors": 0,
+        "latency_ms": {
+          "mean": 15.06,
+          "p50": 12.28,
+          "p95": 37.78,
+          "p99": 58.72,
+          "p100": 79.24
+        }
+      },
+      {
+        "start_s": 70,
+        "requests": 7802,
+        "errors": 0,
+        "latency_ms": {
+          "mean": 15.36,
+          "p50": 11.91,
+          "p95": 41.12,
+          "p99": 67.35,
+          "p100": 134.1
+        }
+      },
+      {
+        "start_s": 80,
+        "requests": 7964,
+        "errors": 0,
+        "latency_ms": {
+          "mean": 15.06,
+          "p50": 12.71,
+          "p95": 34.0,
+          "p99": 48.53,
+          "p100": 93.75
+        }
+      }
+    ]
+  },
+  "after": {
+    "clouddeploy-7fdf8d6d57-9c299": 19827,
+    "clouddeploy-7fdf8d6d57-gk9fj": 19519,
+    "clouddeploy-7fdf8d6d57-jxxvh": 11570,
+    "clouddeploy-7fdf8d6d57-wr6hx": 12199
+  },
+  "rescale_events": [
+    {
+      "at": "2026-12-19T09:19:38Z",
+      "message": "New size: 2; reason: Current number of replicas below Spec.MinReplicas"
+    },
+    {
+      "at": "2026-12-19T09:20:23Z",
+      "message": "New size: 4; reason: cpu resource utilization (percentage of request) above target"
+    },
+    {
+      "at": "2026-12-19T09:22:24Z",
+      "message": "New size: 2; reason: All metrics below target"
+    }
+  ],
+  "recovered": {
+    "status": "ready",
+    "environment": "development",
+    "version": "ea64a553fd4daf83cfb8e8957b35c76ff9c98cf2"
+  }
+}

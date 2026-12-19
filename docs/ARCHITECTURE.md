@@ -15,7 +15,11 @@ flowchart LR
   kind --> update[Baseline to SHA with two replicas]
   update --> bad[Inject failing readiness probe]
   bad --> recover[Check automatic rollback and journal]
-  recover --> remove[Delete kind cluster]
+  recover --> metrics[Enable Metrics Server and CPU HPA]
+  metrics --> client[Load pod to ClusterIP Service]
+  client --> traffic[Verify more ready pods and served requests]
+  traffic --> idle[Wait for scale-in and recheck version]
+  idle --> remove[Delete kind cluster]
   remove --> reports
   remove --> gate{Tests passed, main and AWS enabled?}
   gate -- Yes --> publish[OIDC publisher]
@@ -29,7 +33,11 @@ flowchart LR
   undo --> verify[Verify recovery and fail job]
 ```
 
-The image job uses read-only repository access. Its [local action](../.github/actions/kind/action.yml) loads the same image archive the optional publisher uses. It creates a private kubeconfig on the hosted runner, refuses an existing cluster and schedules cleanup even on failure. The application image uses `pullPolicy: Never` in CI. PostgreSQL runs in the cluster with generated credentials. Only the verification report is uploaded from the Kubernetes test.
+The image job uses read-only repository access. Its [local action](../.github/actions/kind/action.yml) loads the same image archive the optional publisher uses. It creates a private kubeconfig on the hosted runner, refuses an existing cluster and schedules cleanup even on failure. The application image uses `pullPolicy: Never` in CI. PostgreSQL runs in the cluster with generated credentials. The action uploads verification and performance reports separately.
+
+The rollback test runs with a fixed replica count. After it succeeds, Helm enables the chart's HPA on the restored release. A [non-root load pod](../ci/load-pod.yaml) uses the tested image, a read-only ConfigMap containing the client, and a temporary output volume. It receives no application Secrets or service account token. Its labels exclude it from the API Service and the Deployment's CPU measurements.
+
+The [performance check](../scripts/kind_performance.py) combines HPA recommendations, Deployment readiness and application counters. Metrics Server supplies CPU usage. The runner reads the Prometheus text endpoint on each API pod before and after load. A new pod must serve successful reads and the change in total successful reads must equal the client count. No full monitoring stack or external load balancer is required for this check.
 
 After a successful main build the publisher can push to the API repository. Each environment uses a different role and a namespace RoleBinding. The runner needs network access to the EKS API. Restrict its runner group to this protected workflow. A publisher cannot deploy through EKS. A deployment role has broad control of workloads and secrets in its own namespace and must be treated as privileged there.
 

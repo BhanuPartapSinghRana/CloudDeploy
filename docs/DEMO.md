@@ -6,10 +6,21 @@ Start Compose and kind using the [installation guide](INSTALL.md). Keep an inspe
 
 Leave the repository variable `AWS_ENABLED` set to `false`. In **Actions → CloudDeploy → Run workflow**, choose `main` and `development`. Pull requests and main pushes also exercise kind. Check your included GitHub Actions allowance before starting a run in a private repository.
 
-1. Open the **image** job and expand **Verify rolling updates and automatic rollback in kind**. After Compose, the action creates a single-node kind cluster and deploys a development release with PostgreSQL. The [CI values](../helm/clouddeploy/ci.yaml) fix the replica count at two for reproducible observations. Use the local walkthrough for autoscaling.
+1. Open the **image** job and expand **Verify rolling updates and automatic rollback in kind**. After Compose, the action creates a single-node kind cluster and deploys a development release with PostgreSQL. The [CI values](../helm/clouddeploy/ci.yaml) keep two replicas during the rollout checks.
 2. The baseline uses the same source with a distinct image label and tag. The upgrade uses the exact tested commit image. During the rollout the verifier polls non-terminating pods and requests `/readyz` through the Kubernetes Service proxy. It requires ready versions to overlap, at least two ready pods in every sample and a final pair running the commit SHA.
 3. A new tag on that image and a nonexistent readiness path trigger an expected Helm error after 50 seconds. The verifier requires a matching HTTP 404 readiness event, failed revision 3, and an automatic rollback to revision 2 recorded as revision 4. It checks `/healthz`, `/readyz`, the running image, the restored probe and the PostgreSQL release journal.
-4. Check the cluster removal step and the skipped AWS jobs. Download **kind-verification** within seven days. Inspect `verification.json` for the sampled versions, health responses, release records and Helm history. Sampling cannot rule out an interruption between requests. On failure, use the rollout diagnostics in the job log and any partial report.
+4. After recovery, Helm enables autoscaling from two to four replicas. Wait for the HPA to report CPU usage at or below the 50% target and two available replicas. The load pod sends 12 concurrent streams of reads to `GET /api/releases` through the ClusterIP Service for 90 seconds. Each client requests again as soon as a response completes. Connections renew every ten requests so new pods can receive traffic.
+5. The run must show CPU pressure, a higher desired count, extra available replicas, successful reads on a new pod and no client errors. After traffic stops, the verifier waits for two consecutive idle samples at the minimum and checks the running SHA again. Only CI shortens the scale-down stabilization window from 120 to 30 seconds. Metrics collection and controller timing add delay.
+6. Confirm cluster removal and skipped AWS jobs. Open the run summary or download the artifacts within seven days. On failure, inspect the image job log and any partial reports.
+
+| Artifact | Evidence |
+| --- | --- |
+| `kind-verification` | `verification.json` contains readiness samples, release records and Helm history. |
+| `kind-performance` | `performance.md` shows throughput, latencies, ten-second windows, HPA phases and reads per pod. |
+| `kind-performance` | `performance.json` contains the workload, samples, per-pod counters, rescale events and final readiness response. |
+| `kind-performance` | `autoscaling.csv` records UTC sample time, phase, CPU utilization, desired, configured, ready and available replica counts, and whether scaling is active. |
+
+CPU percentages are relative to the 40 millicore request per API pod. They can exceed 100%. Latencies use nearest-rank percentiles and include reading the response. Time windows group requests by start time. The single-node runner shares CPU with PostgreSQL, the load client and the control plane. Sampling cannot rule out an interruption between requests.
 
 ## Walkthrough
 

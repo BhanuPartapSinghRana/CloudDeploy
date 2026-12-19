@@ -42,7 +42,9 @@ flowchart LR
   validate --> build[Docker + smoke load]
   build --> kind[Temporary kind cluster]
   kind --> verify[Rolling update + health + forced rollback]
-  verify -->|main, opt-in| ecr[Immutable SHA in ECR]
+  verify --> load[Service load + HPA scale-out and recovery]
+  load --> metrics[Performance reports]
+  load -->|main, opt-in| ecr[Immutable SHA in ECR]
   ecr -->|OIDC + environment gates| eks[Helm on EKS]
   eks --> check{Live checks}
   check -->|OK| log[(Release journal)]
@@ -51,6 +53,8 @@ flowchart LR
 ```
 
 Pull requests, main pushes and manual runs deploy the smoke-tested SHA to a temporary kind cluster on the image runner. The [kind test](docs/DEMO.md#github-actions) checks two ready replicas, version overlap, Service responses and automatic recovery from a bad readiness probe. Download `kind-verification` from the run for the observations and Helm history.
+
+The same cluster then serves 12 concurrent clients for 90 seconds. CI checks CPU-driven scale-out, successful reads on new pods and scale-in after traffic stops. The **kind-performance** artifact includes a [performance report](reports/README.md#kind-load-and-autoscaling), JSON measurements and a CSV of HPA samples.
 
 AWS releases require a successful kind test, the AWS opt-in and configured trust relationships. Development runs automatically when enabled. Staging and production use manual dispatch on main with GitHub environment protection. See [pipeline and Kubernetes diagrams](docs/ARCHITECTURE.md).
 
@@ -69,11 +73,12 @@ AWS releases require a successful kind test, the AWS opt-in and configured trust
 | [app](app) | FastAPI, PostgreSQL schema, responsive dashboard |
 | [tests](tests) | API, validation and delivery-controller tests |
 | [GitHub Actions](.github/workflows/clouddeploy.yml) | CI, tested image artifact, optional ECR publishing and EKS deployment |
+| [kind action](.github/actions/kind/action.yml) | Temporary cluster, rollout, rollback, load, HPA verification and teardown |
 | [helm/clouddeploy](helm/clouddeploy) | Chart and environment overlays |
 | [infra](infra) | Terraform, provider lock and isolated plan tests |
 | [monitoring](monitoring) | Pinned stack configuration, dashboard and five alert rules |
 | [scripts](scripts) | Cross-platform Python lifecycle, load and verification commands |
-| [reports](reports) | Recorded local results, run conditions and limits |
+| [reports](reports) | Local and GitHub Actions results, run conditions and limits |
 
 ## Validate changes
 

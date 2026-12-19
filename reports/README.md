@@ -1,6 +1,35 @@
 # CloudDeploy validation report
 
-Run on 19 December 2026 on Windows with Docker Desktop Linux containers, Python 3.12, PostgreSQL 16 Alpine and a single kind 0.31 node running Kubernetes 1.35.0. The host had 8 GB RAM and Docker reported approximately 3.68 GiB. These results describe this machine and these workloads. They do not establish capacity or SLOs for EKS.
+## Kind load and autoscaling
+
+[GitHub Actions run 50469520009](https://github.com/BhanuPartapSinghRana/CloudDeploy/actions/runs/50469520009) passed on 19 December 2026 for [ea64a55](https://github.com/BhanuPartapSinghRana/CloudDeploy/commit/ea64a553fd4daf83cfb8e8957b35c76ff9c98cf2). A separate load pod sent 12 concurrent streams of PostgreSQL-backed `GET /api/releases` requests through the Kubernetes Service. The HPA increased ready capacity from **two to four pods** and returned it to two after the load stopped.
+
+[Generated report](kind-50469520009/performance.md) · [Raw performance data](kind-50469520009/performance.json) · [HPA samples](kind-50469520009/autoscaling.csv)
+
+| Duration | HTTP 200 | Errors | Requests/s | Mean | p50 | p95 | p99 | Max |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 90.018 s | 63,115 | 0 | 701.14 | 17.10 ms | 13.03 ms | 49.71 ms | 73.96 ms | 168.26 ms |
+
+![Ready and desired pods alongside HPA CPU utilization during the load test and recovery](kind-50469520009/scaling.svg)
+
+| Observed time | Evidence |
+| --- | --- |
+| Before load | Enabling the HPA briefly left one ready replica. The client waited through six samples without CPU metrics and two consecutive samples at 5% CPU with two available pods. |
+| +24.87 s | HPA desired four replicas at 318% CPU utilization. A Kubernetes rescale event identified CPU above target. |
+| +29.22 s and +33.58 s | Four replicas were first observed ready, then available. The two new pods handled 11,570 and 12,199 successful reads, together 37.66% of all requests. |
+| +145.49 s | Two ready replicas were observed again, about 55.47 seconds after load ended. The next sample confirmed two available at 5% CPU. Database readiness returned the tested SHA. |
+
+Times are relative to the client start and reflect polling. CPU peaked at 888% of the 40 millicore request per API pod, approximately 355 millicores on average. The target was 50%. The CI chart uses a 30-second scale-down stabilization window. The CSV includes the initial metrics warm-up.
+
+The nine ten-second windows sum to the client count. Changes in the four application counters independently total 63,115 successful reads. Each client renewed its connection after ten requests. Latency includes reading the response body and uses nearest-rank percentiles. PostgreSQL, the API, the client and Kubernetes shared one hosted runner. These measurements describe this workload and cannot establish EKS capacity.
+
+All 35 unit tests and two PostgreSQL integration tests passed. The [image job](https://github.com/BhanuPartapSinghRana/CloudDeploy/actions/runs/50469520009/job/155727497629) took 7 minutes 6 seconds including the rolling update, automatic rollback, load test and cleanup. The log confirmed no remaining kind clusters at 09:22:35 UTC. Both AWS jobs were skipped.
+
+The [first attempt](https://github.com/BhanuPartapSinghRana/CloudDeploy/actions/runs/50468912753) stopped before load when a new HPA returned null metrics. Cleanup succeeded. The corrected verifier waits for live data and has a regression test covering that state.
+
+## Local test conditions
+
+The local tests ran on 19 December 2026 on Windows with Docker Desktop Linux containers, Python 3.12, PostgreSQL 16 Alpine and a single kind 0.31 node running Kubernetes 1.35.0. The host had 8 GB RAM and Docker reported approximately 3.68 GiB. These results describe this machine and these workloads. They do not establish capacity or SLOs for EKS.
 
 ## Concurrent reads of GET /api/releases
 
