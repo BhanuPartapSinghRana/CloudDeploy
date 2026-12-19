@@ -1,5 +1,6 @@
 """Incident checks must distinguish Kubernetes recovery from unrelated activity."""
 
+import subprocess
 from copy import deepcopy
 from unittest.mock import Mock
 
@@ -20,6 +21,24 @@ def state():
             for name in ("a", "b")
         },
     }
+
+
+def test_service_probe_uses_real_read_helper(monkeypatch):
+    # Only replace the external process. Exercise both deployment helpers and JSON parsing.
+    result = Mock(
+        side_effect=[
+            subprocess.CompletedProcess([], 0, '{"status":"ready","version":"sha"}'),
+            subprocess.CompletedProcess([], 0, '[{"id":1}]'),
+            subprocess.CalledProcessError(1, ["kubectl"]),
+        ]
+    )
+    monkeypatch.setattr(subprocess, "run", result)
+    assert drills.probe("sha", [{"id": 1}])
+    assert [call.args[0][-1] for call in result.call_args_list] == [
+        drills.PROXY + "/readyz",
+        drills.PROXY + "/api/releases?limit=3",
+    ]
+    assert not drills.probe("sha", [{"id": 1}])
 
 
 def test_accept_only_restart_in_original_pod():
@@ -132,6 +151,12 @@ def test_receipts_alone_do_not_prove_firing():
     assert not drills.receipt_pair(incident)
     incident["timeline"][0].update(prometheus="firing", alertmanager=[])
     assert not drills.receipt_pair(incident)
+
+
+def test_stopped_baseline_never_reports_a_fault_as_sent():
+    incident = {"alert": drills.RESTART, "target": "a", "timeline": []}
+    text = "\n".join(incident_report.describe(incident))
+    assert "before any fault was requested" in text and "SIGTERM" not in text
 
 
 def test_receiver_and_partial_report(tmp_path, monkeypatch):

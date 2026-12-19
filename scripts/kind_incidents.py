@@ -186,10 +186,8 @@ def recovered(alert, target, before, state):
 
 def probe(sha, journal):
     try:
-        ready = json.loads(read(*K, "get", "--raw", PROXY + "/readyz", stderr=subprocess.PIPE))
-        releases = json.loads(
-            read(*K, "get", "--raw", PROXY + "/api/releases?limit=3", stderr=subprocess.PIPE)
-        )
+        ready = json.loads(read(*K, "get", "--raw", PROXY + "/readyz"))
+        releases = json.loads(read(*K, "get", "--raw", PROXY + "/api/releases?limit=3"))
     except (subprocess.CalledProcessError, json.JSONDecodeError):
         return False
     return ready.get("status") == "ready" and ready.get("version") == sha and releases == journal

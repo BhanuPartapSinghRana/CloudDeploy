@@ -12,11 +12,14 @@ OUTPUT = Path("reports/runs/incidents")
 def describe(incident):
     restart = incident["alert"] == "CloudDeployCIProcessRestart"
     title = "API process termination" if restart else "API pod loss"
-    action = (
-        "Sent SIGTERM to the API process. The kubelet must restart the container in the original pod."
-        if restart
-        else "Requested normal deletion of one API pod. Its ReplicaSet must create a replacement."
-    )
+    if "injected_at" not in incident:
+        action = "The baseline check stopped the drill before any fault was requested."
+    elif restart:
+        action = "Requested SIGTERM for the API process. The kubelet must restart the container in the original pod."
+    else:
+        action = (
+            "Requested normal deletion of one API pod. Its ReplicaSet must create a replacement."
+        )
     lines = [
         f"### {title}",
         "",
@@ -113,7 +116,7 @@ def save(report):
                     )
                 )
     lines += [
-        "Samples cannot rule out brief interruptions between checks. These incidents ran on a disposable kind cluster with internal notifications only.",
+        "Samples cannot rule out brief interruptions between checks. The drills use a disposable kind cluster with internal notifications only.",
         "",
     ]
     markdown = "\n".join(lines)
