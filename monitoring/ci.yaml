@@ -1,0 +1,33 @@
+# Only used on the throwaway GitHub-hosted kind cluster.
+prometheus:
+  prometheusSpec:
+    scrapeInterval: 15s
+    scrapeTimeout: 8s
+    evaluationInterval: 10s
+grafana:
+  serviceMonitor:
+    scrapeTimeout: 5s
+  grafana.ini:
+    analytics:
+      reporting_enabled: false
+      check_for_updates: false
+      check_for_plugin_updates: false
+kubeApiServer:
+  enabled: false
+alertmanager:
+  config:
+    route:
+      receiver: "null"
+      group_by: [alertname]
+      group_wait: 1s
+      group_interval: 5s
+      repeat_interval: 1h
+      routes:
+        - receiver: ci
+          matchers: ['alertname="CloudDeployCILoad"']
+    receivers:
+      - name: "null"
+      - name: ci
+        webhook_configs:
+          - url: http://ci-alert-receiver.monitoring.svc.cluster.local:8080/alerts
+            send_resolved: true

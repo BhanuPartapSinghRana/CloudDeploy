@@ -21,7 +21,9 @@ def apply(doc):
     run(*K, "apply", "--server-side", "-f", "-", input=json.dumps(doc))
 
 
-def install(local):
+def install(local, *, ci=False):
+    if ci and (not local or os.getenv("RUNNER_ENVIRONMENT") != "github-hosted"):
+        raise RuntimeError("CI monitoring requires hosted kind")
     run(
         "kubectl",
         "apply",
@@ -45,6 +47,8 @@ def install(local):
         else ["kube-prometheus-stack", "--repo", REPO, "--version", VERSION]
     )
     extra = ["-f", "monitoring/kind.yaml"] if local else []
+    if ci:
+        extra += ["-f", "monitoring/ci.yaml"]
     run(
         "helm",
         "upgrade",
@@ -58,9 +62,14 @@ def install(local):
         *extra,
         "--wait",
         "--timeout",
-        "15m",
+        "4m" if ci else "15m",
     )
     run(*K, "apply", "-f", "monitoring/alerts.yaml")
+    if ci:
+        run(*K, "create", "configmap", "ci-alert-receiver", "--from-file=scripts/alert_receiver.py")
+        run(*K, "apply", "-f", "ci/alert-receiver.yaml")
+        run(*K, "apply", "-f", "ci/load-alert.yaml")
+        run(*K, "wait", "--for=condition=Ready", "pod/ci-alert-receiver", "--timeout=45s")
     apply(
         {
             "apiVersion": "v1",
@@ -148,14 +157,16 @@ def check():
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("action", choices=["install", "check", "grafana", "prometheus", "remove"])
-    p.add_argument("--eks-context")
+    target = p.add_mutually_exclusive_group()
+    target.add_argument("--eks-context")
+    target.add_argument("--ci", action="store_true", help="Install the isolated kind test profile")
     a = p.parse_args()
     if not a.eks_context:
         os.environ["KUBECONFIG"] = str(ROOT / ".local/kubeconfig")
     if read("kubectl", "config", "current-context") != (a.eks_context or "kind-clouddeploy"):
         raise RuntimeError("Unexpected context")
     if a.action == "install":
-        install(not a.eks_context)
+        install(not a.eks_context, ci=a.ci)
     elif a.action == "check":
         check()
     elif a.action == "remove":

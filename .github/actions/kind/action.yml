@@ -1,5 +1,5 @@
 name: Verify CloudDeploy on kind
-description: Verify rollouts, automatic rollback, load and CPU autoscaling in an isolated cluster
+description: Verify rollouts, automatic rollback, load, CPU autoscaling and monitoring in kind
 runs:
   using: composite
   steps:
@@ -59,17 +59,30 @@ runs:
         python3 scripts/kind_demo.py metrics
         helm upgrade clouddeploy helm/clouddeploy -n clouddeploy-development \
           --reuse-values --set autoscaling.enabled=true --atomic --wait --timeout 2m
-    - name: Load test the Service and verify HPA scale-out and scale-in
+    - name: Deploy Prometheus, Grafana and Alertmanager in kind
       shell: bash
       run: |
         set -euo pipefail
         export KUBECONFIG="$GITHUB_WORKSPACE/.local/kubeconfig"
-        python3 -m scripts.kind_performance
+        mkdir -p .tools
+        chart=kube-prometheus-stack-80.6.0
+        curl --retry 3 --max-time 60 -fsSLo ".tools/$chart.tgz" \
+          "https://github.com/prometheus-community/helm-charts/releases/download/$chart/$chart.tgz"
+        echo "31e1447570472b1cc9e8844a45e9f62f3c2edd10763e7c6afe6277dcab7d3c52  .tools/$chart.tgz" | sha256sum -c -
+        python3 scripts/monitor.py install --ci
+    - name: Verify dashboards, alerts, load and HPA scale-out and scale-in
+      shell: bash
+      run: |
+        set -euo pipefail
+        export KUBECONFIG="$GITHUB_WORKSPACE/.local/kubeconfig"
+        python3 -m scripts.kind_monitoring
     - name: Show rollout diagnostics
       if: failure() && steps.cluster.outputs.owned == 'true'
       shell: bash
       run: |
         export KUBECONFIG="$GITHUB_WORKSPACE/.local/kubeconfig"
+        kubectl -n monitoring get pods,svc,prometheusrule || true
+        kubectl -n monitoring get events --sort-by=.lastTimestamp | tail -25 || true
         kubectl -n clouddeploy-development get deployment,pods,pvc,hpa
         kubectl -n clouddeploy-development describe hpa clouddeploy || true
         kubectl -n clouddeploy-development top pods || true
@@ -102,5 +115,13 @@ runs:
       with:
         name: kind-performance
         path: reports/runs/performance/
+        if-no-files-found: error
+        retention-days: 7
+    - name: Save monitoring report and webhook receipts
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: kind-monitoring
+        path: reports/runs/monitoring/
         if-no-files-found: error
         retention-days: 7

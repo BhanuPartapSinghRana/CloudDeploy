@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: clouddeploy-ci
+  namespace: monitoring
+  labels: {release: observability}
+spec:
+  groups:
+    - name: clouddeploy-ci
+      interval: 5s
+      rules:
+        - alert: CloudDeployCILoad
+          expr: |
+            sum(rate(clouddeploy_http_requests_total{namespace="clouddeploy-development",method="GET",route="/api/releases",status="200"}[45s])) > 10
+          for: 10s
+          labels: {severity: test, scope: kind-ci}
+          annotations:
+            summary: 'The CI load test exceeded 10 successful release reads per second'

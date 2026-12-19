@@ -1,0 +1,44 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ci-alert-receiver
+spec:
+  selector: {app: ci-alert-receiver}
+  ports:
+    - {name: http, port: 8080, targetPort: http}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ci-alert-receiver
+  labels: {app: ci-alert-receiver}
+spec:
+  restartPolicy: Never
+  automountServiceAccountToken: false
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    seccompProfile: {type: RuntimeDefault}
+  containers:
+    - name: receiver
+      image: clouddeploy:local
+      imagePullPolicy: Never
+      command: ["python", "/receiver/alert_receiver.py"]
+      ports:
+        - {name: http, containerPort: 8080}
+      readinessProbe:
+        tcpSocket: {port: http}
+        periodSeconds: 2
+      resources:
+        requests: {cpu: 5m, memory: 24Mi}
+        limits: {cpu: 100m, memory: 64Mi}
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities: {drop: ["ALL"]}
+      volumeMounts:
+        - {name: receiver, mountPath: /receiver, readOnly: true}
+  volumes:
+    - name: receiver
+      configMap: {name: ci-alert-receiver}
