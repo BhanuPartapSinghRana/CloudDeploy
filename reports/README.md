@@ -43,6 +43,23 @@ The [final Compose check](compose-final.json) used eight clients for 20 seconds 
 
 ## GitHub Actions verification
 
+### Temporary Kubernetes cluster
+
+[Run 50467860172](https://github.com/BhanuPartapSinghRana/CloudDeploy/actions/runs/50467860172) passed on 19 December 2026 for [f712df6](https://github.com/BhanuPartapSinghRana/CloudDeploy/commit/f712df6e4e7061247816680fcd306c5a95e0fbfa). The validation job took 60 seconds. All 21 unit tests and two PostgreSQL integration tests passed. The image job took 189 seconds including Compose, kind creation, two upgrades, verification and deletion. The [Compose smoke test](github-actions-50467860172.json) returned HTTP 200 for 8,988 of 8,988 requests across three clients in 8.002 seconds.
+
+The [kind verification artifact](kind-50467860172.json) captures a two-replica development release, a rolling update to the tested commit and a deliberately broken readiness probe. The baseline used the same application source with a different image label and tag. The rejected release reused the tested image under a new tag.
+
+| Phase | Service readiness checks | Ready pods per sample | Observations |
+| --- | ---: | ---: | --- |
+| Rolling update | 13 passed | 2–3 | Eight samples contained both versions ready. Nine responses identified the baseline and four identified the new SHA. |
+| Failed upgrade and rollback | 51 passed | 2 | All 51 responses identified the good SHA. The rejected pod appeared unready in 46 samples. |
+
+The rejected pod's readiness probe returned HTTP 404. Revision 3 timed out and Helm automatically restored revision 2 as revision 4. Both replicas were available, `/healthz` returned `ok`, `/readyz` returned `ready` with the tested SHA, and PostgreSQL recorded the rejected tag as `rolled_back` after 52,897 ms. These samples cannot exclude interruptions between requests.
+
+The [image job log](https://github.com/BhanuPartapSinghRana/CloudDeploy/actions/runs/50467860172/job/155722258653) confirmed deletion of the control-plane node and no remaining kind clusters at 09:00:53 UTC. `AWS_ENABLED` stayed `false`. GitHub skipped the AWS image upload, publisher and EKS deployment.
+
+### Initial Compose pipeline
+
 On 19 December 2026, [run 50466655671](https://github.com/BhanuPartapSinghRana/CloudDeploy/actions/runs/50466655671) ran on the push of [d179183](https://github.com/BhanuPartapSinghRana/CloudDeploy/commit/d1791838aa9defaa802120a3262b7a0821c30366) to main. Both CI jobs succeeded on GitHub-hosted Linux runners. The repository variable `AWS_ENABLED` was explicitly set to `false`.
 
 | Job | Result | Evidence |

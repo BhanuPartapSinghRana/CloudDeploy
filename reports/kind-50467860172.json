@@ -1,0 +1,814 @@
+{
+  "sha": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+  "passed": true,
+  "rolling": [
+    {
+      "at": "2026-12-19T08:59:44.942293+00:00",
+      "ready": [
+        "local",
+        "local"
+      ],
+      "served": "local",
+      "rejected": []
+    },
+    {
+      "at": "2026-12-19T08:59:46.075435+00:00",
+      "ready": [
+        "local",
+        "local"
+      ],
+      "served": "local",
+      "rejected": []
+    },
+    {
+      "at": "2026-12-19T08:59:47.169125+00:00",
+      "ready": [
+        "local",
+        "local"
+      ],
+      "served": "local",
+      "rejected": []
+    },
+    {
+      "at": "2026-12-19T08:59:48.248063+00:00",
+      "ready": [
+        "local",
+        "local"
+      ],
+      "served": "local",
+      "rejected": []
+    },
+    {
+      "at": "2026-12-19T08:59:49.334445+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "local",
+        "local"
+      ],
+      "served": "local",
+      "rejected": []
+    },
+    {
+      "at": "2026-12-19T08:59:50.412560+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "local",
+        "local"
+      ],
+      "served": "local",
+      "rejected": []
+    },
+    {
+      "at": "2026-12-19T08:59:51.560443+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "local"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": []
+    },
+    {
+      "at": "2026-12-19T08:59:52.648911+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "local"
+      ],
+      "served": "local",
+      "rejected": []
+    },
+    {
+      "at": "2026-12-19T08:59:53.731251+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "local"
+      ],
+      "served": "local",
+      "rejected": []
+    },
+    {
+      "at": "2026-12-19T08:59:54.814501+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "local"
+      ],
+      "served": "local",
+      "rejected": []
+    },
+    {
+      "at": "2026-12-19T08:59:55.895545+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "local"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": []
+    },
+    {
+      "at": "2026-12-19T08:59:56.977975+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "local"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": []
+    },
+    {
+      "at": "2026-12-19T08:59:58.058901+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": []
+    }
+  ],
+  "rollback": [
+    {
+      "at": "2026-12-19T08:59:58.436384+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": []
+    },
+    {
+      "at": "2026-12-19T08:59:59.535945+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:00.635784+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:01.716360+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:02.803455+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:03.883711+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:04.966152+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:06.046372+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:07.125050+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:08.203583+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:09.284501+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:10.369086+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:11.449967+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:12.529929+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:13.611918+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:14.691133+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:15.770959+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:16.857443+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:17.938258+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:19.036110+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:20.116159+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:21.196597+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:22.279024+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:23.359907+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:24.442009+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:25.528275+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:26.609547+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:27.690759+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:28.773479+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:29.853987+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:30.934610+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:32.013838+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:33.096981+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:34.177119+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:35.256549+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:36.338733+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:37.417499+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:38.498355+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:39.580609+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:40.659363+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:41.739810+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:42.823093+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:43.901378+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:44.982934+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:46.061988+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:47.144814+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:48.224386+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": [
+        "b69d613e-f216-45a5-8b44-e62d85d97b77"
+      ]
+    },
+    {
+      "at": "2026-12-19T09:00:49.306989+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": []
+    },
+    {
+      "at": "2026-12-19T09:00:50.385459+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": []
+    },
+    {
+      "at": "2026-12-19T09:00:51.475956+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": []
+    },
+    {
+      "at": "2026-12-19T09:00:52.553213+00:00",
+      "ready": [
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+      ],
+      "served": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+      "rejected": []
+    }
+  ],
+  "baseline": {
+    "image": "clouddeploy:local",
+    "available": 2,
+    "healthz": {
+      "status": "ok",
+      "version": "local"
+    },
+    "readyz": {
+      "status": "ready",
+      "environment": "development",
+      "version": "local"
+    },
+    "journal": [
+      {
+        "id": 1,
+        "service": "clouddeploy",
+        "version": "local",
+        "environment": "development",
+        "status": "success",
+        "duration_ms": 21168,
+        "created_at": "2026-12-19T08:59:44.451241+00:00"
+      }
+    ]
+  },
+  "upgraded": {
+    "image": "clouddeploy:f712df6e4e7061247816680fcd306c5a95e0fbfa",
+    "available": 2,
+    "healthz": {
+      "status": "ok",
+      "version": "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+    },
+    "readyz": {
+      "status": "ready",
+      "environment": "development",
+      "version": "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+    },
+    "journal": [
+      {
+        "id": 2,
+        "service": "clouddeploy",
+        "version": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "environment": "development",
+        "status": "success",
+        "duration_ms": 12492,
+        "created_at": "2026-12-19T08:59:57.494529+00:00"
+      },
+      {
+        "id": 1,
+        "service": "clouddeploy",
+        "version": "local",
+        "environment": "development",
+        "status": "success",
+        "duration_ms": 21168,
+        "created_at": "2026-12-19T08:59:44.451241+00:00"
+      }
+    ]
+  },
+  "history": [
+    {
+      "revision": 1,
+      "updated": "2026-12-19T08:59:23.320191742Z",
+      "status": "superseded",
+      "chart": "clouddeploy-1.0.0",
+      "app_version": "1.0.0",
+      "description": "Install complete"
+    },
+    {
+      "revision": 2,
+      "updated": "2026-12-19T08:59:45.039622528Z",
+      "status": "superseded",
+      "chart": "clouddeploy-1.0.0",
+      "app_version": "1.0.0",
+      "description": "Upgrade complete"
+    },
+    {
+      "revision": 3,
+      "updated": "2026-12-19T08:59:58.540977579Z",
+      "status": "failed",
+      "chart": "clouddeploy-1.0.0",
+      "app_version": "1.0.0",
+      "description": "Upgrade \"clouddeploy\" failed: context deadline exceeded"
+    },
+    {
+      "revision": 4,
+      "updated": "2026-12-19T09:00:48.851439823Z",
+      "status": "deployed",
+      "chart": "clouddeploy-1.0.0",
+      "app_version": "1.0.0",
+      "description": "Rollback to 2"
+    }
+  ],
+  "failure": "Readiness probe failed: HTTP probe failed with statuscode: 404",
+  "restored": {
+    "image": "clouddeploy:f712df6e4e7061247816680fcd306c5a95e0fbfa",
+    "available": 2,
+    "healthz": {
+      "status": "ok",
+      "version": "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+    },
+    "readyz": {
+      "status": "ready",
+      "environment": "development",
+      "version": "f712df6e4e7061247816680fcd306c5a95e0fbfa"
+    },
+    "journal": [
+      {
+        "id": 3,
+        "service": "clouddeploy",
+        "version": "reject-f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "environment": "development",
+        "status": "rolled_back",
+        "duration_ms": 52897,
+        "created_at": "2026-12-19T09:00:51.407929+00:00"
+      },
+      {
+        "id": 2,
+        "service": "clouddeploy",
+        "version": "f712df6e4e7061247816680fcd306c5a95e0fbfa",
+        "environment": "development",
+        "status": "success",
+        "duration_ms": 12492,
+        "created_at": "2026-12-19T08:59:57.494529+00:00"
+      },
+      {
+        "id": 1,
+        "service": "clouddeploy",
+        "version": "local",
+        "environment": "development",
+        "status": "success",
+        "duration_ms": 21168,
+        "created_at": "2026-12-19T08:59:44.451241+00:00"
+      }
+    ]
+  }
+}
