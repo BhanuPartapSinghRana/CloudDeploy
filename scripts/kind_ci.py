@@ -135,13 +135,17 @@ def checkpoint(tag):
     }
 
 
-def main():
+def guard_hosted_kind():
     require(
         os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted"
         and Path(os.environ["KUBECONFIG"]).resolve() == Path(".local/kubeconfig").resolve()
         and read("kubectl", "config", "current-context") == "kind-clouddeploy",
         "Expected a disposable kind cluster on the hosted runner",
     )
+
+
+def main():
+    guard_hosted_kind()
     sha = os.environ["GITHUB_SHA"]
     os.environ["RELEASE_TOKEN"] = initialize()["RELEASE_TOKEN"]
     REPORT.mkdir(parents=True, exist_ok=True)

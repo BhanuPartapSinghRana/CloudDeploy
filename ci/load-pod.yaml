@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: clouddeploy-load
+  labels:
+    app.kubernetes.io/name: clouddeploy-load
+spec:
+  restartPolicy: Never
+  activeDeadlineSeconds: 145
+  automountServiceAccountToken: false
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    seccompProfile: {type: RuntimeDefault}
+  containers:
+    - name: client
+      # The runner replaces this tag with the commit SHA before creating the pod.
+      image: clouddeploy:local
+      imagePullPolicy: Never
+      command: ["python", "/bench/load.py"]
+      args: ["--kind-service", "--users", "12", "--seconds", "90", "--output", "/tmp/load.json"]
+      resources:
+        requests: {cpu: 100m, memory: 64Mi}
+        limits: {cpu: 500m, memory: 192Mi}
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities: {drop: ["ALL"]}
+      volumeMounts:
+        - {name: bench, mountPath: /bench, readOnly: true}
+        - {name: tmp, mountPath: /tmp}
+  volumes:
+    - name: bench
+      configMap: {name: clouddeploy-load}
+    - name: tmp
+      emptyDir: {sizeLimit: 8Mi}

@@ -12,6 +12,7 @@ autoscaling:
   min: 1
   max: 4
   cpu: 65
+  scaleDownSeconds: 120
 replicas: 1
 ingress:
   enabled: false

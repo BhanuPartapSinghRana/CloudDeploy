@@ -75,6 +75,13 @@ def setup():
             "--wait",
             "180s",
         )
+    install_metrics()
+    run("docker", "build", "--provenance=false", "-t", "clouddeploy:local", ".")
+    run("kind", "load", "docker-image", "clouddeploy:local", "--name", "clouddeploy")
+    install()
+
+
+def install_metrics():
     guard()
     if not read(
         "kubectl",
@@ -110,10 +117,6 @@ def setup():
         "deploy/metrics-server",
         "--timeout=180s",
     )
-    run("docker", "build", "--provenance=false", "-t", "clouddeploy:local", ".")
-
-    run("kind", "load", "docker-image", "clouddeploy:local", "--name", "clouddeploy")
-    install()
 
 
 def install():
@@ -252,7 +255,18 @@ def rollout():
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument(
-        "action", choices=["up", "install", "scale", "rollout", "serve", "delete", "stop", "resume"]
+        "action",
+        choices=[
+            "up",
+            "install",
+            "metrics",
+            "scale",
+            "rollout",
+            "serve",
+            "delete",
+            "stop",
+            "resume",
+        ],
     )
     a = p.parse_args()
     os.environ["RELEASE_TOKEN"] = initialize()["RELEASE_TOKEN"]
@@ -260,6 +274,8 @@ if __name__ == "__main__":
         setup()
     elif a.action == "install":
         install()
+    elif a.action == "metrics":
+        install_metrics()
     elif a.action in ("stop", "resume"):
         power(a.action == "resume")
     elif a.action == "scale":

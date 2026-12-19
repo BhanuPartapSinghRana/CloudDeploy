@@ -108,7 +108,7 @@ spec:
   maxReplicas: {{ .Values.autoscaling.max }}
   behavior:
     scaleDown:
-      stabilizationWindowSeconds: 120
+      stabilizationWindowSeconds: {{ .Values.autoscaling.scaleDownSeconds }}
   metrics:
     - type: Resource
       resource:

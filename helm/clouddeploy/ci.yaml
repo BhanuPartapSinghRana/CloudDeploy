@@ -2,5 +2,7 @@
 replicas: 2
 autoscaling:
   enabled: false
+  min: 2
+  scaleDownSeconds: 30
 image:
   pullPolicy: Never
