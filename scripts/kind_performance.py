@@ -20,15 +20,16 @@ def resource(kind, name="clouddeploy"):
 
 
 def cpu_percent(status):
-    for metric in status.get("currentMetrics", []):
-        cpu = metric.get("resource", {})
+    # The HPA API can explicitly return null until the first metrics scrape.
+    for metric in status.get("currentMetrics") or []:
+        cpu = metric.get("resource") or {}
         if cpu.get("name") == "cpu":
-            return cpu.get("current", {}).get("averageUtilization")
+            return (cpu.get("current") or {}).get("averageUtilization")
     return None
 
 
 def observe(report, phase):
-    hpa = resource("hpa").get("status", {})
+    hpa = resource("hpa").get("status") or {}
     deployment = resource("deployment")
     status = deployment["status"]
     sample = {
@@ -41,7 +42,7 @@ def observe(report, phase):
         "available": status.get("availableReplicas", 0),
         "active": any(
             c["type"] == "ScalingActive" and c["status"] == "True"
-            for c in hpa.get("conditions", [])
+            for c in hpa.get("conditions") or []
         ),
     }
     report["samples"].append(sample)

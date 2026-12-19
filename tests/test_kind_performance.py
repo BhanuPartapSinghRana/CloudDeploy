@@ -2,6 +2,7 @@
 
 import pytest
 
+from scripts import kind_performance
 from scripts.kind_performance import cpu_percent, release_reads, verify
 from scripts.load import KIND_URL, latency, load
 
@@ -30,6 +31,26 @@ def report():
 
 def test_wait_for_cpu_then_scale_both_ways(report):
     verify(report)
+
+
+def test_unscraped_hpa_waits_for_live_data(monkeypatch):
+    warmup = {"status": {"currentMetrics": None, "conditions": None}}
+    active = {
+        "status": {
+            "conditions": [{"type": "ScalingActive", "status": "True"}],
+            "desiredReplicas": 2,
+            "currentMetrics": [{"resource": {"name": "cpu", "current": {"averageUtilization": 7}}}],
+        }
+    }
+    deployments = {"spec": {"replicas": 2}, "status": {"readyReplicas": 2, "availableReplicas": 2}}
+    readings = iter([warmup, active, active])
+    monkeypatch.setattr(
+        kind_performance, "resource", lambda k: next(readings) if k == "hpa" else deployments
+    )
+    monkeypatch.setattr(kind_performance.time, "sleep", lambda seconds: None)
+    observed = {"hpa": {"min": 2, "target": 50}, "samples": []}
+    kind_performance.await_idle(observed, "baseline")
+    assert [s["cpu_percent"] for s in observed["samples"]] == [None, 7, 7]
 
 
 @pytest.mark.parametrize(
