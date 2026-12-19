@@ -67,7 +67,7 @@ jobs:
   image:
     needs: validate
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6
         with:
@@ -94,7 +94,7 @@ jobs:
           path: reports/runs/load.json
       - if: always()
         run: python3 scripts/cloud.py purge
-      - name: Verify rolling updates and automatic rollback in kind
+      - name: Verify rollout, scaling, alerts and API and PostgreSQL recovery in kind
         uses: ./.github/actions/kind
 
   publish:
