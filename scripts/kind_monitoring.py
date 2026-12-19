@@ -27,7 +27,7 @@ SIGNALS = {
     "hpa_desired": f'sum(kube_horizontalpodautoscaler_status_desired_replicas{{{APP},horizontalpodautoscaler="clouddeploy"}})',
     "rps": f"sum(rate({READS}[45s]))",
     "errors_per_s": f'sum(rate(clouddeploy_http_requests_total{{{APP},status=~"5.."}}[45s])) or vector(0)',
-    "p95_ms": f'histogram_quantile(0.95, sum by (le) (rate(clouddeploy_request_duration_seconds_bucket{{{APP},route="/api/releases",method="GET"}}[45s]))) * 1000',
+    "p95_ms": f'histogram_quantile(0.95, sum by (le) (rate(clouddeploy_request_duration_seconds_bucket{{{APP},route="/api/releases"}}[45s]))) * 1000',
     "cpu_cores": f'sum(rate(container_cpu_usage_seconds_total{{{APP},container="api"}}[45s]))',
     "memory_mib": f'sum(container_memory_working_set_bytes{{{APP},container="api"}}) / 1048576',
     "node_cpu_series": "count(node_cpu_seconds_total)",

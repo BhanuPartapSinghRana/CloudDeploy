@@ -1,13 +1,16 @@
 import os
+import re
 import secrets
 
 import psycopg
 import pytest
 from fastapi.testclient import TestClient
+from prometheus_client.parser import text_string_to_metric_families
 from psycopg.conninfo import make_conninfo
 from pydantic import ValidationError
 
 from app.main import Release, app
+from scripts.kind_monitoring import SIGNALS
 
 ENTRY = {"service": "clouddeploy", "version": "v1.2.3", "status": "success", "duration_ms": 6000}
 
@@ -80,6 +83,26 @@ def test_journal(client):
         assert sum(p["requests"] for p in series) >= 10
         assert sum(p["releases"] for p in series) == 2
     assert c.get("/api/overview?minutes=7").status_code == 422
+
+
+@pytest.mark.integration
+def test_monitoring_selectors_match_exported_release_metrics(client):
+    c, _ = client
+    assert c.get("/api/releases").status_code == 200
+    metrics = c.get("/metrics").text
+    samples = [
+        sample for family in text_string_to_metric_families(metrics) for sample in family.samples
+    ]
+    for name in ("rps", "p95_ms"):
+        metric, filters = re.search(r"(clouddeploy_\w+)\{([^}]+)\}", SIGNALS[name]).groups()
+        labels = dict(re.findall(r'(\w+)="([^"]*)"', filters))
+        # The ServiceMonitor adds the namespace during discovery.
+        assert labels.pop("namespace") == "clouddeploy-development"
+        assert labels["route"] == "/api/releases"
+        assert any(
+            sample.name == metric and labels.items() <= sample.labels.items() and sample.value > 0
+            for sample in samples
+        ), f"No exported series matches {name}"
 
 
 @pytest.mark.integration
