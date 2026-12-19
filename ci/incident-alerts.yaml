@@ -1,0 +1,28 @@
+# Installed after scale-in. Bind each rule to a different stable API pod.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: clouddeploy-incidents
+  namespace: monitoring
+  labels: {release: observability}
+spec:
+  groups:
+    - name: clouddeploy-incidents
+      interval: 5s
+      rules:
+        - alert: CloudDeployCIProcessRestart
+          expr: |
+            increase(kube_pod_container_status_restarts_total{namespace="clouddeploy-development",container="api",pod="__PROCESS_POD__"}[60s]) > 0
+          for: 5s
+          labels: {severity: test, scope: kind-ci}
+          annotations:
+            summary: 'The CloudDeploy API container restarted in {{ $labels.pod }}'
+        - alert: CloudDeployCIPodLoss
+          expr: |
+            present_over_time(kube_pod_info{namespace="clouddeploy-development",pod="__LOSS_POD__"}[60s])
+              unless on(namespace, pod)
+            kube_pod_info{namespace="clouddeploy-development",pod="__LOSS_POD__"}
+          for: 5s
+          labels: {severity: test, scope: kind-ci}
+          annotations:
+            summary: 'The original CloudDeploy API pod {{ $labels.pod }} disappeared'

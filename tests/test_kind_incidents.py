@@ -1,0 +1,150 @@
+"""Incident checks must distinguish Kubernetes recovery from unrelated activity."""
+
+from copy import deepcopy
+from unittest.mock import Mock
+
+import pytest
+import yaml
+
+from scripts import incident_report
+from scripts import kind_incidents as drills
+from scripts.alert_receiver import receipts
+
+
+def state():
+    return {
+        "desired": 2,
+        "available": 2,
+        "pods": {
+            name: {"uid": name, "ready": True, "container": "id-" + name, "restarts": 0}
+            for name in ("a", "b")
+        },
+    }
+
+
+def test_accept_only_restart_in_original_pod():
+    before = state()
+    after = deepcopy(before)
+    after["pods"]["a"].update(restarts=1, container="new")
+    assert drills.recovered(drills.RESTART, "a", before, after)
+    for bad in ({"restarts": 0}, {"container": "id-a"}, {"uid": "other"}, {"ready": False}):
+        invalid = deepcopy(after)
+        invalid["pods"]["a"].update(bad)
+        assert not drills.recovered(drills.RESTART, "a", before, invalid)
+
+
+def test_require_new_replica_and_same_survivor():
+    before = state()
+    after = state()
+    after["pods"]["c"] = after["pods"].pop("a")
+    assert not drills.recovered(drills.LOSS, "a", before, after)
+    after["pods"]["c"].update(uid="other", container="id-c")
+    assert drills.recovered(drills.LOSS, "a", before, after)
+    after["available"] = 1
+    assert not drills.recovered(drills.LOSS, "a", before, after)
+    after["available"] = 2
+    after["pods"]["b"]["restarts"] = 1
+    assert not drills.recovered(drills.LOSS, "a", before, after)
+
+
+def test_reject_wrong_cluster_uid(monkeypatch):
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setenv("KIND_CLUSTER_UID", "owned")
+    monkeypatch.setattr(drills, "guard_hosted_kind", lambda: None)
+    monkeypatch.setattr(drills, "read", lambda *_: "different")
+    run = Mock()
+    monkeypatch.setattr(drills, "run", run)
+    with pytest.raises(RuntimeError, match="outside"):
+        drills.inject({"alert": drills.LOSS, "target": "a", "before": state()}, "sha")
+    run.assert_not_called()
+
+
+def test_refuse_if_pod_already_changed(monkeypatch):
+    monkeypatch.setattr(drills, "guard", lambda: None)
+    new = state()
+    new["pods"]["a"]["uid"] = "unexpected"
+    monkeypatch.setattr(drills, "inventory", lambda sha: new)
+    run = Mock()
+    monkeypatch.setattr(drills, "run", run)
+    with pytest.raises(RuntimeError, match="identities"):
+        drills.inject({"alert": drills.RESTART, "target": "a", "before": state()}, "sha")
+    run.assert_not_called()
+
+
+def test_install_scoped_rules(monkeypatch):
+    run = Mock()
+    monkeypatch.setattr(drills, "run", run)
+    a, b = "clouddeploy-abc-001", "clouddeploy-abc-002"
+    drills.install_rules(a, b)
+    doc = yaml.safe_load(run.call_args.kwargs["input"])
+    restart, loss = doc["spec"]["groups"][0]["rules"]
+    assert restart["alert"] == drills.RESTART and a in restart["expr"] and b not in restart["expr"]
+    assert loss["alert"] == drills.LOSS and b in loss["expr"] and a not in loss["expr"]
+    with pytest.raises(RuntimeError):
+        drills.install_rules(a, a)
+
+
+def observed():
+    event = dict(alert=drills.RESTART, pod="a", fingerprint="fp", starts_at="2026-01-01T01:00:08Z")
+    return dict(
+        alert=drills.RESTART,
+        target="a",
+        injected_at="2026-01-01T01:00:00Z",
+        timeline=[
+            dict(
+                at="2026-01-01T01:00:10Z",
+                elapsed_s=10,
+                ready=2,
+                available=2,
+                service_ok=True,
+                prometheus="firing",
+                alertmanager=["fp"],
+            )
+        ],
+        passed=False,
+        deliveries=[
+            dict(event, status="firing", at="2026-01-01T01:00:10Z"),
+            dict(event, status="resolved", at="2026-01-01T01:01:08Z"),
+        ],
+    )
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"alert": drills.LOSS},
+        {"fingerprint": "other"},
+        {"pod": "b"},
+        {"starts_at": "2026-01-01T01:00:07Z"},
+        {"at": "2026-01-01T00:00:00Z"},
+    ],
+)
+def test_reject_unrelated_or_stale_notifications(change):
+    incident = observed()
+    assert len(drills.receipt_pair(incident)) == 2
+    incident["deliveries"][1].update(change)
+    assert not drills.receipt_pair(incident)
+
+
+def test_receipts_alone_do_not_prove_firing():
+    incident = observed()
+    incident["timeline"][0]["prometheus"] = "inactive"
+    assert not drills.receipt_pair(incident)
+    incident["timeline"][0].update(prometheus="firing", alertmanager=[])
+    assert not drills.receipt_pair(incident)
+
+
+def test_receiver_and_partial_report(tmp_path, monkeypatch):
+    event = {
+        "labels": {"alertname": drills.LOSS, "pod": "b", "scope": "kind-ci"},
+        "status": "firing",
+        "startsAt": "2026-01-01T01:00:08Z",
+        "fingerprint": "fp",
+    }
+    (delivery,) = receipts({"receiver": "ci", "alerts": [event]})
+    assert delivery["pod"] == "b" and delivery["alert"] == drills.LOSS
+    monkeypatch.setattr(incident_report, "OUTPUT", tmp_path)
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(tmp_path / "summary"))
+    incident_report.save({"passed": False, "run_id": "1", "sha": "test", "incidents": [observed()]})
+    assert "failed or incomplete" in (tmp_path / "incidents.md").read_text(encoding="utf-8")
+    assert len((tmp_path / "timeline.csv").read_text().splitlines()) == 2

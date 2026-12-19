@@ -1,5 +1,5 @@
 name: Verify CloudDeploy on kind
-description: Verify rollouts, automatic rollback, load, CPU autoscaling and monitoring in kind
+description: Verify rollouts, rollback, scaling, monitoring and incident recovery in kind
 runs:
   using: composite
   steps:
@@ -35,6 +35,7 @@ runs:
         echo 'owned=true' >> "$GITHUB_OUTPUT"
         kind create cluster --name clouddeploy --wait 180s \
           --image kindest/node:v1.35.0@sha256:452d707d4862f52530247495d180205e029056831160e22870e37e3f6c1ac31f
+        echo "cluster_uid=$(kubectl get namespace kube-system -o jsonpath='{.metadata.uid}')" >> "$GITHUB_OUTPUT"
     - name: Install baseline and exercise both upgrades
       shell: bash
       run: |
@@ -76,6 +77,14 @@ runs:
         set -euo pipefail
         export KUBECONFIG="$GITHUB_WORKSPACE/.local/kubeconfig"
         python3 -m scripts.kind_monitoring
+    - name: Exercise API process termination and pod loss, verify alerts and recovery
+      shell: bash
+      env:
+        KIND_CLUSTER_UID: ${{ steps.cluster.outputs.cluster_uid }}
+      run: |
+        set -euo pipefail
+        export KUBECONFIG="$GITHUB_WORKSPACE/.local/kubeconfig"
+        python3 -m scripts.kind_incidents
     - name: Show rollout diagnostics
       if: failure() && steps.cluster.outputs.owned == 'true'
       shell: bash
@@ -123,5 +132,13 @@ runs:
       with:
         name: kind-monitoring
         path: reports/runs/monitoring/
+        if-no-files-found: error
+        retention-days: 7
+    - name: Save incident reports and recovery timelines
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: kind-incidents
+        path: reports/runs/incidents/
         if-no-files-found: error
         retention-days: 7

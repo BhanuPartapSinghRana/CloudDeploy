@@ -24,7 +24,9 @@ alertmanager:
       repeat_interval: 1h
       routes:
         - receiver: ci
-          matchers: ['alertname="CloudDeployCILoad"']
+          matchers:
+            - 'scope="kind-ci"'
+            - 'alertname=~"CloudDeployCILoad|CloudDeployCIPodLoss|CloudDeployCIProcessRestart"'
     receivers:
       - name: "null"
       - name: ci

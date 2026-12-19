@@ -6,7 +6,7 @@ from datetime import UTC, datetime, timedelta
 import pytest
 import yaml
 
-from scripts.alert_receiver import receipts
+from scripts.alert_receiver import CI_ALERTS, receipts
 from scripts.kind_monitoring import ALERT, finite, verify
 from scripts.monitoring_report import save
 
@@ -108,7 +108,14 @@ def test_webhook_records_only_ci_receipts():
     result = receipts(
         {"receiver": "ci", "alerts": [event, event | {"labels": {"alertname": "Other"}}]}
     )
-    assert len(result) == 1 and set(result[0]) == {"at", "status", "fingerprint", "starts_at"}
+    assert len(result) == 1 and set(result[0]) == {
+        "at",
+        "status",
+        "fingerprint",
+        "starts_at",
+        "alert",
+        "pod",
+    }
 
 
 def test_ci_alert_route_is_internal_and_isolated():
@@ -118,7 +125,11 @@ def test_ci_alert_route_is_internal_and_isolated():
     rule = yaml.safe_load(Path("ci/load-alert.yaml").read_text())["spec"]["groups"][0]["rules"][0]
     assert rule["alert"] == ALERT and "clouddeploy_http_requests_total" in rule["expr"]
     assert config["route"]["receiver"] == "null"
-    assert config["route"]["routes"] == [{"receiver": "ci", "matchers": [f'alertname="{ALERT}"']}]
+    (route,) = config["route"]["routes"]
+    assert route["receiver"] == "ci"
+    scope, names = route["matchers"]
+    assert scope == 'scope="kind-ci"'
+    assert names == 'alertname=~"' + "|".join(sorted(CI_ALERTS)) + '"'
     assert config["receivers"][1]["webhook_configs"] == [
         {
             "url": "http://ci-alert-receiver.monitoring.svc.cluster.local:8080/alerts",

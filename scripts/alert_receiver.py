@@ -4,6 +4,8 @@ import json
 from datetime import UTC, datetime
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
+CI_ALERTS = {"CloudDeployCILoad", "CloudDeployCIProcessRestart", "CloudDeployCIPodLoss"}
+
 
 def receipts(payload):
     if payload.get("receiver") != "ci":
@@ -11,12 +13,14 @@ def receipts(payload):
     return [
         {
             "at": datetime.now(UTC).isoformat(),
+            "alert": alert["labels"]["alertname"],
+            "pod": alert["labels"].get("pod"),
             "status": alert["status"],
             "fingerprint": alert["fingerprint"],
             "starts_at": alert["startsAt"],
         }
         for alert in payload["alerts"]
-        if alert["labels"].get("alertname") == "CloudDeployCILoad"
+        if alert["labels"].get("alertname") in CI_ALERTS
         and alert["labels"].get("scope") == "kind-ci"
         and alert.get("status") in ("firing", "resolved")
     ]
