@@ -6,14 +6,15 @@ Start Compose and kind using the [installation guide](INSTALL.md). Keep an inspe
 
 Leave the repository variable `AWS_ENABLED` set to `false`. In **Actions → CloudDeploy → Run workflow**, choose `main` and `development`. Pull requests and main pushes also exercise kind. Check your included GitHub Actions allowance before starting a run in a private repository.
 
-1. Open the **image** job and expand **Verify rolling updates and automatic rollback in kind**. After Compose, the action creates a single-node kind cluster and deploys a development release with PostgreSQL. The [CI values](../helm/clouddeploy/ci.yaml) keep two replicas during the rollout checks.
+1. Open the **image** job and expand **Verify rollout, scaling, alerts and API and PostgreSQL recovery in kind**. After Compose, the action creates a single-node kind cluster and deploys a development release with PostgreSQL. The [CI values](../helm/clouddeploy/ci.yaml) keep two replicas during the rollout checks.
 2. The baseline uses the same source with a distinct image label and tag. The upgrade uses the exact tested commit image. During the rollout the verifier polls non-terminating pods and requests `/readyz` through the Kubernetes Service proxy. It requires ready versions to overlap, at least two ready pods in every sample and a final pair running the commit SHA.
 3. A new tag on that image and a nonexistent readiness path trigger an expected Helm error after 50 seconds. The verifier requires a matching HTTP 404 readiness event, failed revision 3, and an automatic rollback to revision 2 recorded as revision 4. It checks `/healthz`, `/readyz`, the running image, the restored probe and the PostgreSQL release journal.
 4. After recovery, Helm enables autoscaling from two to four replicas. Wait for the HPA to report CPU usage at or below the 50% target and two available replicas. The load pod sends 12 concurrent streams of reads to `GET /api/releases` through the ClusterIP Service for 90 seconds. Each client requests again as soon as a response completes. Connections renew every ten requests so new pods can receive traffic.
 5. The run must show CPU pressure, a higher desired count, extra available replicas, successful reads on a new pod and no client errors. After traffic stops, the verifier waits for two consecutive idle samples at the minimum and checks the running SHA again. Only CI shortens the scale-down stabilization window from 120 to 30 seconds. Metrics collection and controller timing add delay.
 6. In the same step, find **Deploy Prometheus, Grafana and Alertmanager in kind** and **Verify dashboards, alerts, load and HPA scale-out and scale-in**. The stack starts before the load client. The log shows request rate, Prometheus rule state and whether Alertmanager currently has an active alert.
 7. Watch **Exercise API process termination and pod loss, verify alerts and recovery** after the load alert clears. The two [incident drills](#incident-drills) run sequentially.
-8. Confirm cluster removal and skipped AWS jobs. Open the run summary or download the artifacts within seven days. On failure, inspect the image job log and any partial reports.
+8. Watch **Verify PostgreSQL crash recovery, pod replacement, alerts and journal integrity**. Check the [database evidence](#postgresql-recovery) after both faults.
+9. Confirm cluster removal and skipped AWS jobs. Open the run summary or download the artifacts within seven days. On failure, inspect the image job log and any partial reports.
 
 | Artifact | Evidence |
 | --- | --- |
@@ -24,6 +25,7 @@ Leave the repository variable `AWS_ENABLED` set to `false`. In **Actions → Clo
 | `kind-monitoring` | `monitoring.md` summarizes peaks, Grafana panel checks, rule health and notification receipts. |
 | `kind-monitoring` | `monitoring.json` contains component versions, PromQL, observed values, states and webhook evidence. `signals.csv` aligns the sampled metrics with elapsed client time. |
 | `kind-incidents` | `incidents.md` summarizes the fault, impact and recovery. `incidents.json` contains identities, PromQL, timeline and matched receipts. `timeline.csv` records individual observations. |
+| `kind-postgres-incidents` | `incidents.md` summarizes each database fault. `incidents.json` records Kubernetes and database identities, journal digests, PromQL and receipt pairs. `timeline.csv` records readiness, liveness, journal reads and alert states. |
 
 The CI load alert evaluates every five seconds. It requires more than ten successful release reads per second over a 45-second rate window for ten seconds. Look for a firing notification during load and a resolved notification with the same fingerprint and start time after traffic stops. The rolling window can keep the alert active during cooldown. The five service rules retain their normal thresholds. This test verifies the notification path and checks their evaluation health. It does not force five separate incidents.
 
@@ -45,6 +47,22 @@ Check `incident_hpa` in the JSON report. After the HPA demonstrates scaling from
 For each drill compare the first observation of two available replicas and successful database-backed Service checks with the notification times. The verifier samples readiness and the latest release records. It checks both the running version and journal again at the end. The rules evaluate every five seconds, use a 60-second lookback and hold for five seconds. Recovery may precede alert delivery. Confirmation of resolution can take another minute. Each drill has a 125-second observation budget.
 
 These tests demonstrate native container restart and pod replacement after controlled faults. They do not exercise a node failure or a multi-zone outage. A successful sample cannot rule out a brief interruption between polls.
+
+## PostgreSQL recovery
+
+The database drills run against `clouddeploy-db-0` in the hosted development cluster. The job has a 20-minute ceiling, with up to 150 seconds of observation per database fault. Inspect the [saved evidence](../reports/README.md#postgresql-recovery) to demonstrate the checks without starting a runner.
+
+| Fault | Required Kubernetes and PostgreSQL evidence | Alert |
+| --- | --- | --- |
+| [Immediate server shutdown](https://www.postgresql.org/docs/16/app-pg-ctl.html) | Same pod UID, new container ID, one additional restart, automatic recovery in PostgreSQL's startup log | `CloudDeployCIPostgresRestart` |
+| Normal deletion of the database pod | Same StatefulSet and pod name, different pod UID, original bound claim and volume | `CloudDeployCIPostgresPodLoss` |
+
+1. Compare the database system identifier and server start time before and after each fault. The identifier must stay constant and the start time must advance.
+2. Compare `before_data` and `recovered_data` in each incident. The committed test marker must survive and the release counts and digests must match. Then check `write_data` for one additional marker. Four markers in total must have been added to the original journal.
+3. Inspect the probe timeline from one pinned API pod. A database outage can return HTTP 503 for readiness and journal reads while liveness stays HTTP 200. These are separate requests, and their statuses can differ as connections recover. CI checks the full journal again through the Kubernetes Service after each new write.
+4. Match the old pod UID in Prometheus and Alertmanager and check the firing and resolved webhook receipts share a fingerprint and start time. Each rule evaluates every five seconds with a five-second hold and 60-second lookback. Delivery can occur after the database is healthy again.
+
+This test covers one PostgreSQL instance and its existing volume. Volume loss, backup restore, multi-node failover, transactional behavior of uncommitted writes and RDS are outside its scope. The dashboard counters continue to change and are excluded from the journal comparison.
 
 ## Walkthrough
 

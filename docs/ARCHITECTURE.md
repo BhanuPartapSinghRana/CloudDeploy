@@ -27,7 +27,11 @@ flowchart LR
   baseline --> exitTest[Stop API process and verify kubelet restart]
   exitTest --> replace[Remove second pod and verify ReplicaSet replacement]
   replace --> incidents[Check both alert lifecycles and Service health]
-  incidents --> remove[Delete kind cluster]
+  incidents --> crash[Commit marker and stop PostgreSQL immediately]
+  crash --> replay[Verify automatic recovery, alert and journal]
+  replay --> recreate[Delete database pod and retain PVC]
+  recreate --> persist[Verify new pod UID, alert, rows and writes]
+  persist --> remove[Delete kind cluster]
   remove --> reports
   remove --> gate{Tests passed, main and AWS enabled?}
   gate -- Yes --> publish[OIDC publisher]
@@ -49,13 +53,17 @@ The [performance check](../scripts/kind_performance.py) combines HPA recommendat
 
 The [monitoring check](../scripts/kind_monitoring.py) runs alongside this same workload. The action checks the SHA-256 of kube-prometheus-stack 80.6.0 before installation. Prometheus discovers application endpoints through a ServiceMonitor. It also collects kube-state-metrics, kubelet and node exporter data. The runner uses loopback port forwards, retrieves the generated Grafana login in memory and executes the provisioned dashboard's queries through Grafana's data source proxy. It saves selected metrics and panel values without credentials.
 
-The [CI overlay](../monitoring/ci.yaml) routes the [load alert](../ci/load-alert.yaml) and two [incident alerts](../ci/incident-alerts.yaml) to a [ClusterIP webhook](../ci/alert-receiver.yaml). The receiver runs as a non-root user without a service account token. It records the alert name, affected pod when present, delivery time, status, fingerprint and incident start. External notifications are disabled.
+The [CI overlay](../monitoring/ci.yaml) routes the [load alert](../ci/load-alert.yaml), two [API alerts](../ci/incident-alerts.yaml) and two [PostgreSQL alerts](../ci/postgres-alerts.yaml) to a [ClusterIP webhook](../ci/alert-receiver.yaml). The receiver runs as a non-root user without a service account token. It records the alert name, affected pod when present, delivery time, status, fingerprint and incident start. External notifications are disabled.
 
 The [incident verifier](../scripts/kind_incidents.py) accepts only the hosted workflow's private kind context. Before each fault it compares the live kube-system namespace UID with the one captured immediately after cluster creation, checks the single node, walks the Deployment and ReplicaSet ownership chain and validates the commit image and two available replicas. It targets one container or pod in `clouddeploy-development` and waits for full recovery and alert clearance before continuing. Kubernetes performs the repair. The verifier makes no manual replica or restart adjustments.
 
 After the load test proves scale-out and scale-in, the verifier checks the HPA target and confirms both current and desired counts are two. A conditional JSON Patch changes only that temporary HPA's maximum from four to two. This prevents startup CPU from triggering a second scaling cycle that could remove the restarted pod. The deployment already has two replicas. The cluster is deleted after the drills, so the cap lasts only for this test.
 
 The restart rule detects an increase in the API container restart counter. The pod loss rule compares recent pod presence with current kube-state-metrics data. Rules bind to the two pod names selected after scale-in, which keeps autoscaler removals out of the test. The verifier checks the Prometheus firing state and Alertmanager fingerprint for the affected pod, pairs the firing and resolved webhook receipts, and checks that the release journal and running version are unchanged.
+
+The [database verifier](../scripts/kind_postgres.py) requires a successful API incident report for the current run and SHA. It checks the isolated cluster, the Helm StatefulSet, the named PostgreSQL container and the bound volume claim before each fault. The kubelet restarts the crashed server. The StatefulSet controller replaces the deleted pod under the same name with a new UID. The second alert compares pod UIDs so a replacement between scrapes cannot hide the loss of the original pod.
+
+The [data comparison](../scripts/postgres_data.py) reads all releases directly through a local Unix socket inside PostgreSQL and independently through FastAPI. CI normalizes timestamp offsets to UTC, compares every field in descending ID order and records row counts and SHA-256 digests. The API page is limited to 100 rows. A larger journal fails the drill to prevent a partial comparison. Every marker write must return HTTP 201 and append exactly one row. The [report writer](../scripts/postgres_report.py) omits credentials and row contents.
 
 After a successful main build the publisher can push to the API repository. Each environment uses a different role and a namespace RoleBinding. The runner needs network access to the EKS API. Restrict its runner group to this protected workflow. A publisher cannot deploy through EKS. A deployment role has broad control of workloads and secrets in its own namespace and must be treated as privileged there.
 

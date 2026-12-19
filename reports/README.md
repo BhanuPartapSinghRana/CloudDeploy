@@ -1,5 +1,28 @@
 # CloudDeploy validation report
 
+## PostgreSQL recovery
+
+[Run 50480581391](https://github.com/BhanuPartapSinghRana/CloudDeploy/actions/runs/50480581391) passed on 19 December 2026 for [15ad467](https://github.com/BhanuPartapSinghRana/CloudDeploy/commit/15ad467051017a8b7d39fb92c0de8b30554b98fa). **Both faults recovered automatically and every committed release survived.** The API process remained live while database-backed requests briefly returned HTTP 503.
+
+[Incident report](postgres-50480581391/incidents.md) · [Journal digests, identities and alert receipts](postgres-50480581391/incidents.json) · [78 probe samples](postgres-50480581391/timeline.csv) · [Demo guide](../docs/DEMO.md#postgresql-recovery)
+
+| PostgreSQL fault | Recovery verified | Prometheus first seen firing | Firing received | Resolution received | Rows preserved |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Immediate shutdown | 3.95 s | 21.10 s | 21.57 s | 61.57 s | 4/4 |
+| StatefulSet pod deletion | 2.06 s | 19.23 s | 19.14 s | 59.15 s | 6/6 |
+
+![PostgreSQL recovery, HTTP probe results and alert delivery times on temporary kind](postgres-50480581391/timeline.svg)
+
+**Impact.** Each drill sampled one API pod 39 times. All liveness checks returned HTTP 200. The first readiness check and journal read in each drill returned HTTP 503. Both endpoints passed on the next sample at 3.73 s after shutdown and 1.86 s after pod deletion. The remaining probes succeeded. These times include request processing and cannot establish exact downtime.
+
+**Automatic recovery.** The kubelet restarted PostgreSQL once in the same pod after the immediate shutdown. PostgreSQL logged automatic recovery. The StatefulSet later replaced the deleted pod under its original name with a different UID. Both faults advanced the server start time while preserving the StatefulSet, claim UID, volume name and database system identifier. The verifier issued no repair command.
+
+**Data integrity.** The three original releases matched the earlier rollout evidence. The job committed one marker before and one after each fault. All fields matched through SQL and FastAPI, and both before-and-after digest pairs were identical. The first new write after the crash received ID 37 after ID 4. PostgreSQL [sequences can skip values after a crash](https://www.postgresql.org/docs/16/functions-sequence.html). The verifier compared the actual records and confirmed exactly seven final rows, including markers 4, 37, 38 and 39.
+
+**Alert delivery.** Prometheus evaluated two CI rules using a 60-second lookback. The in-cluster receiver recorded a firing and resolved notification with matching fingerprints and start times for each incident. Webhook timestamps and Prometheus polling are independent. The second firing notification arrived 0.09 s before the verifier first sampled the firing state. Both rules returned to inactive. No external notification was sent.
+
+**Scope and cleanup.** This was one PostgreSQL 16 instance on intact storage. The job did not exercise backup restoration, lost volumes or multi-node failover. All 73 unit and four integration tests passed. The [job log](https://github.com/BhanuPartapSinghRana/CloudDeploy/actions/runs/50480581391/job/155761824886) confirms cluster deletion at 11:29:10 UTC. Both AWS jobs were skipped.
+
 ## Application failure drills
 
 [Run 50478264037](https://github.com/BhanuPartapSinghRana/CloudDeploy/actions/runs/50478264037) passed on 19 December 2026 for [0762831](https://github.com/BhanuPartapSinghRana/CloudDeploy/commit/07628316a8b72c5aea8b5c472d0d9987732aac67). **Kubernetes repaired both faults automatically.** Prometheus detected each incident and Alertmanager delivered a firing and a resolved notification to the in-cluster webhook. The process restart caused one observed connection refusal.

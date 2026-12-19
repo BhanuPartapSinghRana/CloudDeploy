@@ -46,8 +46,10 @@ flowchart LR
   observe --> load[Service load + HPA + webhook checks]
   load --> faults[Process termination + pod loss]
   faults --> heal[Check automatic recovery + alert delivery]
-  heal --> metrics[Performance, monitoring and incident reports]
-  heal -->|main, opt-in| ecr[Immutable SHA in ECR]
+  heal --> db[PostgreSQL crash + pod replacement]
+  db --> integrity[Verify alerts and committed data]
+  integrity --> metrics[Performance, monitoring and incident reports]
+  integrity -->|main, opt-in| ecr[Immutable SHA in ECR]
   ecr -->|OIDC + environment gates| eks[Helm on EKS]
   eks --> check{Live checks}
   check -->|OK| log[(Release journal)]
@@ -62,6 +64,8 @@ The same cluster then serves 12 concurrent clients for 90 seconds. CI checks CPU
 The **kind-monitoring** artifact records [live monitoring checks](reports/README.md#monitoring-during-load). Prometheus must discover additional API targets, all six Grafana panel queries must return data during traffic, and Alertmanager must deliver firing and resolved notifications for a CI-only load rule. The receiver runs inside kind. No external notification service is involved.
 
 After scale-in, the [incident drills](docs/DEMO.md#incident-drills) terminate one API process and remove a different API pod, one at a time. Kubernetes restores each replica. The **kind-incidents** artifact records [recovery times and alert deliveries](reports/README.md#application-failure-drills), pod identities and Service checks.
+
+The [PostgreSQL drills](docs/DEMO.md#postgresql-recovery) stop the server abruptly and then delete its pod after recovery. CI checks that the original volume survives, every committed release matches through SQL and FastAPI, and new writes succeed. The **kind-postgres-incidents** artifact contains [database recovery times, integrity checks and alert receipts](reports/README.md#postgresql-recovery).
 
 AWS releases require a successful kind test, the AWS opt-in and configured trust relationships. Development runs automatically when enabled. Staging and production use manual dispatch on main with GitHub environment protection. See [pipeline and Kubernetes diagrams](docs/ARCHITECTURE.md).
 

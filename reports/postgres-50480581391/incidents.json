@@ -1,0 +1,1239 @@
+{
+  "run_id": "50480581391",
+  "sha": "15ad467051017a8b7d39fb92c0de8b30554b98fa",
+  "passed": true,
+  "incidents": [
+    {
+      "alert": "CloudDeployCIPostgresRestart",
+      "target": "clouddeploy-db-0",
+      "passed": true,
+      "timeline": [
+        {
+          "at": "2026-12-19T11:27:08.678669+00:00",
+          "elapsed_s": 2.161,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 503,
+          "journal_http": 503,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:27:10.242472+00:00",
+          "elapsed_s": 3.725,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:27:12.021982+00:00",
+          "elapsed_s": 5.504,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:27:13.583439+00:00",
+          "elapsed_s": 7.066,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:27:15.141283+00:00",
+          "elapsed_s": 8.623,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:27:16.698346+00:00",
+          "elapsed_s": 10.181,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:27:18.257791+00:00",
+          "elapsed_s": 11.74,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:27:19.815918+00:00",
+          "elapsed_s": 13.298,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:27:21.374178+00:00",
+          "elapsed_s": 14.856,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:27:22.933908+00:00",
+          "elapsed_s": 16.416,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "pending",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:27:24.494456+00:00",
+          "elapsed_s": 17.977,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "pending",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:27:26.051844+00:00",
+          "elapsed_s": 19.534,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "pending",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:27:27.614894+00:00",
+          "elapsed_s": 21.097,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "511f3724bf267ee5"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:27:29.175070+00:00",
+          "elapsed_s": 22.657,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "511f3724bf267ee5"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:27:30.739294+00:00",
+          "elapsed_s": 24.221,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "511f3724bf267ee5"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:27:32.296836+00:00",
+          "elapsed_s": 25.779,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "511f3724bf267ee5"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:27:33.856464+00:00",
+          "elapsed_s": 27.339,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "511f3724bf267ee5"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:27:35.438210+00:00",
+          "elapsed_s": 28.92,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "511f3724bf267ee5"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:27:36.997744+00:00",
+          "elapsed_s": 30.48,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "511f3724bf267ee5"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:27:38.556897+00:00",
+          "elapsed_s": 32.039,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "511f3724bf267ee5"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:27:40.115703+00:00",
+          "elapsed_s": 33.598,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "511f3724bf267ee5"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:27:41.676344+00:00",
+          "elapsed_s": 35.159,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "511f3724bf267ee5"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:27:43.235702+00:00",
+          "elapsed_s": 36.718,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "511f3724bf267ee5"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:27:44.792657+00:00",
+          "elapsed_s": 38.275,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "511f3724bf267ee5"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:27:46.351047+00:00",
+          "elapsed_s": 39.833,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "511f3724bf267ee5"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:27:47.910899+00:00",
+          "elapsed_s": 41.393,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "511f3724bf267ee5"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:27:49.470865+00:00",
+          "elapsed_s": 42.953,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "511f3724bf267ee5"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:27:51.031177+00:00",
+          "elapsed_s": 44.513,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "511f3724bf267ee5"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:27:52.590938+00:00",
+          "elapsed_s": 46.073,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "511f3724bf267ee5"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:27:54.150922+00:00",
+          "elapsed_s": 47.633,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "511f3724bf267ee5"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:27:55.721538+00:00",
+          "elapsed_s": 49.204,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "511f3724bf267ee5"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:27:57.280462+00:00",
+          "elapsed_s": 50.763,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "511f3724bf267ee5"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:27:58.841785+00:00",
+          "elapsed_s": 52.324,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "511f3724bf267ee5"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:28:00.400997+00:00",
+          "elapsed_s": 53.883,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "511f3724bf267ee5"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:28:01.959149+00:00",
+          "elapsed_s": 55.441,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "511f3724bf267ee5"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:28:03.519325+00:00",
+          "elapsed_s": 57.001,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "511f3724bf267ee5"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:28:05.079741+00:00",
+          "elapsed_s": 58.562,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "511f3724bf267ee5"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:28:06.638924+00:00",
+          "elapsed_s": 60.121,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "511f3724bf267ee5"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:28:08.217231+00:00",
+          "elapsed_s": 61.699,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": true,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "inactive",
+          "alertmanager": []
+        }
+      ],
+      "deliveries": [
+        {
+          "at": "2026-12-19T11:27:28.084184+00:00",
+          "alert": "CloudDeployCIPostgresRestart",
+          "pod": "clouddeploy-db-0",
+          "status": "firing",
+          "fingerprint": "511f3724bf267ee5",
+          "starts_at": "2026-12-19T11:27:27.078Z"
+        },
+        {
+          "at": "2026-12-19T11:28:08.090911+00:00",
+          "alert": "CloudDeployCIPostgresRestart",
+          "pod": "clouddeploy-db-0",
+          "status": "resolved",
+          "fingerprint": "511f3724bf267ee5",
+          "starts_at": "2026-12-19T11:27:27.078Z"
+        }
+      ],
+      "before": {
+        "uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+        "container": "33bdda316e57d6d8ac93ae5920e3ebe5ab9c26493f92bb3609c30ea0c919000d",
+        "restarts": 0,
+        "ready": true
+      },
+      "query": "increase(kube_pod_container_status_restarts_total{container=\"postgres\",namespace=\"clouddeploy-development\",pod=\"clouddeploy-db-0\"}[1m]) > 0",
+      "before_data": {
+        "database_id": "7720972897465753628",
+        "started_at": "2026-12-19T11:18:10.579199+00:00",
+        "in_recovery": false,
+        "fsync": "on",
+        "synchronous_commit": "on",
+        "count": 4,
+        "sha256": "efd295d4a39ea2ddd2d8b0a34925fff5f632d64f5dfadea2995bd0febdc411f9",
+        "marker_id": 4,
+        "marker_version": "pg-50480581391-1-before"
+      },
+      "injected_at": "2026-12-19T11:27:06.517834+00:00",
+      "after": {
+        "uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+        "container": "fdf518e1db9b3629426d13d8cde6a77c586c14463ec4750568b71123f01b0e1d",
+        "restarts": 1,
+        "ready": true
+      },
+      "recovered_data": {
+        "database_id": "7720972897465753628",
+        "started_at": "2026-12-19T11:27:07.267771+00:00",
+        "in_recovery": false,
+        "fsync": "on",
+        "synchronous_commit": "on",
+        "count": 4,
+        "sha256": "efd295d4a39ea2ddd2d8b0a34925fff5f632d64f5dfadea2995bd0febdc411f9"
+      },
+      "storage_after": {
+        "owner": "0c9fc073-fd9d-4740-82e1-dbdc4bd19d81",
+        "claim": "53641f05-6fa0-4f22-b7af-356b1adb2d4f",
+        "volume": "pvc-53641f05-6fa0-4f22-b7af-356b1adb2d4f"
+      },
+      "automatic_recovery_log": true,
+      "recovered_s": 3.948,
+      "write_data": {
+        "database_id": "7720972897465753628",
+        "started_at": "2026-12-19T11:27:07.267771+00:00",
+        "in_recovery": false,
+        "fsync": "on",
+        "synchronous_commit": "on",
+        "count": 5,
+        "sha256": "bdc36c854059e839078980336a38ca9c653ac19fde4329330885b44d03f9e699",
+        "marker_id": 37,
+        "marker_version": "pg-50480581391-1-after"
+      }
+    },
+    {
+      "alert": "CloudDeployCIPostgresPodLoss",
+      "target": "clouddeploy-db-0",
+      "passed": true,
+      "timeline": [
+        {
+          "at": "2026-12-19T11:28:09.096017+00:00",
+          "elapsed_s": 0.152,
+          "pod_uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+          "db_ready": false,
+          "restarts": 1,
+          "live_http": 200,
+          "ready_http": 503,
+          "journal_http": 503,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:28:10.801962+00:00",
+          "elapsed_s": 1.858,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:28:12.554649+00:00",
+          "elapsed_s": 3.611,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:28:14.114874+00:00",
+          "elapsed_s": 5.171,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:28:15.677377+00:00",
+          "elapsed_s": 6.734,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:28:17.240059+00:00",
+          "elapsed_s": 8.296,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:28:18.798792+00:00",
+          "elapsed_s": 9.855,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:28:20.363614+00:00",
+          "elapsed_s": 11.42,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:28:21.922439+00:00",
+          "elapsed_s": 12.979,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:28:23.481185+00:00",
+          "elapsed_s": 14.538,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "pending",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:28:25.039834+00:00",
+          "elapsed_s": 16.096,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "pending",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:28:26.601366+00:00",
+          "elapsed_s": 17.658,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "pending",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:28:28.173922+00:00",
+          "elapsed_s": 19.23,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "3eef6c3143917940"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:28:29.734810+00:00",
+          "elapsed_s": 20.791,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "3eef6c3143917940"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:28:31.293349+00:00",
+          "elapsed_s": 22.35,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "3eef6c3143917940"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:28:32.852955+00:00",
+          "elapsed_s": 23.909,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "3eef6c3143917940"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:28:34.415114+00:00",
+          "elapsed_s": 25.471,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "3eef6c3143917940"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:28:35.973466+00:00",
+          "elapsed_s": 27.03,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "3eef6c3143917940"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:28:37.534861+00:00",
+          "elapsed_s": 28.591,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "3eef6c3143917940"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:28:39.095767+00:00",
+          "elapsed_s": 30.152,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "3eef6c3143917940"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:28:40.659480+00:00",
+          "elapsed_s": 31.716,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "3eef6c3143917940"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:28:42.220295+00:00",
+          "elapsed_s": 33.277,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "3eef6c3143917940"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:28:43.787635+00:00",
+          "elapsed_s": 34.844,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "3eef6c3143917940"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:28:45.345458+00:00",
+          "elapsed_s": 36.402,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "3eef6c3143917940"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:28:46.903682+00:00",
+          "elapsed_s": 37.96,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "3eef6c3143917940"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:28:48.467518+00:00",
+          "elapsed_s": 39.524,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "3eef6c3143917940"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:28:50.028365+00:00",
+          "elapsed_s": 41.085,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "3eef6c3143917940"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:28:51.586064+00:00",
+          "elapsed_s": 42.642,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "3eef6c3143917940"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:28:53.144412+00:00",
+          "elapsed_s": 44.201,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "3eef6c3143917940"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:28:54.704658+00:00",
+          "elapsed_s": 45.761,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "3eef6c3143917940"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:28:56.264856+00:00",
+          "elapsed_s": 47.321,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "3eef6c3143917940"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:28:57.825831+00:00",
+          "elapsed_s": 48.882,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "3eef6c3143917940"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:28:59.389354+00:00",
+          "elapsed_s": 50.446,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "3eef6c3143917940"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:29:00.949218+00:00",
+          "elapsed_s": 52.006,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "3eef6c3143917940"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:29:02.510420+00:00",
+          "elapsed_s": 53.567,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "3eef6c3143917940"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:29:04.070836+00:00",
+          "elapsed_s": 55.127,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "3eef6c3143917940"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:29:05.633629+00:00",
+          "elapsed_s": 56.69,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "firing",
+          "alertmanager": [
+            "3eef6c3143917940"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:29:07.204364+00:00",
+          "elapsed_s": 58.261,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:29:08.809999+00:00",
+          "elapsed_s": 59.866,
+          "pod_uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+          "db_ready": true,
+          "restarts": 0,
+          "live_http": 200,
+          "ready_http": 200,
+          "journal_http": 200,
+          "prometheus": "inactive",
+          "alertmanager": []
+        }
+      ],
+      "deliveries": [
+        {
+          "at": "2026-12-19T11:28:28.085412+00:00",
+          "alert": "CloudDeployCIPostgresPodLoss",
+          "pod": "clouddeploy-db-0",
+          "status": "firing",
+          "fingerprint": "3eef6c3143917940",
+          "starts_at": "2026-12-19T11:28:27.078Z"
+        },
+        {
+          "at": "2026-12-19T11:29:08.090130+00:00",
+          "alert": "CloudDeployCIPostgresPodLoss",
+          "pod": "clouddeploy-db-0",
+          "status": "resolved",
+          "fingerprint": "3eef6c3143917940",
+          "starts_at": "2026-12-19T11:28:27.078Z"
+        }
+      ],
+      "before": {
+        "uid": "4873d9cf-13c5-4c33-a487-fc0c38e15e9a",
+        "container": "fdf518e1db9b3629426d13d8cde6a77c586c14463ec4750568b71123f01b0e1d",
+        "restarts": 1,
+        "ready": true
+      },
+      "query": "present_over_time(kube_pod_info{namespace=\"clouddeploy-development\",pod=\"clouddeploy-db-0\"}[1m]) unless on (namespace, pod, uid) kube_pod_info{namespace=\"clouddeploy-development\",pod=\"clouddeploy-db-0\"}",
+      "before_data": {
+        "database_id": "7720972897465753628",
+        "started_at": "2026-12-19T11:27:07.267771+00:00",
+        "in_recovery": false,
+        "fsync": "on",
+        "synchronous_commit": "on",
+        "count": 6,
+        "sha256": "9686aebe2d303a6943647b07bd7154b0b09ef8da62beb5d2890be03977f22420",
+        "marker_id": 38,
+        "marker_version": "pg-50480581391-2-before"
+      },
+      "injected_at": "2026-12-19T11:28:08.943675+00:00",
+      "after": {
+        "uid": "7176375d-43ea-4180-9a85-0705ad8b54b0",
+        "container": "e7e51ee2e3bc456f862391217b3c5630911ad589d80b5086a09bd0df3d5b188f",
+        "restarts": 0,
+        "ready": true
+      },
+      "recovered_data": {
+        "database_id": "7720972897465753628",
+        "started_at": "2026-12-19T11:28:09.827338+00:00",
+        "in_recovery": false,
+        "fsync": "on",
+        "synchronous_commit": "on",
+        "count": 6,
+        "sha256": "9686aebe2d303a6943647b07bd7154b0b09ef8da62beb5d2890be03977f22420"
+      },
+      "storage_after": {
+        "owner": "0c9fc073-fd9d-4740-82e1-dbdc4bd19d81",
+        "claim": "53641f05-6fa0-4f22-b7af-356b1adb2d4f",
+        "volume": "pvc-53641f05-6fa0-4f22-b7af-356b1adb2d4f"
+      },
+      "recovered_s": 2.055,
+      "write_data": {
+        "database_id": "7720972897465753628",
+        "started_at": "2026-12-19T11:28:09.827338+00:00",
+        "in_recovery": false,
+        "fsync": "on",
+        "synchronous_commit": "on",
+        "count": 7,
+        "sha256": "23e4031001c3bc7a3037f72f75bcc01b9005a2d437d854dfb98db151a427d810",
+        "marker_id": 39,
+        "marker_version": "pg-50480581391-2-after"
+      }
+    }
+  ],
+  "api_baseline": {
+    "desired": 2,
+    "available": 2,
+    "pods": {
+      "clouddeploy-54fc9b64d-chhfk": {
+        "uid": "2e21570a-f389-4c5b-ba64-2f495b4e680e",
+        "ready": true,
+        "restarts": 1,
+        "container": "d08d90633c5d609343bb7234a1d043829466ca284edc88a149a86e1e4abacbae"
+      },
+      "clouddeploy-54fc9b64d-tqnnw": {
+        "uid": "5e455d06-bcbe-452b-a94f-f744ff511ba2",
+        "ready": true,
+        "restarts": 0,
+        "container": "671e9ed04eae97768382dabe792290374f4f757dafbe951f37e260d71cc15842"
+      }
+    }
+  },
+  "storage": {
+    "owner": "0c9fc073-fd9d-4740-82e1-dbdc4bd19d81",
+    "claim": "53641f05-6fa0-4f22-b7af-356b1adb2d4f",
+    "volume": "pvc-53641f05-6fa0-4f22-b7af-356b1adb2d4f"
+  },
+  "initial_data": {
+    "database_id": "7720972897465753628",
+    "started_at": "2026-12-19T11:18:10.579199+00:00",
+    "in_recovery": false,
+    "fsync": "on",
+    "synchronous_commit": "on",
+    "count": 3,
+    "sha256": "61c76ed10886e9ef73b934390134550ea7eec6c2e44cfa9aba5e768873e4a39f"
+  },
+  "final_data": {
+    "database_id": "7720972897465753628",
+    "started_at": "2026-12-19T11:28:09.827338+00:00",
+    "in_recovery": false,
+    "fsync": "on",
+    "synchronous_commit": "on",
+    "count": 7,
+    "sha256": "23e4031001c3bc7a3037f72f75bcc01b9005a2d437d854dfb98db151a427d810"
+  }
+}
