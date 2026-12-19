@@ -94,6 +94,8 @@ jobs:
           path: reports/runs/load.json
       - if: always()
         run: python3 scripts/cloud.py purge
+      - name: Verify rolling updates and automatic rollback in kind
+        uses: ./.github/actions/kind
 
   publish:
     if: github.event_name != 'pull_request' && vars.AWS_ENABLED == 'true' && github.ref == 'refs/heads/main'
