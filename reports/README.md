@@ -1,5 +1,32 @@
 # CloudDeploy validation report
 
+## Application failure drills
+
+[Run 50478264037](https://github.com/BhanuPartapSinghRana/CloudDeploy/actions/runs/50478264037) passed on 19 December 2026 for [0762831](https://github.com/BhanuPartapSinghRana/CloudDeploy/commit/07628316a8b72c5aea8b5c472d0d9987732aac67). **Kubernetes repaired both faults automatically.** Prometheus detected each incident and Alertmanager delivered a firing and a resolved notification to the in-cluster webhook. The process restart caused one observed connection refusal.
+
+[Incident report](incidents-50478264037/incidents.md) · [Pod identities, queries and receipts](incidents-50478264037/incidents.json) · [All 73 samples](incidents-50478264037/timeline.csv) · [HPA before the drills](incidents-50478264037/autoscaling.csv)
+
+| Fault | Two available again | Prometheus first seen firing | Firing received | Resolution received | Service checks passed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| API process stopped with SIGTERM | 8.89 s | 18.99 s | 19.71 s | 59.71 s | 36/37 |
+| A different API pod deleted | 7.11 s | 17.20 s | 17.78 s | 57.78 s | 36/36 |
+
+![Automatic recovery and internal alert delivery for process termination and pod loss](incidents-50478264037/timeline.svg)
+
+**Impact.** The first Service probe hit a connection refusal 0.33 s after SIGTERM. The next sample passed at 2.06 s with one replica ready. The remaining samples succeeded. These observations cannot establish the exact duration of the interruption or exclude failures between samples.
+
+**Recovery.** Times start when each fault was requested. The kubelet restarted the original container once, retaining the pod UID and assigning a new container ID. The ReplicaSet replaced the deleted pod with a new name and UID. Each recovery time marks the first sample with the expected identity change, the other replica unchanged, both replicas available and a successful readiness check and database read. Final probes returned the expected commit and the latest three PostgreSQL release records matched the baseline.
+
+**Alert timing.** The CI rules use a 60-second lookback. Both alerts fired after the workload had recovered. Each firing and resolved pair shared its own fingerprint and start time. The verifier also observed both Prometheus rules return to inactive and both alerts clear in Alertmanager. No external notifications were sent.
+
+**Scope.** The run passed 65 unit tests and three PostgreSQL integration tests. Before injection, the autoscaler went from two to four available replicas under load and back to two. Only then did the job cap the temporary HPA at two to isolate automatic repair. The [job log](https://github.com/BhanuPartapSinghRana/CloudDeploy/actions/runs/50478264037/job/155754781465) records the failed probe and confirms deletion of the single-node kind cluster at 11:03:12 UTC. Both AWS jobs were skipped.
+
+### What earlier attempts revealed
+
+- [Run 50474516158](https://github.com/BhanuPartapSinghRana/CloudDeploy/actions/runs/50474516158) stopped before fault injection. The Service probe passed an unsupported keyword to the command helper. Its partial summary incorrectly described a planned signal as sent. The corrected verifier tests the real helper and distinguishes a stopped baseline from a requested fault.
+- [Run 50475764304](https://github.com/BhanuPartapSinghRana/CloudDeploy/actions/runs/50475764304) observed a restart after 9.20 s and Prometheus firing after 12.62 s. A CPU-driven scale-out brought the deployment to four available replicas at 30.13 s. The [job events](https://github.com/BhanuPartapSinghRana/CloudDeploy/actions/runs/50475764304/job/155746917969) show that scale-in then removed the restarted pod. The verifier could no longer confirm its identity and stopped before the second drill. The [partial report](incidents-50475764304/incidents.md), [JSON](incidents-50475764304/incidents.json) and [sample timeline](incidents-50475764304/timeline.csv) record the incomplete test. This led to the temporary HPA cap after the load test.
+- [Run 50477140562](https://github.com/BhanuPartapSinghRana/CloudDeploy/actions/runs/50477140562) stopped before injection because scale-in was still being reconciled. The Deployment had two available replicas while the HPA reported three current and two desired. The conditional patch failed safely. The verifier now waits up to 60 seconds for the HPA counts to agree before attempting the patch.
+
 ## Monitoring during load
 
 [Run 50471914068](https://github.com/BhanuPartapSinghRana/CloudDeploy/actions/runs/50471914068) passed on 19 December 2026 for [932e852](https://github.com/BhanuPartapSinghRana/CloudDeploy/commit/932e8526c5c6fc73c48a15731c4a3ef11e3363e7). Twelve concurrent clients made **79,476 successful reads with zero errors** over 90.008 seconds. Prometheus 3.8.1 discovered the additional replicas, Grafana 12.3.0 returned data for all six panels, and Alertmanager 0.30.0 delivered both notifications to the in-cluster receiver.

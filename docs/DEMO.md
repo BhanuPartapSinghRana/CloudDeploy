@@ -12,7 +12,8 @@ Leave the repository variable `AWS_ENABLED` set to `false`. In **Actions → Clo
 4. After recovery, Helm enables autoscaling from two to four replicas. Wait for the HPA to report CPU usage at or below the 50% target and two available replicas. The load pod sends 12 concurrent streams of reads to `GET /api/releases` through the ClusterIP Service for 90 seconds. Each client requests again as soon as a response completes. Connections renew every ten requests so new pods can receive traffic.
 5. The run must show CPU pressure, a higher desired count, extra available replicas, successful reads on a new pod and no client errors. After traffic stops, the verifier waits for two consecutive idle samples at the minimum and checks the running SHA again. Only CI shortens the scale-down stabilization window from 120 to 30 seconds. Metrics collection and controller timing add delay.
 6. In the same step, find **Deploy Prometheus, Grafana and Alertmanager in kind** and **Verify dashboards, alerts, load and HPA scale-out and scale-in**. The stack starts before the load client. The log shows request rate, Prometheus rule state and whether Alertmanager currently has an active alert.
-7. Confirm cluster removal and skipped AWS jobs. Open the run summary or download the artifacts within seven days. On failure, inspect the image job log and any partial reports.
+7. Watch **Exercise API process termination and pod loss, verify alerts and recovery** after the load alert clears. The two [incident drills](#incident-drills) run sequentially.
+8. Confirm cluster removal and skipped AWS jobs. Open the run summary or download the artifacts within seven days. On failure, inspect the image job log and any partial reports.
 
 | Artifact | Evidence |
 | --- | --- |
@@ -22,12 +23,28 @@ Leave the repository variable `AWS_ENABLED` set to `false`. In **Actions → Clo
 | `kind-performance` | `autoscaling.csv` records UTC sample time, phase, CPU utilization, desired, configured, ready and available replica counts, and whether scaling is active. |
 | `kind-monitoring` | `monitoring.md` summarizes peaks, Grafana panel checks, rule health and notification receipts. |
 | `kind-monitoring` | `monitoring.json` contains component versions, PromQL, observed values, states and webhook evidence. `signals.csv` aligns the sampled metrics with elapsed client time. |
+| `kind-incidents` | `incidents.md` summarizes the fault, impact and recovery. `incidents.json` contains identities, PromQL, timeline and matched receipts. `timeline.csv` records individual observations. |
 
-The CI alert evaluates every five seconds. It requires more than ten successful release reads per second over a 45-second rate window for ten seconds. Look for a firing notification during load and a resolved notification with the same fingerprint and start time after traffic stops. The rolling window can keep the alert active during cooldown. The five service rules retain their normal thresholds. This test verifies the notification path and checks their evaluation health. It does not force five separate incidents.
+The CI load alert evaluates every five seconds. It requires more than ten successful release reads per second over a 45-second rate window for ten seconds. Look for a firing notification during load and a resolved notification with the same fingerprint and start time after traffic stops. The rolling window can keep the alert active during cooldown. The five service rules retain their normal thresholds. This test verifies the notification path and checks their evaluation health. It does not force five separate incidents.
 
 Compare the six Grafana queries with the [dashboard](../monitoring/dashboard.json). Dashboard expressions use longer windows than the CI report. Prometheus estimates p95 from server histogram buckets, while the performance report measures complete client requests. Missing samples remain blank in CSV or null in JSON.
 
 CPU percentages are relative to the 40 millicore request per API pod. They can exceed 100%. Latencies use nearest-rank percentiles and include reading the response. Time windows group requests by start time. The single-node runner shares CPU with PostgreSQL, the load client and the control plane. Sampling cannot rule out an interruption between requests.
+
+## Incident drills
+
+Use the same GitHub Actions run described above. These drills operate only on the disposable hosted kind cluster. They wait for a healthy two-replica baseline, a verified SHA and recent kube-state-metrics samples.
+
+Check `incident_hpa` in the JSON report. After the HPA demonstrates scaling from two to four and back under load, the verifier lowers its maximum to two for the drills. This isolates the kubelet and ReplicaSet responses from any additional scaling caused by container startup. The normal Helm values stay unchanged.
+
+| Fault | Prometheus evidence | Recovery evidence |
+| --- | --- | --- |
+| SIGTERM to one Uvicorn process | `CloudDeployCIProcessRestart` detects an increased restart counter for the chosen pod. | Same pod UID, different container ID and exactly one additional restart. |
+| Normal deletion of the other API pod | `CloudDeployCIPodLoss` detects that a recently present pod has disappeared. | A different pod name and UID, with the surviving replica unchanged. |
+
+For each drill compare the first observation of two available replicas and successful database-backed Service checks with the notification times. The verifier samples readiness and the latest release records. It checks both the running version and journal again at the end. The rules evaluate every five seconds, use a 60-second lookback and hold for five seconds. Recovery may precede alert delivery. Confirmation of resolution can take another minute. Each drill has a 125-second observation budget.
+
+These tests demonstrate native container restart and pod replacement after controlled faults. They do not exercise a node failure or a multi-zone outage. A successful sample cannot rule out a brief interruption between polls.
 
 ## Walkthrough
 

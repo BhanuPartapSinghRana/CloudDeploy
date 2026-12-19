@@ -44,8 +44,10 @@ flowchart LR
   kind --> verify[Rolling update + health + forced rollback]
   verify --> observe[Prometheus + Grafana + Alertmanager]
   observe --> load[Service load + HPA + webhook checks]
-  load --> metrics[Performance and monitoring reports]
-  load -->|main, opt-in| ecr[Immutable SHA in ECR]
+  load --> faults[Process termination + pod loss]
+  faults --> heal[Check automatic recovery + alert delivery]
+  heal --> metrics[Performance, monitoring and incident reports]
+  heal -->|main, opt-in| ecr[Immutable SHA in ECR]
   ecr -->|OIDC + environment gates| eks[Helm on EKS]
   eks --> check{Live checks}
   check -->|OK| log[(Release journal)]
@@ -58,6 +60,8 @@ Pull requests, main pushes and manual runs deploy the smoke-tested SHA to a temp
 The same cluster then serves 12 concurrent clients for 90 seconds. CI checks CPU-driven scale-out, successful reads on new pods and scale-in after traffic stops. The **kind-performance** artifact includes a [performance report](reports/README.md#kind-load-and-autoscaling), JSON measurements and a CSV of HPA samples.
 
 The **kind-monitoring** artifact records [live monitoring checks](reports/README.md#monitoring-during-load). Prometheus must discover additional API targets, all six Grafana panel queries must return data during traffic, and Alertmanager must deliver firing and resolved notifications for a CI-only load rule. The receiver runs inside kind. No external notification service is involved.
+
+After scale-in, the [incident drills](docs/DEMO.md#incident-drills) terminate one API process and remove a different API pod, one at a time. Kubernetes restores each replica. The **kind-incidents** artifact records [recovery times and alert deliveries](reports/README.md#application-failure-drills), pod identities and Service checks.
 
 AWS releases require a successful kind test, the AWS opt-in and configured trust relationships. Development runs automatically when enabled. Staging and production use manual dispatch on main with GitHub environment protection. See [pipeline and Kubernetes diagrams](docs/ARCHITECTURE.md).
 
@@ -76,11 +80,11 @@ AWS releases require a successful kind test, the AWS opt-in and configured trust
 | [app](app) | FastAPI, PostgreSQL schema, responsive dashboard |
 | [tests](tests) | API, validation and delivery-controller tests |
 | [GitHub Actions](.github/workflows/clouddeploy.yml) | CI, tested image artifact, optional ECR publishing and EKS deployment |
-| [kind action](.github/actions/kind/action.yml) | Temporary cluster, delivery checks, load, scaling, observability and teardown |
+| [kind action](.github/actions/kind/action.yml) | Temporary cluster, delivery checks, load, scaling, observability, incident drills and teardown |
 | [helm/clouddeploy](helm/clouddeploy) | Chart and environment overlays |
 | [infra](infra) | Terraform, provider lock and isolated plan tests |
 | [monitoring](monitoring) | Stack configuration, dashboard, five service alerts and CI overrides |
-| [ci](ci) | Load pod, isolated alert rule and internal webhook receiver |
+| [ci](ci) | Load pod, CI-only Prometheus rules and internal webhook receiver |
 | [scripts](scripts) | Cross-platform Python lifecycle, load and verification commands |
 | [reports](reports) | Local and GitHub Actions results, run conditions and limits |
 

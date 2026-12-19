@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 1160 780" width="1160" height="780" font-family="Segoe UI, Arial, sans-serif">
+<title id="title">CloudDeploy incident timeline</title><desc id="desc">Time to verified recovery and delivery of firing and resolved alerts in two Kubernetes failure drills.</desc>
+<rect x="0" y="0" width="1160" height="780" rx="18" fill="#f8fafc"/>
+<text x="51" y="42" font-size="16" font-weight="700" fill="#00796d" text-anchor="start">CLOUDDEPLOY   /   INCIDENT DRILLS</text>
+<text x="1109" y="42" font-size="15" font-weight="600" fill="#435d73" text-anchor="end">GITHUB ACTIONS    /    50478264037</text>
+<text x="50" y="89" font-size="36" font-weight="700" fill="#102f44" text-anchor="start">Recovery and alert delivery</text>
+<text x="50" y="122" font-size="19" font-weight="500" fill="#435d73" text-anchor="start">Elapsed seconds from each fault request on the temporary kind cluster</text>
+<text x="50" y="172" font-size="22" font-weight="650" fill="#102f44" text-anchor="start">01   API process termination</text>
+<text x="1109" y="172" font-size="17" font-weight="600" fill="#a34b11" text-anchor="end">36 of 37 Service checks passed</text>
+<text x="51" y="201" font-size="16" font-weight="400" fill="#435d73" text-anchor="start">Kubelet restarted the container in the same pod.</text>
+<path d="M205 226L205 357" stroke="#d4e1e7" stroke-width="1"/>
+<text x="205" y="380" font-size="14" font-weight="500" fill="#435d73" text-anchor="middle">0 s</text>
+<path d="M316 226L316 357" stroke="#d4e1e7" stroke-width="1"/>
+<text x="316" y="380" font-size="14" font-weight="500" fill="#435d73" text-anchor="middle">10 s</text>
+<path d="M427 226L427 357" stroke="#d4e1e7" stroke-width="1"/>
+<text x="427" y="380" font-size="14" font-weight="500" fill="#435d73" text-anchor="middle">20 s</text>
+<path d="M538 226L538 357" stroke="#d4e1e7" stroke-width="1"/>
+<text x="538" y="380" font-size="14" font-weight="500" fill="#435d73" text-anchor="middle">30 s</text>
+<path d="M649 226L649 357" stroke="#d4e1e7" stroke-width="1"/>
+<text x="649" y="380" font-size="14" font-weight="500" fill="#435d73" text-anchor="middle">40 s</text>
+<path d="M760 226L760 357" stroke="#d4e1e7" stroke-width="1"/>
+<text x="760" y="380" font-size="14" font-weight="500" fill="#435d73" text-anchor="middle">50 s</text>
+<path d="M871 226L871 357" stroke="#d4e1e7" stroke-width="1"/>
+<text x="871" y="380" font-size="14" font-weight="500" fill="#435d73" text-anchor="middle">60 s</text>
+<path d="M982 226L982 357" stroke="#d4e1e7" stroke-width="1"/>
+<text x="982" y="380" font-size="14" font-weight="500" fill="#435d73" text-anchor="middle">70 s</text>
+<path d="M1093 226L1093 357" stroke="#d4e1e7" stroke-width="1"/>
+<text x="1093" y="380" font-size="14" font-weight="500" fill="#435d73" text-anchor="middle">80 s</text>
+<text x="50" y="257" font-size="16" font-weight="600" fill="#102f44" text-anchor="start">Recovery</text>
+<text x="50" y="327" font-size="16" font-weight="600" fill="#102f44" text-anchor="start">Webhook</text>
+<rect x="205" y="246" width="679" height="12" rx="6" fill="#d5ece9"/>
+<rect x="205" y="246" width="99" height="12" rx="6" fill="#6944c0"/>
+<circle cx="304" cy="252" r="7" fill="#6944c0" stroke="#f8fafc" stroke-width="2"/>
+<text x="318" y="258" font-size="16" font-weight="650" fill="#6944c0" text-anchor="start">Verified at 8.89 s</text>
+<rect x="205" y="316" width="679" height="12" rx="6" fill="#e2eaf0"/>
+<rect x="424" y="316" width="444" height="12" rx="5" fill="#f2b777"/>
+<circle cx="424" cy="322" r="7" fill="#a34b11" stroke="#f8fafc" stroke-width="2"/>
+<circle cx="868" cy="322" r="7" fill="#00796d" stroke="#f8fafc" stroke-width="2"/>
+<text x="424" y="306" font-size="16" font-weight="650" fill="#a34b11" text-anchor="middle">Firing at 19.71 s</text>
+<text x="868" y="306" font-size="16" font-weight="650" fill="#00796d" text-anchor="middle">Resolved at 59.71 s</text>
+<path d="M50 404L1110 404" stroke="#d4e1e7" stroke-width="1"/>
+<text x="50" y="428" font-size="22" font-weight="650" fill="#102f44" text-anchor="start">02   API pod loss</text>
+<text x="1109" y="428" font-size="17" font-weight="600" fill="#00796d" text-anchor="end">36 of 36 Service checks passed</text>
+<text x="51" y="457" font-size="16" font-weight="400" fill="#435d73" text-anchor="start">The ReplicaSet created a new pod with a different UID.</text>
+<path d="M205 482L205 613" stroke="#d4e1e7" stroke-width="1"/>
+<text x="205" y="636" font-size="14" font-weight="500" fill="#435d73" text-anchor="middle">0 s</text>
+<path d="M316 482L316 613" stroke="#d4e1e7" stroke-width="1"/>
+<text x="316" y="636" font-size="14" font-weight="500" fill="#435d73" text-anchor="middle">10 s</text>
+<path d="M427 482L427 613" stroke="#d4e1e7" stroke-width="1"/>
+<text x="427" y="636" font-size="14" font-weight="500" fill="#435d73" text-anchor="middle">20 s</text>
+<path d="M538 482L538 613" stroke="#d4e1e7" stroke-width="1"/>
+<text x="538" y="636" font-size="14" font-weight="500" fill="#435d73" text-anchor="middle">30 s</text>
+<path d="M649 482L649 613" stroke="#d4e1e7" stroke-width="1"/>
+<text x="649" y="636" font-size="14" font-weight="500" fill="#435d73" text-anchor="middle">40 s</text>
+<path d="M760 482L760 613" stroke="#d4e1e7" stroke-width="1"/>
+<text x="760" y="636" font-size="14" font-weight="500" fill="#435d73" text-anchor="middle">50 s</text>
+<path d="M871 482L871 613" stroke="#d4e1e7" stroke-width="1"/>
+<text x="871" y="636" font-size="14" font-weight="500" fill="#435d73" text-anchor="middle">60 s</text>
+<path d="M982 482L982 613" stroke="#d4e1e7" stroke-width="1"/>
+<text x="982" y="636" font-size="14" font-weight="500" fill="#435d73" text-anchor="middle">70 s</text>
+<path d="M1093 482L1093 613" stroke="#d4e1e7" stroke-width="1"/>
+<text x="1093" y="636" font-size="14" font-weight="500" fill="#435d73" text-anchor="middle">80 s</text>
+<text x="50" y="513" font-size="16" font-weight="600" fill="#102f44" text-anchor="start">Recovery</text>
+<text x="50" y="583" font-size="16" font-weight="600" fill="#102f44" text-anchor="start">Webhook</text>
+<rect x="205" y="502" width="657" height="12" rx="6" fill="#d5ece9"/>
+<rect x="205" y="502" width="79" height="12" rx="6" fill="#6944c0"/>
+<circle cx="284" cy="508" r="7" fill="#6944c0" stroke="#f8fafc" stroke-width="2"/>
+<text x="298" y="514" font-size="16" font-weight="650" fill="#6944c0" text-anchor="start">Verified at 7.11 s</text>
+<rect x="205" y="572" width="657" height="12" rx="6" fill="#e2eaf0"/>
+<rect x="402" y="572" width="444" height="12" rx="5" fill="#f2b777"/>
+<circle cx="402" cy="578" r="7" fill="#a34b11" stroke="#f8fafc" stroke-width="2"/>
+<circle cx="846" cy="578" r="7" fill="#00796d" stroke="#f8fafc" stroke-width="2"/>
+<text x="402" y="562" font-size="16" font-weight="650" fill="#a34b11" text-anchor="middle">Firing at 17.78 s</text>
+<text x="846" y="562" font-size="16" font-weight="650" fill="#00796d" text-anchor="middle">Resolved at 57.78 s</text>
+<path d="M50 663L1110 663" stroke="#d4e1e7" stroke-width="1"/>
+<text x="50" y="699" font-size="16" font-weight="400" fill="#435d73" text-anchor="start">Recovery requires two available replicas, the expected identity change and successful readiness and journal checks.</text>
+<text x="50" y="728" font-size="16" font-weight="400" fill="#435d73" text-anchor="start">Webhook times mark internal delivery. Prometheus looks back 60 seconds, so a short incident can alert after recovery.</text>
+<text x="50" y="756" font-size="15" font-weight="400" fill="#435d73" text-anchor="start">The two drills ran sequentially. Timing is sampled and does not establish continuous availability.</text>
+</svg>

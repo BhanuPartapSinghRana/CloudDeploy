@@ -1,0 +1,919 @@
+{
+  "sha": "07628316a8b72c5aea8b5c472d0d9987732aac67",
+  "run_id": "50478264037",
+  "passed": true,
+  "incidents": [
+    {
+      "alert": "CloudDeployCIProcessRestart",
+      "target": "clouddeploy-6f78968464-265sr",
+      "passed": true,
+      "timeline": [
+        {
+          "at": "2026-12-19T11:01:04.667409+00:00",
+          "elapsed_s": 0.333,
+          "ready": 2,
+          "available": 2,
+          "service_ok": false,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:01:06.390700+00:00",
+          "elapsed_s": 2.056,
+          "ready": 1,
+          "available": 1,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:01:08.168765+00:00",
+          "elapsed_s": 3.834,
+          "ready": 1,
+          "available": 1,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:01:09.855622+00:00",
+          "elapsed_s": 5.521,
+          "ready": 2,
+          "available": 1,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:01:11.544192+00:00",
+          "elapsed_s": 7.209,
+          "ready": 2,
+          "available": 1,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:01:13.226860+00:00",
+          "elapsed_s": 8.892,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:01:14.913633+00:00",
+          "elapsed_s": 10.579,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:01:16.585044+00:00",
+          "elapsed_s": 12.25,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:01:18.263739+00:00",
+          "elapsed_s": 13.929,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "pending",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:01:19.945428+00:00",
+          "elapsed_s": 15.611,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "pending",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:01:21.634254+00:00",
+          "elapsed_s": 17.3,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "pending",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:01:23.322652+00:00",
+          "elapsed_s": 18.988,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "dcf0ef004b13e380"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:01:25.014426+00:00",
+          "elapsed_s": 20.68,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "dcf0ef004b13e380"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:01:26.702246+00:00",
+          "elapsed_s": 22.368,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "dcf0ef004b13e380"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:01:28.384517+00:00",
+          "elapsed_s": 24.05,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "dcf0ef004b13e380"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:01:30.065474+00:00",
+          "elapsed_s": 25.731,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "dcf0ef004b13e380"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:01:31.756570+00:00",
+          "elapsed_s": 27.422,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "dcf0ef004b13e380"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:01:33.434620+00:00",
+          "elapsed_s": 29.1,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "dcf0ef004b13e380"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:01:35.159870+00:00",
+          "elapsed_s": 30.825,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "dcf0ef004b13e380"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:01:36.836063+00:00",
+          "elapsed_s": 32.501,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "dcf0ef004b13e380"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:01:38.519319+00:00",
+          "elapsed_s": 34.185,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "dcf0ef004b13e380"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:01:40.201572+00:00",
+          "elapsed_s": 35.867,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "dcf0ef004b13e380"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:01:41.885729+00:00",
+          "elapsed_s": 37.551,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "dcf0ef004b13e380"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:01:43.556274+00:00",
+          "elapsed_s": 39.222,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "dcf0ef004b13e380"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:01:45.244655+00:00",
+          "elapsed_s": 40.91,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "dcf0ef004b13e380"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:01:46.926461+00:00",
+          "elapsed_s": 42.592,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "dcf0ef004b13e380"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:01:48.603592+00:00",
+          "elapsed_s": 44.269,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "dcf0ef004b13e380"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:01:50.281696+00:00",
+          "elapsed_s": 45.947,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "dcf0ef004b13e380"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:01:51.960684+00:00",
+          "elapsed_s": 47.626,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "dcf0ef004b13e380"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:01:53.637376+00:00",
+          "elapsed_s": 49.303,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "dcf0ef004b13e380"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:01:55.329802+00:00",
+          "elapsed_s": 50.995,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "dcf0ef004b13e380"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:01:57.010578+00:00",
+          "elapsed_s": 52.676,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "dcf0ef004b13e380"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:01:58.700348+00:00",
+          "elapsed_s": 54.366,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "dcf0ef004b13e380"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:02:00.368225+00:00",
+          "elapsed_s": 56.034,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "dcf0ef004b13e380"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:02:02.056979+00:00",
+          "elapsed_s": 57.722,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "dcf0ef004b13e380"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:02:03.736781+00:00",
+          "elapsed_s": 59.402,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:02:05.513293+00:00",
+          "elapsed_s": 61.179,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        }
+      ],
+      "deliveries": [
+        {
+          "at": "2026-12-19T11:01:24.046428+00:00",
+          "alert": "CloudDeployCIProcessRestart",
+          "pod": "clouddeploy-6f78968464-265sr",
+          "status": "firing",
+          "fingerprint": "dcf0ef004b13e380",
+          "starts_at": "2026-12-19T11:01:23.015Z"
+        },
+        {
+          "at": "2026-12-19T11:02:04.046260+00:00",
+          "alert": "CloudDeployCIProcessRestart",
+          "pod": "clouddeploy-6f78968464-265sr",
+          "status": "resolved",
+          "fingerprint": "dcf0ef004b13e380",
+          "starts_at": "2026-12-19T11:01:23.015Z"
+        }
+      ],
+      "before": {
+        "desired": 2,
+        "available": 2,
+        "pods": {
+          "clouddeploy-6f78968464-265sr": {
+            "uid": "d1505b53-ec0e-4d63-9329-68b868202e8f",
+            "ready": true,
+            "restarts": 0,
+            "container": "a2de511efe9e8a3e9e3ea8a76c597d26cb7d61117303b97c739dfdda62739c75"
+          },
+          "clouddeploy-6f78968464-c55k9": {
+            "uid": "88456ef6-7fe7-4507-9d06-799bc87741ae",
+            "ready": true,
+            "restarts": 0,
+            "container": "e1e52641f9ee1a342012dddf6319753075737fc783c4ac7017c7029fb4ea884f"
+          }
+        }
+      },
+      "injected_at": "2026-12-19T11:01:04.334669+00:00",
+      "recovered_s": 8.892,
+      "after": {
+        "desired": 2,
+        "available": 2,
+        "pods": {
+          "clouddeploy-6f78968464-265sr": {
+            "uid": "d1505b53-ec0e-4d63-9329-68b868202e8f",
+            "ready": true,
+            "restarts": 1,
+            "container": "bdbb36badb410389f420423894a2469b511da0590979639fa6ade8afa4563daa"
+          },
+          "clouddeploy-6f78968464-c55k9": {
+            "uid": "88456ef6-7fe7-4507-9d06-799bc87741ae",
+            "ready": true,
+            "restarts": 0,
+            "container": "e1e52641f9ee1a342012dddf6319753075737fc783c4ac7017c7029fb4ea884f"
+          }
+        }
+      },
+      "verified": {
+        "healthz": {
+          "status": "ok",
+          "version": "07628316a8b72c5aea8b5c472d0d9987732aac67"
+        },
+        "readyz": {
+          "status": "ready",
+          "environment": "development",
+          "version": "07628316a8b72c5aea8b5c472d0d9987732aac67"
+        },
+        "journal_unchanged": true
+      }
+    },
+    {
+      "alert": "CloudDeployCIPodLoss",
+      "target": "clouddeploy-6f78968464-c55k9",
+      "passed": true,
+      "timeline": [
+        {
+          "at": "2026-12-19T11:02:06.572396+00:00",
+          "elapsed_s": 0.318,
+          "ready": 1,
+          "available": 1,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:02:08.293394+00:00",
+          "elapsed_s": 2.039,
+          "ready": 1,
+          "available": 1,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:02:09.987314+00:00",
+          "elapsed_s": 3.733,
+          "ready": 2,
+          "available": 1,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:02:11.687609+00:00",
+          "elapsed_s": 5.434,
+          "ready": 2,
+          "available": 1,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:02:13.368235+00:00",
+          "elapsed_s": 7.114,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:02:15.056202+00:00",
+          "elapsed_s": 8.802,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:02:16.735959+00:00",
+          "elapsed_s": 10.482,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:02:18.407220+00:00",
+          "elapsed_s": 12.153,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "pending",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:02:20.095816+00:00",
+          "elapsed_s": 13.842,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "pending",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:02:21.774887+00:00",
+          "elapsed_s": 15.521,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "pending",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:02:23.451186+00:00",
+          "elapsed_s": 17.197,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "534cd1a57c49e3fb"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:02:25.133676+00:00",
+          "elapsed_s": 18.88,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "534cd1a57c49e3fb"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:02:26.808781+00:00",
+          "elapsed_s": 20.555,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "534cd1a57c49e3fb"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:02:28.483281+00:00",
+          "elapsed_s": 22.229,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "534cd1a57c49e3fb"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:02:30.178937+00:00",
+          "elapsed_s": 23.925,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "534cd1a57c49e3fb"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:02:31.861507+00:00",
+          "elapsed_s": 25.608,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "534cd1a57c49e3fb"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:02:33.538407+00:00",
+          "elapsed_s": 27.284,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "534cd1a57c49e3fb"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:02:35.217716+00:00",
+          "elapsed_s": 28.964,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "534cd1a57c49e3fb"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:02:36.898006+00:00",
+          "elapsed_s": 30.644,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "534cd1a57c49e3fb"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:02:38.570232+00:00",
+          "elapsed_s": 32.316,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "534cd1a57c49e3fb"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:02:40.242993+00:00",
+          "elapsed_s": 33.989,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "534cd1a57c49e3fb"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:02:41.917781+00:00",
+          "elapsed_s": 35.664,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "534cd1a57c49e3fb"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:02:43.590317+00:00",
+          "elapsed_s": 37.336,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "534cd1a57c49e3fb"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:02:45.258939+00:00",
+          "elapsed_s": 39.005,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "534cd1a57c49e3fb"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:02:46.946172+00:00",
+          "elapsed_s": 40.692,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "534cd1a57c49e3fb"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:02:48.621488+00:00",
+          "elapsed_s": 42.367,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "534cd1a57c49e3fb"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:02:50.293104+00:00",
+          "elapsed_s": 44.039,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "534cd1a57c49e3fb"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:02:51.970569+00:00",
+          "elapsed_s": 45.717,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "534cd1a57c49e3fb"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:02:53.639827+00:00",
+          "elapsed_s": 47.386,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "534cd1a57c49e3fb"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:02:55.323262+00:00",
+          "elapsed_s": 49.069,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "534cd1a57c49e3fb"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:02:57.006350+00:00",
+          "elapsed_s": 50.752,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "534cd1a57c49e3fb"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:02:58.678171+00:00",
+          "elapsed_s": 52.424,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "534cd1a57c49e3fb"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:03:00.348725+00:00",
+          "elapsed_s": 54.095,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "534cd1a57c49e3fb"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:03:02.036625+00:00",
+          "elapsed_s": 55.783,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "534cd1a57c49e3fb"
+          ]
+        },
+        {
+          "at": "2026-12-19T11:03:03.711074+00:00",
+          "elapsed_s": 57.457,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T11:03:05.471220+00:00",
+          "elapsed_s": 59.217,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        }
+      ],
+      "deliveries": [
+        {
+          "at": "2026-12-19T11:02:24.030972+00:00",
+          "alert": "CloudDeployCIPodLoss",
+          "pod": "clouddeploy-6f78968464-c55k9",
+          "status": "firing",
+          "fingerprint": "534cd1a57c49e3fb",
+          "starts_at": "2026-12-19T11:02:23.015Z"
+        },
+        {
+          "at": "2026-12-19T11:03:04.038274+00:00",
+          "alert": "CloudDeployCIPodLoss",
+          "pod": "clouddeploy-6f78968464-c55k9",
+          "status": "resolved",
+          "fingerprint": "534cd1a57c49e3fb",
+          "starts_at": "2026-12-19T11:02:23.015Z"
+        }
+      ],
+      "before": {
+        "desired": 2,
+        "available": 2,
+        "pods": {
+          "clouddeploy-6f78968464-265sr": {
+            "uid": "d1505b53-ec0e-4d63-9329-68b868202e8f",
+            "ready": true,
+            "restarts": 1,
+            "container": "bdbb36badb410389f420423894a2469b511da0590979639fa6ade8afa4563daa"
+          },
+          "clouddeploy-6f78968464-c55k9": {
+            "uid": "88456ef6-7fe7-4507-9d06-799bc87741ae",
+            "ready": true,
+            "restarts": 0,
+            "container": "e1e52641f9ee1a342012dddf6319753075737fc783c4ac7017c7029fb4ea884f"
+          }
+        }
+      },
+      "injected_at": "2026-12-19T11:02:06.254001+00:00",
+      "recovered_s": 7.114,
+      "after": {
+        "desired": 2,
+        "available": 2,
+        "pods": {
+          "clouddeploy-6f78968464-265sr": {
+            "uid": "d1505b53-ec0e-4d63-9329-68b868202e8f",
+            "ready": true,
+            "restarts": 1,
+            "container": "bdbb36badb410389f420423894a2469b511da0590979639fa6ade8afa4563daa"
+          },
+          "clouddeploy-6f78968464-ms622": {
+            "uid": "e8af3a4d-1660-433a-bbcd-e54b81e2a6f8",
+            "ready": true,
+            "restarts": 0,
+            "container": "721b2053630cb85312782fdfde61dd9bf1b88c73616bc88dd4df58e3a1756611"
+          }
+        }
+      },
+      "verified": {
+        "healthz": {
+          "status": "ok",
+          "version": "07628316a8b72c5aea8b5c472d0d9987732aac67"
+        },
+        "readyz": {
+          "status": "ready",
+          "environment": "development",
+          "version": "07628316a8b72c5aea8b5c472d0d9987732aac67"
+        },
+        "journal_unchanged": true
+      }
+    }
+  ],
+  "queries": {
+    "CloudDeployCIProcessRestart": "increase(kube_pod_container_status_restarts_total{container=\"api\",namespace=\"clouddeploy-development\",pod=\"clouddeploy-6f78968464-265sr\"}[1m]) > 0",
+    "CloudDeployCIPodLoss": "present_over_time(kube_pod_info{namespace=\"clouddeploy-development\",pod=\"clouddeploy-6f78968464-c55k9\"}[1m]) unless on (namespace, pod) kube_pod_info{namespace=\"clouddeploy-development\",pod=\"clouddeploy-6f78968464-c55k9\"}"
+  },
+  "incident_hpa": {
+    "prior_max": 4,
+    "min": 2,
+    "max": 2
+  }
+}

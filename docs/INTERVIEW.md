@@ -10,6 +10,10 @@ Lead with a measured demonstration. Open the [validation report](../reports/READ
 
 **What happens when a new version fails?** A rolling update admits one surge pod with zero allowed unavailable replicas. Helm waits and rolls back on a failed upgrade. The deployment script independently checks the tag and a database read, then explicitly restores the last revision if that second check fails. A first install has no previous revision. Database changes require a separate compatibility strategy.
 
+**How can you prove Kubernetes repaired the API automatically?** Use the [incident evidence](../reports/README.md#application-failure-drills). After process termination, the original pod kept its UID, the container ID changed and its restart counter rose by one. After pod deletion, the ReplicaSet created a new pod with a different UID. Each drill required two available replicas, an unchanged survivor and a successful database read. The verifier waited for Kubernetes to repair the workload without issuing a restart or scaling command.
+
+**Why can a notification arrive after recovery?** Prometheus examines the preceding minute for evidence of a restart or a lost pod. It evaluates the rule every five seconds and requires the condition to persist for five seconds. Alertmanager also groups notifications. Compare the first healthy sample with the firing and resolved webhook timestamps to explain the difference between repair time and alert delivery time.
+
 **Why did the HPA scale?** It compares usage to requested CPU. Approximate desired replicas are the ceiling of current replicas times observed utilization divided by target utilization. Missing metrics, pod readiness, tolerance, stabilization and configured bounds affect the actual decision. Show the time series, including the original count. An HPA cannot create worker nodes.
 
 **How can you explain different latency numbers?** Server timing, Compose loopback, port-forwarding through the Kubernetes API and a real load balancer have different transport overhead. Client percentiles use sorted request durations. Prometheus estimates quantiles from cumulative buckets. Never average per-pod percentiles.

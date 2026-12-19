@@ -1,0 +1,761 @@
+{
+  "sha": "75d41963c1cfe049ee1526005eb0a591cad67cbe",
+  "run_id": "50475764304",
+  "passed": false,
+  "incidents": [
+    {
+      "alert": "CloudDeployCIProcessRestart",
+      "target": "clouddeploy-7845d45cf-2mbrj",
+      "passed": false,
+      "timeline": [
+        {
+          "at": "2026-12-19T10:33:27.900575+00:00",
+          "elapsed_s": 0.527,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:33:29.679346+00:00",
+          "elapsed_s": 2.306,
+          "ready": 1,
+          "available": 1,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:33:31.434536+00:00",
+          "elapsed_s": 4.061,
+          "ready": 1,
+          "available": 1,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:33:33.143541+00:00",
+          "elapsed_s": 5.77,
+          "ready": 1,
+          "available": 1,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:33:34.859581+00:00",
+          "elapsed_s": 7.486,
+          "ready": 2,
+          "available": 1,
+          "service_ok": true,
+          "prometheus": "pending",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:33:36.575302+00:00",
+          "elapsed_s": 9.202,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "pending",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:33:38.278452+00:00",
+          "elapsed_s": 10.905,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "pending",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:33:39.994721+00:00",
+          "elapsed_s": 12.621,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "1c589c7245bfd5a5"
+          ]
+        },
+        {
+          "at": "2026-12-19T10:33:41.740216+00:00",
+          "elapsed_s": 14.367,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "1c589c7245bfd5a5"
+          ]
+        },
+        {
+          "at": "2026-12-19T10:33:43.450570+00:00",
+          "elapsed_s": 16.077,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "1c589c7245bfd5a5"
+          ]
+        },
+        {
+          "at": "2026-12-19T10:33:45.164887+00:00",
+          "elapsed_s": 17.791,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "1c589c7245bfd5a5"
+          ]
+        },
+        {
+          "at": "2026-12-19T10:33:46.880800+00:00",
+          "elapsed_s": 19.507,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "1c589c7245bfd5a5"
+          ]
+        },
+        {
+          "at": "2026-12-19T10:33:48.705768+00:00",
+          "elapsed_s": 21.332,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "1c589c7245bfd5a5"
+          ]
+        },
+        {
+          "at": "2026-12-19T10:33:50.524229+00:00",
+          "elapsed_s": 23.151,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "1c589c7245bfd5a5"
+          ]
+        },
+        {
+          "at": "2026-12-19T10:33:52.329118+00:00",
+          "elapsed_s": 24.955,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "1c589c7245bfd5a5"
+          ]
+        },
+        {
+          "at": "2026-12-19T10:33:54.049032+00:00",
+          "elapsed_s": 26.675,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "1c589c7245bfd5a5"
+          ]
+        },
+        {
+          "at": "2026-12-19T10:33:55.781819+00:00",
+          "elapsed_s": 28.408,
+          "ready": 4,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "1c589c7245bfd5a5"
+          ]
+        },
+        {
+          "at": "2026-12-19T10:33:57.504216+00:00",
+          "elapsed_s": 30.131,
+          "ready": 4,
+          "available": 4,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "1c589c7245bfd5a5"
+          ]
+        },
+        {
+          "at": "2026-12-19T10:33:59.221491+00:00",
+          "elapsed_s": 31.848,
+          "ready": 4,
+          "available": 4,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "1c589c7245bfd5a5"
+          ]
+        },
+        {
+          "at": "2026-12-19T10:34:00.963086+00:00",
+          "elapsed_s": 33.589,
+          "ready": 4,
+          "available": 4,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "1c589c7245bfd5a5"
+          ]
+        },
+        {
+          "at": "2026-12-19T10:34:02.675213+00:00",
+          "elapsed_s": 35.302,
+          "ready": 4,
+          "available": 4,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "1c589c7245bfd5a5"
+          ]
+        },
+        {
+          "at": "2026-12-19T10:34:04.386047+00:00",
+          "elapsed_s": 37.012,
+          "ready": 4,
+          "available": 4,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "1c589c7245bfd5a5"
+          ]
+        },
+        {
+          "at": "2026-12-19T10:34:06.106860+00:00",
+          "elapsed_s": 38.733,
+          "ready": 4,
+          "available": 4,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "1c589c7245bfd5a5"
+          ]
+        },
+        {
+          "at": "2026-12-19T10:34:07.845952+00:00",
+          "elapsed_s": 40.472,
+          "ready": 4,
+          "available": 4,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "1c589c7245bfd5a5"
+          ]
+        },
+        {
+          "at": "2026-12-19T10:34:09.604540+00:00",
+          "elapsed_s": 42.231,
+          "ready": 4,
+          "available": 4,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "1c589c7245bfd5a5"
+          ]
+        },
+        {
+          "at": "2026-12-19T10:34:11.312002+00:00",
+          "elapsed_s": 43.938,
+          "ready": 4,
+          "available": 4,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "1c589c7245bfd5a5"
+          ]
+        },
+        {
+          "at": "2026-12-19T10:34:13.027667+00:00",
+          "elapsed_s": 45.654,
+          "ready": 4,
+          "available": 4,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "1c589c7245bfd5a5"
+          ]
+        },
+        {
+          "at": "2026-12-19T10:34:14.743607+00:00",
+          "elapsed_s": 47.37,
+          "ready": 4,
+          "available": 4,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "1c589c7245bfd5a5"
+          ]
+        },
+        {
+          "at": "2026-12-19T10:34:16.453759+00:00",
+          "elapsed_s": 49.08,
+          "ready": 4,
+          "available": 4,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "1c589c7245bfd5a5"
+          ]
+        },
+        {
+          "at": "2026-12-19T10:34:18.165914+00:00",
+          "elapsed_s": 50.792,
+          "ready": 4,
+          "available": 4,
+          "service_ok": true,
+          "prometheus": "firing",
+          "alertmanager": [
+            "1c589c7245bfd5a5"
+          ]
+        },
+        {
+          "at": "2026-12-19T10:34:19.883823+00:00",
+          "elapsed_s": 52.51,
+          "ready": 4,
+          "available": 4,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:34:21.617350+00:00",
+          "elapsed_s": 54.244,
+          "ready": 4,
+          "available": 4,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:34:23.326718+00:00",
+          "elapsed_s": 55.953,
+          "ready": 4,
+          "available": 4,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:34:25.048231+00:00",
+          "elapsed_s": 57.675,
+          "ready": 4,
+          "available": 4,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:34:26.788710+00:00",
+          "elapsed_s": 59.415,
+          "ready": 4,
+          "available": 4,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:34:28.500570+00:00",
+          "elapsed_s": 61.127,
+          "ready": 4,
+          "available": 4,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:34:30.215030+00:00",
+          "elapsed_s": 62.841,
+          "ready": 4,
+          "available": 4,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:34:31.932080+00:00",
+          "elapsed_s": 64.558,
+          "ready": 4,
+          "available": 4,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:34:33.964827+00:00",
+          "elapsed_s": 66.591,
+          "ready": 4,
+          "available": 4,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:34:35.703137+00:00",
+          "elapsed_s": 68.33,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:34:37.419764+00:00",
+          "elapsed_s": 70.046,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:34:39.217174+00:00",
+          "elapsed_s": 71.844,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:34:40.935213+00:00",
+          "elapsed_s": 73.562,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:34:42.651891+00:00",
+          "elapsed_s": 75.278,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:34:44.357633+00:00",
+          "elapsed_s": 76.984,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:34:46.070488+00:00",
+          "elapsed_s": 78.697,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:34:47.811134+00:00",
+          "elapsed_s": 80.437,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:34:49.538963+00:00",
+          "elapsed_s": 82.165,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:34:51.275839+00:00",
+          "elapsed_s": 83.902,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:34:53.008132+00:00",
+          "elapsed_s": 85.634,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:34:54.726455+00:00",
+          "elapsed_s": 87.353,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:34:56.430496+00:00",
+          "elapsed_s": 89.057,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:34:58.145272+00:00",
+          "elapsed_s": 90.772,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:34:59.878324+00:00",
+          "elapsed_s": 92.505,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:35:01.594540+00:00",
+          "elapsed_s": 94.221,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:35:03.297953+00:00",
+          "elapsed_s": 95.924,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:35:05.011047+00:00",
+          "elapsed_s": 97.637,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:35:06.716593+00:00",
+          "elapsed_s": 99.343,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:35:08.443640+00:00",
+          "elapsed_s": 101.07,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:35:10.178178+00:00",
+          "elapsed_s": 102.805,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:35:11.914679+00:00",
+          "elapsed_s": 104.541,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:35:13.628933+00:00",
+          "elapsed_s": 106.255,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:35:15.334706+00:00",
+          "elapsed_s": 107.961,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:35:17.051629+00:00",
+          "elapsed_s": 109.678,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:35:18.772677+00:00",
+          "elapsed_s": 111.399,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:35:20.485390+00:00",
+          "elapsed_s": 113.112,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:35:22.197368+00:00",
+          "elapsed_s": 114.824,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:35:23.905983+00:00",
+          "elapsed_s": 116.532,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:35:25.638118+00:00",
+          "elapsed_s": 118.264,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:35:27.340183+00:00",
+          "elapsed_s": 119.967,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:35:29.052318+00:00",
+          "elapsed_s": 121.679,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:35:30.766351+00:00",
+          "elapsed_s": 123.393,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        },
+        {
+          "at": "2026-12-19T10:35:32.469259+00:00",
+          "elapsed_s": 125.096,
+          "ready": 2,
+          "available": 2,
+          "service_ok": true,
+          "prometheus": "inactive",
+          "alertmanager": []
+        }
+      ],
+      "deliveries": [],
+      "before": {
+        "desired": 2,
+        "available": 2,
+        "pods": {
+          "clouddeploy-7845d45cf-2mbrj": {
+            "uid": "48874a48-69b5-4216-abef-11fb4564d148",
+            "ready": true,
+            "restarts": 0,
+            "container": "7fb27d4371b7222c8c40847f73a11a2c7f5c8e84dcf9269ee8585909a75ae6b0"
+          },
+          "clouddeploy-7845d45cf-kbwff": {
+            "uid": "ece6e6dc-3a95-40c3-85f1-35cf048f191e",
+            "ready": true,
+            "restarts": 0,
+            "container": "e79e7955f2c6bb7bd7ccd3676928ebbe5395741efb421a3681d22ebce501ecdc"
+          }
+        }
+      },
+      "injected_at": "2026-12-19T10:33:27.373633+00:00",
+      "recovered_s": 9.202,
+      "after": {
+        "desired": 2,
+        "available": 2,
+        "pods": {
+          "clouddeploy-7845d45cf-2mbrj": {
+            "uid": "48874a48-69b5-4216-abef-11fb4564d148",
+            "ready": true,
+            "restarts": 1,
+            "container": "4f860fcd7d22febb59fe18e93f954f1be0f773a9f139d977c435546dda34c488"
+          },
+          "clouddeploy-7845d45cf-kbwff": {
+            "uid": "ece6e6dc-3a95-40c3-85f1-35cf048f191e",
+            "ready": true,
+            "restarts": 0,
+            "container": "e79e7955f2c6bb7bd7ccd3676928ebbe5395741efb421a3681d22ebce501ecdc"
+          }
+        }
+      }
+    }
+  ],
+  "queries": {
+    "CloudDeployCIProcessRestart": "increase(kube_pod_container_status_restarts_total{container=\"api\",namespace=\"clouddeploy-development\",pod=\"clouddeploy-7845d45cf-2mbrj\"}[1m]) > 0",
+    "CloudDeployCIPodLoss": "present_over_time(kube_pod_info{namespace=\"clouddeploy-development\",pod=\"clouddeploy-7845d45cf-kbwff\"}[1m]) unless on (namespace, pod) kube_pod_info{namespace=\"clouddeploy-development\",pod=\"clouddeploy-7845d45cf-kbwff\"}"
+  },
+  "failure": "TimeoutError"
+}
