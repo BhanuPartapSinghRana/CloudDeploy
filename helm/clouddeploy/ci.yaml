@@ -1,0 +1,6 @@
+# Keep two serving pods while the extra rollout pod starts or fails readiness.
+replicas: 2
+autoscaling:
+  enabled: false
+image:
+  pullPolicy: Never

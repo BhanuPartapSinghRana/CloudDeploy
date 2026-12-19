@@ -11,7 +11,13 @@ flowchart LR
   validate --> image[Multi-stage image]
   image --> compose[Compose and smoke load]
   compose --> reports[GitHub artifacts]
-  compose --> gate{Main and AWS enabled?}
+  compose --> kind[Load tested image into kind]
+  kind --> update[Baseline to SHA with two replicas]
+  update --> bad[Inject failing readiness probe]
+  bad --> recover[Check automatic rollback and journal]
+  recover --> remove[Delete kind cluster]
+  remove --> reports
+  remove --> gate{Tests passed, main and AWS enabled?}
   gate -- Yes --> publish[OIDC publisher]
   publish --> registry[(Private ECR / SHA)]
   registry --> env{GitHub environment protection}
@@ -23,7 +29,9 @@ flowchart LR
   undo --> verify[Verify recovery and fail job]
 ```
 
-A pull request runs tests on GitHub-hosted infrastructure without AWS permissions. After a successful main build the publisher can push to the API repository. Each environment uses a different role and a namespace RoleBinding. The runner needs network access to the EKS API. Restrict its runner group to this protected workflow. A publisher cannot deploy through EKS. A deployment role has broad control of workloads and secrets in its own namespace and must be treated as privileged there.
+The image job uses read-only repository access. Its [local action](../.github/actions/kind/action.yml) loads the same image archive the optional publisher uses. It creates a private kubeconfig on the hosted runner, refuses an existing cluster and schedules cleanup even on failure. The application image uses `pullPolicy: Never` in CI. PostgreSQL runs in the cluster with generated credentials. Only the verification report is uploaded from the Kubernetes test.
+
+After a successful main build the publisher can push to the API repository. Each environment uses a different role and a namespace RoleBinding. The runner needs network access to the EKS API. Restrict its runner group to this protected workflow. A publisher cannot deploy through EKS. A deployment role has broad control of workloads and secrets in its own namespace and must be treated as privileged there.
 
 ## Runtime
 

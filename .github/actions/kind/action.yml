@@ -1,0 +1,82 @@
+name: Verify CloudDeploy on kind
+description: Exercise the smoke-tested image in an isolated Kubernetes cluster
+runs:
+  using: composite
+  steps:
+    - uses: azure/setup-helm@v4
+      with:
+        version: v3.19.3
+    - name: Install pinned Kubernetes tools
+      shell: bash
+      run: |
+        set -euo pipefail
+        test "$RUNNER_ENVIRONMENT" = github-hosted
+        mkdir -p "$RUNNER_TEMP/kind-tools"
+        cd "$RUNNER_TEMP/kind-tools"
+        curl --retry 3 -fsSLo kind https://github.com/kubernetes-sigs/kind/releases/download/v0.31.0/kind-linux-amd64
+        curl --retry 3 -fsSLo kubectl https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl
+        echo "eb244cbafcc157dff60cf68693c14c9a75c4e6e6fedaf9cd71c58117cb93e3fa  kind" | sha256sum -c -
+        echo "a2e984a18a0c063279d692533031c1eff93a262afcc0afdc517375432d060989  kubectl" | sha256sum -c -
+        chmod +x kind kubectl
+        echo "$PWD" >> "$GITHUB_PATH"
+    - name: Create the temporary cluster
+      id: cluster
+      shell: bash
+      run: |
+        set -euo pipefail
+        export KUBECONFIG="$GITHUB_WORKSPACE/.local/kubeconfig"
+        mkdir -p .local
+        test ! -e "$KUBECONFIG"
+        clusters=$(kind get clusters)
+        if grep -Fxq clouddeploy <<< "$clusters"; then
+          echo "Refusing to reuse an existing cluster"
+          exit 1
+        fi
+        echo 'owned=true' >> "$GITHUB_OUTPUT"
+        kind create cluster --name clouddeploy --wait 180s \
+          --image kindest/node:v1.35.0@sha256:452d707d4862f52530247495d180205e029056831160e22870e37e3f6c1ac31f
+    - name: Install baseline and exercise both upgrades
+      shell: bash
+      run: |
+        set -euo pipefail
+        export KUBECONFIG="$GITHUB_WORKSPACE/.local/kubeconfig"
+        export HELM_VALUES=helm/clouddeploy/ci.yaml
+        test "$(kubectl config current-context)" = kind-clouddeploy
+        docker load -i image.tar.gz
+        docker image inspect "clouddeploy:$GITHUB_SHA" --format '{{.Id}}'
+        docker build --provenance=false --label org.opencontainers.image.version=baseline -t clouddeploy:local .
+        docker tag "clouddeploy:$GITHUB_SHA" "clouddeploy:reject-$GITHUB_SHA"
+        docker save --platform linux/amd64 -o "$RUNNER_TEMP/kind-images.tar" \
+          clouddeploy:local "clouddeploy:$GITHUB_SHA" "clouddeploy:reject-$GITHUB_SHA"
+        kind load image-archive "$RUNNER_TEMP/kind-images.tar" --name clouddeploy
+        python3 scripts/kind_demo.py install
+        python3 -m scripts.kind_ci
+    - name: Show rollout diagnostics
+      if: failure() && steps.cluster.outputs.owned == 'true'
+      shell: bash
+      run: |
+        export KUBECONFIG="$GITHUB_WORKSPACE/.local/kubeconfig"
+        kubectl -n clouddeploy-development get deployment,pods,pvc
+        kubectl -n clouddeploy-development get events --sort-by=.lastTimestamp
+        helm -n clouddeploy-development history clouddeploy
+    - name: Delete the temporary cluster and verify removal
+      if: always() && steps.cluster.outputs.owned == 'true'
+      shell: bash
+      run: |
+        set -euo pipefail
+        export KUBECONFIG="$GITHUB_WORKSPACE/.local/kubeconfig"
+        kind delete cluster --name clouddeploy
+        clusters=$(kind get clusters)
+        if grep -Fxq clouddeploy <<< "$clusters"; then
+          echo "Cluster still present"
+          exit 1
+        fi
+        echo "Temporary kind cluster removed." >> "$GITHUB_STEP_SUMMARY"
+    - name: Save Kubernetes verification evidence
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: kind-verification
+        path: reports/runs/kind/*.json
+        if-no-files-found: error
+        retention-days: 7

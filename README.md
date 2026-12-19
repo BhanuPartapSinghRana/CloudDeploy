@@ -40,7 +40,9 @@ flowchart LR
   git[GitHub] --> ci[Lint + unit + PostgreSQL]
   ci --> validate[Helm + Terraform checks]
   validate --> build[Docker + smoke load]
-  build -->|main, opt-in| ecr[Immutable SHA in ECR]
+  build --> kind[Temporary kind cluster]
+  kind --> verify[Rolling update + health + forced rollback]
+  verify -->|main, opt-in| ecr[Immutable SHA in ECR]
   ecr -->|OIDC + environment gates| eks[Helm on EKS]
   eks --> check{Live checks}
   check -->|OK| log[(Release journal)]
@@ -48,7 +50,9 @@ flowchart LR
   eks --> prom[Prometheus] --> graf[Grafana]
 ```
 
-Pull requests run validation and image smoke tests. Main releases require the AWS opt-in and configured trust relationships. Development runs automatically when enabled. Staging and production use manual dispatch on main with GitHub environment protection. The deployment script checks readiness, running version and a real database read after Helm completes. See [pipeline and Kubernetes diagrams](docs/ARCHITECTURE.md).
+Pull requests, main pushes and manual runs deploy the smoke-tested SHA to a temporary kind cluster on the image runner. The [kind test](docs/DEMO.md#github-actions) checks two ready replicas, version overlap, Service responses and automatic recovery from a bad readiness probe. Download `kind-verification` from the run for the observations and Helm history.
+
+AWS releases require a successful kind test, the AWS opt-in and configured trust relationships. Development runs automatically when enabled. Staging and production use manual dispatch on main with GitHub environment protection. See [pipeline and Kubernetes diagrams](docs/ARCHITECTURE.md).
 
 ### Engineering decisions
 

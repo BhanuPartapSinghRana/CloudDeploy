@@ -2,6 +2,15 @@
 
 Start Compose and kind using the [installation guide](INSTALL.md). Keep an inspection terminal pointed at the generated kind kubeconfig. You can stop Compose before running monitoring if memory is limited.
 
+## GitHub Actions
+
+Leave the repository variable `AWS_ENABLED` set to `false`. In **Actions → CloudDeploy → Run workflow**, choose `main` and `development`. Pull requests and main pushes also exercise kind. Check your included GitHub Actions allowance before starting a run in a private repository.
+
+1. Open the **image** job and expand **Verify rolling updates and automatic rollback in kind**. After Compose, the action creates a single-node kind cluster and deploys a development release with PostgreSQL. The [CI values](../helm/clouddeploy/ci.yaml) fix the replica count at two for reproducible observations. Use the local walkthrough for autoscaling.
+2. The baseline uses the same source with a distinct image label and tag. The upgrade uses the exact tested commit image. During the rollout the verifier polls non-terminating pods and requests `/readyz` through the Kubernetes Service proxy. It requires ready versions to overlap, at least two ready pods in every sample and a final pair running the commit SHA.
+3. A new tag on that image and a nonexistent readiness path trigger an expected Helm error after 50 seconds. The verifier requires a matching HTTP 404 readiness event, failed revision 3, and an automatic rollback to revision 2 recorded as revision 4. It checks `/healthz`, `/readyz`, the running image, the restored probe and the PostgreSQL release journal.
+4. Check the cluster removal step and the skipped AWS jobs. Download **kind-verification** within seven days. Inspect `verification.json` for the sampled versions, health responses, release records and Helm history. Sampling cannot rule out an interruption between requests. On failure, use the rollout diagnostics in the job log and any partial report.
+
 ## Walkthrough
 
 1. Show [the development dashboard](http://127.0.0.1:8080) and the three service checks. Compare `/healthz` with `/readyz`. Check the automatically recorded Compose outcome. Use the generated token to add any subsequent observed releases. The table updates immediately. Metrics refresh every ten seconds.
