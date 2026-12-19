@@ -1,0 +1,80 @@
+{
+  "grafana": {
+    "database": "ok",
+    "version": "12.3.0",
+    "commit": "20051fb1fc604fc54aae76356da1c14612af41d0"
+  },
+  "metrics": {
+    "up{service=\"clouddeploy\"}": [
+      {
+        "metric": {
+          "__name__": "up",
+          "container": "api",
+          "endpoint": "http",
+          "instance": "10.244.0.23:8080",
+          "job": "clouddeploy",
+          "namespace": "clouddeploy-development",
+          "pod": "clouddeploy-7c86dc69dd-p55sr",
+          "service": "clouddeploy"
+        },
+        "value": [
+          1797668413.399,
+          "1"
+        ]
+      }
+    ],
+    "kube_deployment_status_replicas_available{deployment=\"clouddeploy\"}": [
+      {
+        "metric": {
+          "__name__": "kube_deployment_status_replicas_available",
+          "container": "kube-state-metrics",
+          "deployment": "clouddeploy",
+          "endpoint": "http",
+          "instance": "10.244.0.25:8080",
+          "job": "kube-state-metrics",
+          "namespace": "clouddeploy-development",
+          "pod": "observability-kube-state-metrics-6648597ddb-l7xj8",
+          "service": "observability-kube-state-metrics"
+        },
+        "value": [
+          1797668413.559,
+          "1"
+        ]
+      }
+    ],
+    "count(node_cpu_seconds_total)": [
+      {
+        "metric": {},
+        "value": [
+          1797668413.779,
+          "96"
+        ]
+      }
+    ],
+    "count(container_memory_working_set_bytes{container=\"api\"})": [
+      {
+        "metric": {},
+        "value": [
+          1797668413.855,
+          "1"
+        ]
+      }
+    ],
+    "sum(clouddeploy_http_requests_total)": [
+      {
+        "metric": {},
+        "value": [
+          1797668413.93,
+          "1"
+        ]
+      }
+    ]
+  },
+  "rules": {
+    "CloudDeployUnavailable": "ok",
+    "CloudDeployScrapeFailed": "ok",
+    "CloudDeployHighErrorRate": "ok",
+    "CloudDeploySlowRequests": "ok",
+    "CloudDeployAtCapacity": "ok"
+  }
+}

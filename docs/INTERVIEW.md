@@ -1,0 +1,21 @@
+# Interview preparation
+
+Lead with a measured demonstration. Open the [validation report](../reports/README.md) and distinguish local evidence, simulated AWS plans and any later live deployment.
+
+**What is the application?** A release journal. GitHub Actions runs the deployment and the app records the outcome. That separation avoids giving the web service a Kubernetes service account with deployment privileges.
+
+**How do you promote a release?** A SHA identifies a tested build. The publisher pushes to immutable ECR once. A protected environment grants a separate deploy role for its namespace. A repeat dispatch reuses an existing tag. For stricter provenance add verified signatures and deploy by digest.
+
+**Why separate startup, readiness and liveness?** Startup covers boot and initial schema work. Readiness checks the database before routing requests. Liveness checks the server loop. A downstream outage should not force every process into a restart loop.
+
+**What happens when a new version fails?** A rolling update admits one surge pod with zero allowed unavailable replicas. Helm waits and rolls back on a failed upgrade. The deployment script independently checks the tag and a database read, then explicitly restores the last revision if that second check fails. A first install has no previous revision. Database changes require a separate compatibility strategy.
+
+**Why did the HPA scale?** It compares usage to requested CPU. Approximate desired replicas are the ceiling of current replicas times observed utilization divided by target utilization. Missing metrics, pod readiness, tolerance, stabilization and configured bounds affect the actual decision. Show the time series, including the original count. An HPA cannot create worker nodes.
+
+**How can you explain different latency numbers?** Server timing, Compose loopback, port-forwarding through the Kubernetes API and a real load balancer have different transport overhead. Client percentiles use sorted request durations. Prometheus estimates quantiles from cumulative buckets. Never average per-pod percentiles.
+
+**Where are the security boundaries?** GitHub OIDC roles have exact audience and repository subject restrictions. The publisher can push to one repository. Environment deployment credentials are scoped to namespace resources. Kubernetes Secrets require protected RBAC. The RDS administrator credential is managed by AWS and used briefly during bootstrap.
+
+**What would you change for a production review?** Test restore and failover with real workload data. Separate accounts, rotate database logins, enforce authenticated private ingress and network policy, verify TLS identities, pin reviewed action commits and image digests, add persistent monitoring and a paging route. Set SLOs from service needs and measurements. Evaluate node autoscaling and per-environment pool budgets.
+
+**What did you actually validate?** Cite the recorded commands, run conditions, counts and limitations. Explain any resource pressure during local tests and how you isolated it. Do not present rendered manifests as live AWS deployment evidence.

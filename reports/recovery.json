@@ -1,0 +1,36 @@
+{
+  "health": {
+    "status": "ready",
+    "environment": "development",
+    "version": "demo-1797667860"
+  },
+  "journal": [
+    {
+      "id": 4,
+      "service": "clouddeploy",
+      "version": "demo-1797667860",
+      "environment": "development",
+      "status": "rolled_back",
+      "duration_ms": 57906,
+      "created_at": "2026-12-19T08:13:21.369299+00:00"
+    },
+    {
+      "id": 3,
+      "service": "clouddeploy",
+      "version": "demo-1797667860",
+      "environment": "development",
+      "status": "success",
+      "duration_ms": 53014,
+      "created_at": "2026-12-19T08:12:21.976971+00:00"
+    },
+    {
+      "id": 2,
+      "service": "clouddeploy",
+      "version": "demo-1797666988",
+      "environment": "development",
+      "status": "rolled_back",
+      "duration_ms": 477265,
+      "created_at": "2026-12-19T08:10:39.805737+00:00"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+github_repository = "OWNER/CloudDeploy"
+region = "us-east-1"
+api_cidrs = []
+ha = false
+db_deletion_protection = true

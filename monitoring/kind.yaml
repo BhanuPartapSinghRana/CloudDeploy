@@ -1,0 +1,24 @@
+defaultRules:
+  create: false
+prometheusOperator:
+  admissionWebhooks:
+    enabled: false
+  tls:
+    enabled: false
+prometheus:
+  prometheusSpec:
+    retention: 1h
+    retentionSize: 250MB
+    scrapeInterval: 60s
+    walCompression: true
+grafana:
+  defaultDashboardsEnabled: false
+  livenessProbe:
+    initialDelaySeconds: 240
+    timeoutSeconds: 10
+    failureThreshold: 10
+  readinessProbe:
+    timeoutSeconds: 5
+    failureThreshold: 6
+  testFramework:
+    enabled: false

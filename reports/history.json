@@ -1,0 +1,50 @@
+[
+  {
+    "revision": 1,
+    "updated": "2026-12-19T13:21:18.4745846+05:30",
+    "status": "superseded",
+    "chart": "clouddeploy-1.0.0",
+    "app_version": "1.0.0",
+    "description": "Install complete"
+  },
+  {
+    "revision": 2,
+    "updated": "2026-12-19T13:32:50.6868627+05:30",
+    "status": "failed",
+    "chart": "clouddeploy-1.0.0",
+    "app_version": "1.0.0",
+    "description": "Upgrade \"clouddeploy\" failed: context deadline exceeded"
+  },
+  {
+    "revision": 3,
+    "updated": "2026-12-19T13:39:21.8534056+05:30",
+    "status": "superseded",
+    "chart": "clouddeploy-1.0.0",
+    "app_version": "1.0.0",
+    "description": "Rollback to 1"
+  },
+  {
+    "revision": 4,
+    "updated": "2026-12-19T13:41:29.4395152+05:30",
+    "status": "superseded",
+    "chart": "clouddeploy-1.0.0",
+    "app_version": "1.0.0",
+    "description": "Upgrade complete"
+  },
+  {
+    "revision": 5,
+    "updated": "2026-12-19T13:42:23.7620449+05:30",
+    "status": "failed",
+    "chart": "clouddeploy-1.0.0",
+    "app_version": "1.0.0",
+    "description": "Upgrade \"clouddeploy\" failed: context deadline exceeded"
+  },
+  {
+    "revision": 6,
+    "updated": "2026-12-19T13:43:15.4179419+05:30",
+    "status": "deployed",
+    "chart": "clouddeploy-1.0.0",
+    "app_version": "1.0.0",
+    "description": "Rollback to 4"
+  }
+]

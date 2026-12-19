@@ -1,0 +1,62 @@
+{{- if .Values.localDatabase }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-db
+spec:
+  clusterIP: None
+  selector: {app: {{ .Release.Name }}-db}
+  ports:
+    - {port: 5432, name: postgres}
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ .Release.Name }}-db
+spec:
+  serviceName: {{ .Release.Name }}-db
+  replicas: 1
+  selector:
+    matchLabels: {app: {{ .Release.Name }}-db}
+  template:
+    metadata:
+      labels: {app: {{ .Release.Name }}-db}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 70
+        runAsNonRoot: true
+        runAsUser: 70
+        runAsGroup: 70
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          env:
+            - {name: POSTGRES_USER, value: clouddeploy}
+            - {name: PGDATA, value: /var/lib/postgresql/data/pgdata}
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: clouddeploy-postgres, key: password}
+          ports:
+            - {containerPort: 5432, name: postgres}
+          resources:
+            requests: {cpu: 60m, memory: 96Mi}
+            limits: {cpu: 500m, memory: 384Mi}
+          readinessProbe:
+            exec: {command: ["pg_isready", "-U", "clouddeploy"]}
+          livenessProbe:
+            tcpSocket: {port: 5432}
+            initialDelaySeconds: 60
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/postgresql/data}
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests: {storage: 1Gi}
+{{- end }}

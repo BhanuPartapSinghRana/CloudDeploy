@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CloudDeploy · Overview</title>
+    <link rel="icon" href="/assets/cloud.svg" />
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script defer src="/assets/dashboard.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="#overview"
+          ><img src="/assets/cloud.svg" alt="" />CloudDeploy</a
+        >
+        <div class="tabs">
+          <a href="#overview" id="home"><i data-i="grid"></i>Overview</a
+          ><a href="#releases" id="history"><i data-i="box"></i>Releases</a
+          ><a href="/docs" target="_blank" rel="noopener"
+            >API docs<i data-i="out"></i
+          ></a>
+        </div>
+        <div class="right">
+          <span id="live" class="pill">Connecting</span
+          ><button
+            id="theme"
+            aria-label="Toggle color theme"
+            title="Toggle color theme"
+          >
+            <i data-i="moon"></i>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="title">
+        <div>
+          <h1>Overview</h1>
+          <span class="env"
+            ><i data-i="layers"></i><span id="environment">—</span></span
+          >
+        </div>
+        <div class="tools">
+          <button id="refresh" title="Refresh data" aria-label="Refresh data">
+            <i data-i="refresh"></i></button
+          ><button class="primary" id="add">
+            <i data-i="plus"></i>Record release
+          </button>
+        </div>
+      </section>
+      <div role="alert" id="error" hidden></div>
+      <div id="summary">
+        <section class="cards" aria-label="Metrics"></section>
+        <section class="middle">
+          <article class="traffic">
+            <div class="row">
+              <h2>API traffic</h2>
+              <select id="range" aria-label="Time range">
+                <option value="5">Last 5 minutes</option>
+                <option value="15" selected>Last 15 minutes</option>
+                <option value="60">Last hour</option>
+                <option value="360">Last 6 hours</option>
+                <option value="1440">Last 24 hours</option>
+              </select>
+            </div>
+            <div class="legend">
+              <span>Requests</span><span>Errors</span
+              ><small id="interval"></small>
+            </div>
+            <div id="plot">
+              <svg
+                id="graph"
+                role="img"
+                aria-label="Requests and errors over time"
+              ></svg
+              ><output hidden></output>
+            </div>
+          </article>
+          <article class="health">
+            <div class="row">
+              <h2>Service health</h2>
+              <i data-i="pulse"></i>
+            </div>
+            <div class="check">
+              <i data-i="server"></i>
+              <div>FastAPI<small>Application server</small></div>
+              <span class="pill" id="api">Checking</span>
+            </div>
+            <div class="check">
+              <i data-i="db"></i>
+              <div>PostgreSQL<small>Database connection</small></div>
+              <span class="pill" id="db">Checking</span>
+            </div>
+            <div class="check">
+              <i data-i="chart"></i>
+              <div>Metrics<small>Prometheus endpoint</small></div>
+              <span class="pill" id="metrics">Checking</span>
+            </div>
+            <div class="version">
+              Running version <code id="version">—</code>
+            </div>
+          </article>
+        </section>
+      </div>
+      <article class="log">
+        <div class="row">
+          <h2 id="logtitle">Recent releases</h2>
+          <a href="#releases" id="view">View all <i data-i="arrow"></i></a>
+          <div id="paging" hidden>
+            <button id="prev">Newer</button> <button id="next">Older</button>
+          </div>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th>Version</th>
+                <th>Status</th>
+                <th>Duration</th>
+                <th>Recorded</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="empty" hidden>
+          No releases yet. Record a release to start the log.
+        </div>
+      </article>
+      <footer>
+        <span>CloudDeploy</span><span id="updated" aria-live="polite"></span>
+      </footer>
+    </main>
+    <dialog>
+      <form>
+        <div class="row">
+          <h2>Record release</h2>
+          <button type="button" id="close" aria-label="Close">×</button>
+        </div>
+        <p>
+          Add an outcome to this environment’s journal. This does not deploy
+          code.
+        </p>
+        <label
+          >Service<input
+            name="service"
+            required
+            pattern="[a-z][a-z0-9\-]{0,62}"
+            placeholder="clouddeploy"
+        /></label>
+        <label
+          >Version<input
+            name="version"
+            required
+            maxlength="128"
+            placeholder="v1.0.0"
+        /></label>
+        <label
+          >Outcome<select name="status">
+            <option value="success">Success</option>
+            <option value="failed">Failed</option>
+            <option value="rolled_back">Rolled back</option>
+          </select></label
+        >
+        <label
+          >Duration in seconds (optional)<input
+            name="duration"
+            type="number"
+            min="0"
+            max="2147483"
+            step="0.001"
+        /></label>
+        <label
+          >Release token<input
+            name="token"
+            required
+            type="password"
+            autocomplete="off"
+        /></label>
+        <p id="formerror" role="alert"></p>
+        <button class="primary">Save release</button>
+      </form>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+environment: development
+localDatabase: true
+resources:
+  requests: {cpu: 40m, memory: 96Mi}
+  limits: {cpu: 400m, memory: 256Mi}
+autoscaling: {min: 1, max: 4, cpu: 50}

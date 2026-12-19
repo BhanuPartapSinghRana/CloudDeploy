@@ -1,0 +1,95 @@
+# CloudDeploy
+
+> **GitHub Actions is inactive in this checkout.** The complete workflow is stored in [ci/clouddeploy.yml](ci/clouddeploy.yml). To enable it with a workflow-authorized account, move that file to `.github/workflows/clouddeploy.yml` and commit the change. Review runner costs before enabling CI. Cloud delivery remains opt-in.
+
+A release dashboard and delivery pipeline for a FastAPI workload on Kubernetes. Build, test and package one application, roll it out through Helm, record each deployment in PostgreSQL and inspect the resulting traffic in Prometheus and Grafana.
+
+[Run locally](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md) · [AWS deployment](docs/DEPLOYMENT.md) · [Demo](docs/DEMO.md) · [Measured results](reports/README.md)
+
+![CloudDeploy dashboard during a local load test](docs/dashboard.png)
+
+## Start with Docker
+
+Requirements are Docker with Linux containers, Compose and Python 3.12. The application and database run in containers. No AWS account is needed.
+
+```sh
+git clone https://github.com/BhanuPartapSinghRana/CloudDeploy.git
+cd CloudDeploy
+python scripts/cloud.py up
+```
+
+Open [CloudDeploy](http://127.0.0.1:8080) and [API docs](http://127.0.0.1:8080/docs). The setup creates credentials in a private local `.env`, waits for readiness and writes the verified Compose outcome to the journal. Run `python scripts/load.py` to generate traffic. Use `python scripts/cloud.py down` to stop containers while keeping data.
+
+## Local Kubernetes lab
+
+With kind, kubectl and Helm 3 installed, run these commands in order. Let the autoscaler settle between load tests. On a small machine stop Compose first, and run the rollout demo before starting monitoring.
+
+```sh
+python scripts/kind_demo.py up
+python scripts/kind_demo.py scale
+python scripts/kind_demo.py rollout
+python scripts/monitor.py install
+python scripts/monitor.py check
+python scripts/kind_demo.py serve
+```
+
+Use [port 8081](http://127.0.0.1:8081) for the Kubernetes UI. The demo forces a failed readiness probe after a successful rolling release, checks the rollback and writes JSON evidence to `reports/runs/`. The [demo guide](docs/DEMO.md) explains how to interpret the results and access Grafana.
+
+## From commit to cluster
+
+```mermaid
+flowchart LR
+  git[GitHub] --> ci[Lint + unit + PostgreSQL]
+  ci --> validate[Helm + Terraform checks]
+  validate --> build[Docker + smoke load]
+  build -->|main, opt-in| ecr[Immutable SHA in ECR]
+  ecr -->|OIDC + environment gates| eks[Helm on EKS]
+  eks --> check{Live checks}
+  check -->|OK| log[(Release journal)]
+  check -->|Failed| undo[Rollback and verify]
+  eks --> prom[Prometheus] --> graf[Grafana]
+```
+
+Pull requests run validation and image smoke tests. Main releases require the AWS opt-in and configured trust relationships. Development runs automatically when enabled. Staging and production use manual dispatch on main with GitHub environment protection. The deployment script checks readiness, running version and a real database read after Helm completes. See [pipeline and Kubernetes diagrams](docs/ARCHITECTURE.md).
+
+### Engineering decisions
+
+- One non-root multi-stage image serves the UI and REST API. Probes distinguish startup, process health and database readiness.
+- PostgreSQL pools are bounded per pod. Parameterized writes require a bearer token. The release journal cannot mutate Kubernetes.
+- The Helm chart separates development, staging and production values. It supports existing Secrets, optional TLS Ingress, CPU-based scaling, disruption budgets and rolling updates.
+- Terraform defines a two-AZ VPC, private EKS, EC2 managed workers, ECR, OIDC roles, CloudWatch control-plane logs and private RDS PostgreSQL. AWS provisioning is manual and billable.
+- Monitoring combines app histograms and counters with kubelet, node and workload metrics. Alerts are available locally. External paging requires an approved receiver.
+
+## Repository map
+
+| Path | Purpose |
+| --- | --- |
+| [app](app) | FastAPI, PostgreSQL schema, responsive dashboard |
+| [tests](tests) | API, validation and delivery-controller tests |
+| [GitHub Actions](ci/clouddeploy.yml) | CI, tested image artifact, optional ECR publishing and EKS deployment |
+| [helm/clouddeploy](helm/clouddeploy) | Chart and environment overlays |
+| [infra](infra) | Terraform, provider lock and isolated plan tests |
+| [monitoring](monitoring) | Pinned stack configuration, dashboard and five alert rules |
+| [scripts](scripts) | Cross-platform Python lifecycle, load and verification commands |
+| [reports](reports) | Recorded local results, run conditions and limits |
+
+## Validate changes
+
+Activate a virtual environment and install `requirements-dev.txt`. See [installation](docs/INSTALL.md) for platform instructions. Terraform validation downloads the locked provider and uses mocked AWS resources.
+
+```sh
+python scripts/cloud.py test
+python scripts/check_chart.py
+python scripts/infrastructure.py validate
+node --check app/web/dashboard.js
+actionlint
+```
+
+## Operating guides
+
+- [Implementation plan](docs/PLAN.md) and [design contracts](docs/ARCHITECTURE.md)
+- [Installation](docs/INSTALL.md), [demonstration](docs/DEMO.md) and [troubleshooting](docs/TROUBLESHOOTING.md)
+- [AWS deployment and teardown](docs/DEPLOYMENT.md) and [monthly cost assumptions](docs/COSTS.md)
+- [Validation evidence](reports/README.md) and [interview preparation](docs/INTERVIEW.md)
+
+Keep local credentials, kubeconfigs and state out of Git. Use `python scripts/cleanup.py --confirm clouddeploy` only when ready to delete both local databases and the dedicated demo cluster. It does not contact AWS.

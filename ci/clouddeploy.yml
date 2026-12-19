@@ -1,0 +1,164 @@
+name: CloudDeploy
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target environment for this main commit
+        type: choice
+        options: [development, staging, production]
+        required: true
+permissions:
+  contents: read
+env:
+  PYTHON_VERSION: "3.12"
+  AWS_REGION: ${{ vars.AWS_REGION }}
+  ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY }}
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Lint application and scripts
+        run: |
+          ruff check .
+          ruff format --check .
+          node --check app/web/dashboard.js
+      - name: Unit tests
+        run: python -m pytest -m 'not integration' --junitxml=reports/runs/unit.xml
+      - name: PostgreSQL integration tests
+        run: |
+          python scripts/cloud.py init
+          docker compose up --wait -d db
+          source .env
+          export TEST_DATABASE_URL="postgresql://clouddeploy:$POSTGRES_PASSWORD@127.0.0.1:55432/clouddeploy"
+          python -m pytest -m integration --junitxml=reports/runs/integration.xml
+      - name: Remove integration database
+        if: always()
+        run: python scripts/cloud.py purge
+      - uses: azure/setup-helm@v4
+        with:
+          version: v3.19.3
+      - name: Lint and render Helm environments
+        run: python scripts/check_chart.py
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.14.8
+          terraform_wrapper: false
+      - name: Validate Terraform without AWS credentials
+        run: python scripts/infrastructure.py validate
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: reports/runs/*.xml
+
+  image:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build and smoke test the production image
+        env:
+          APP_VERSION: ${{ github.sha }}
+        run: |
+          python3 scripts/cloud.py up
+          test "$(docker compose exec -T api id -u)" = 10001
+          curl --fail --retry 3 http://127.0.0.1:8080/readyz
+          python3 scripts/load.py --users 3 --seconds 8
+          docker save "clouddeploy:$GITHUB_SHA" | gzip > image.tar.gz
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request' && vars.AWS_ENABLED == 'true' && github.ref == 'refs/heads/main'
+        with:
+          name: tested-image
+          path: image.tar.gz
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-load
+          path: reports/runs/load.json
+      - if: always()
+        run: python3 scripts/cloud.py purge
+
+  publish:
+    if: github.event_name != 'pull_request' && vars.AWS_ENABLED == 'true' && github.ref == 'refs/heads/main'
+    needs: image
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: publish-${{ github.sha }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: tested-image
+      - uses: aws-actions/configure-aws-credentials@v5
+        with:
+          aws-region: ${{ env.AWS_REGION }}
+          role-to-assume: ${{ vars.PUBLISH_ROLE_ARN }}
+      - name: Push tested SHA once or reuse its immutable tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          if aws ecr describe-images --repository-name clouddeploy/api --image-ids imageTag="$GITHUB_SHA" > /dev/null 2> ecr-error; then
+            echo "Promoting previously published SHA"
+            exit 0
+          fi
+          grep -q ImageNotFoundException ecr-error || { cat ecr-error; exit 1; }
+          docker load -i image.tar.gz
+          aws ecr get-login-password | docker login --username AWS --password-stdin "${ECR_REPOSITORY%%/*}"
+          docker tag "clouddeploy:$GITHUB_SHA" "$ECR_REPOSITORY:$GITHUB_SHA"
+          docker push "$ECR_REPOSITORY:$GITHUB_SHA"
+
+  deploy:
+    needs: publish
+    runs-on: [self-hosted, linux, clouddeploy]
+    timeout-minutes: 25
+    environment: ${{ inputs.environment || 'development' }}
+    concurrency:
+      group: deploy-${{ inputs.environment || 'development' }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      TARGET: ${{ inputs.environment || 'development' }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: aws-actions/configure-aws-credentials@v5
+        with:
+          aws-region: ${{ env.AWS_REGION }}
+          role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}
+      - name: Atomic upgrade and live verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          export KUBECONFIG="$RUNNER_TEMP/clouddeploy-$GITHUB_RUN_ID"
+          trap 'rm -f "$KUBECONFIG"' EXIT
+          aws eks update-kubeconfig --name clouddeploy --alias clouddeploy-eks
+          RELEASE_TOKEN="$(kubectl -n "clouddeploy-$TARGET" get secret clouddeploy-runtime -o jsonpath='{.data.RELEASE_TOKEN}' | base64 -d)"
+          echo "::add-mask::$RELEASE_TOKEN"
+          export RELEASE_TOKEN
+          if test -f "helm/site/$TARGET.yaml"; then
+            export HELM_VALUES="helm/site/$TARGET.yaml"
+          fi
+          python3 scripts/deploy.py "$TARGET" "$ECR_REPOSITORY" "$GITHUB_SHA"

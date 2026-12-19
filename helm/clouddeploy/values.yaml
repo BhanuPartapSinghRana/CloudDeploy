@@ -1,0 +1,23 @@
+environment: development
+image:
+  repository: clouddeploy
+  tag: local
+  pullPolicy: IfNotPresent
+secretName: clouddeploy-runtime
+resources:
+  requests: {cpu: 100m, memory: 128Mi}
+  limits: {cpu: 500m, memory: 384Mi}
+autoscaling:
+  enabled: true
+  min: 1
+  max: 4
+  cpu: 65
+replicas: 1
+ingress:
+  enabled: false
+  className: nginx
+  host: ""
+  tlsSecret: ""
+localDatabase: false
+monitoring: false
+readinessPath: /readyz

@@ -1,0 +1,19 @@
+{
+  "started_at": "2026-12-19T08:21:44.751032+00:00",
+  "url": "http://127.0.0.1:8088/api/releases",
+  "users": 8,
+  "duration_s": 20.0,
+  "requests": 5214,
+  "status": {
+    "200": 5214
+  },
+  "errors": 0,
+  "requests_per_second": 260.7,
+  "latency_ms": {
+    "mean": 30.68,
+    "p50": 26.75,
+    "p95": 58.44,
+    "p99": 74.58,
+    "p100": 157.62
+  }
+}

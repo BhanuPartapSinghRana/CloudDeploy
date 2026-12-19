@@ -1,0 +1,45 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: clouddeploy
+  namespace: monitoring
+  labels: {release: observability}
+spec:
+  groups:
+    - name: clouddeploy
+      rules:
+        - alert: CloudDeployUnavailable
+          expr: kube_deployment_status_replicas_available{deployment="clouddeploy"} < 1
+          for: 2m
+          labels: {severity: critical}
+          annotations:
+            summary: 'No available CloudDeploy replicas in {{ $labels.namespace }}'
+        - alert: CloudDeployScrapeFailed
+          expr: up{service="clouddeploy"} == 0
+          for: 2m
+          labels: {severity: warning}
+          annotations:
+            summary: 'Cannot scrape {{ $labels.pod }}'
+        - alert: CloudDeployHighErrorRate
+          expr: |
+            (sum by (namespace) (rate(clouddeploy_http_requests_total{status=~"5.."}[5m]))
+              / sum by (namespace) (rate(clouddeploy_http_requests_total[5m]))) > 0.02
+          for: 5m
+          labels: {severity: critical}
+          annotations:
+            summary: 'Over 2% of API requests return 5xx in {{ $labels.namespace }}'
+        - alert: CloudDeploySlowRequests
+          expr: |
+            histogram_quantile(0.95, sum by (le, namespace) (rate(clouddeploy_request_duration_seconds_bucket[5m]))) > 0.5
+          for: 5m
+          labels: {severity: warning}
+          annotations:
+            summary: 'API p95 exceeds 500 ms in {{ $labels.namespace }}'
+        - alert: CloudDeployAtCapacity
+          expr: |
+            kube_horizontalpodautoscaler_status_current_replicas{horizontalpodautoscaler="clouddeploy"}
+              >= kube_horizontalpodautoscaler_spec_max_replicas{horizontalpodautoscaler="clouddeploy"}
+          for: 10m
+          labels: {severity: warning}
+          annotations:
+            summary: 'HPA at maximum in {{ $labels.namespace }}'

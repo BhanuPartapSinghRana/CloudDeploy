@@ -1,0 +1,4 @@
+environment: staging
+replicas: 2
+autoscaling: {min: 2, max: 5, cpu: 65}
+monitoring: true

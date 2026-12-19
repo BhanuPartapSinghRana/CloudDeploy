@@ -1,0 +1,32 @@
+# Troubleshooting
+
+Start by identifying the target. Never diagnose the local demo against a production context. Use the project kubeconfig shown in [installation](INSTALL.md). Avoid printing Secrets or the full interpolated Compose configuration into CI logs.
+
+| Symptom | Inspect | Recovery |
+| --- | --- | --- |
+| Docker cannot connect | `docker version`, `docker context show` | Start Docker Desktop with Linux containers or the Linux daemon. Wait for a Server section. |
+| Address already in use | `docker compose ps` | Set APP_PORT or PG_PORT in .env and recreate. Update browser and load URLs accordingly. |
+| Login fails after regenerating .env | `docker compose logs --tail=40 db` | Recover the original password or change it in PostgreSQL. A populated volume ignores initialization variables. Purge only disposable data. |
+| API starts but is unready | `kubectl -n clouddeploy-development logs deploy/clouddeploy --tail=50` | Check DNS, DB role and database, security group, secret keys and statement timeout. A live process can still have a failed dependency. |
+| kind image import reports missing digest | Inspect `docker image inspect clouddeploy:local` on the host | Use the provided kind build with --provenance=false. Allow the database image to pull directly inside the node. |
+| HPA reports unknown | `kubectl top pods -A`, `kubectl -n kube-system logs deploy/metrics-server` | Wait for two samples. Check APIService registration, kubelet reachability and container CPU requests. Use the insecure certificate flag only in the disposable kind setup. |
+| HPA already at maximum | Inspect current CPU, ready containers and previous rollout times | Allow the 120-second stabilization period plus metric lag. Run scaling on an idle cluster. Stop other local demos before retrying. |
+| Helm timeout or port-forward dies | `helm history clouddeploy -n clouddeploy-development`, pod events and logs | Check PVC, image tag, Secret and first-pull times. A port-forward targets a specific pod. Restart it after an update. Do not delete release Secrets to clear a pending operation. |
+| Missing Prometheus data | `kubectl get servicemonitors -A`, targets, `kubectl -n monitoring get pods` | Confirm CRDs exist, ServiceMonitor label release=observability, port http and environment namespace selection. Send API traffic and allow several scrapes. |
+| Local probes time out across unrelated pods | `docker stats --no-stream`, `kubectl top nodes` | Pause the project's Compose stack and finish large builds or Terraform provider tests before installing monitoring. Increase available memory or run phases separately. |
+| ECR publish fails | Inspect configured role, region, repository and exact commit tag | Verify exact GitHub subject, IAM audience, SHA immutability and ECR permissions. Use a new commit for changed content. |
+| EKS connection fails | `aws sts get-caller-identity`, `kubectl config current-context`, `kubectl auth can-i patch deployments -n clouddeploy-staging` | Confirm runner routing, private DNS, fixed egress, cluster access entry and bootstrap RoleBinding. |
+| Bootstrap fails after some SQL ran | Check RDS role/database existence as administrator | Reconcile the affected environment, restore its Secret or change the role password and recreate the Secret. Keep all other environments intact. |
+| Terraform destroy fails | Review ECR contents, RDS protection and orphaned network interfaces | Follow the deployment teardown order. Verify final snapshot ID uniqueness and remove only the intended resources. |
+
+### Failure triage
+
+```sh
+kubectl -n clouddeploy-development get events --sort-by=.metadata.creationTimestamp
+kubectl -n clouddeploy-development describe deployment clouddeploy
+kubectl -n clouddeploy-development describe hpa clouddeploy
+kubectl -n clouddeploy-development get endpointslices
+kubectl -n clouddeploy-development logs deploy/clouddeploy --previous
+```
+
+For a failed revision compare the requested image with the running tag, probe path, secret reference and last successful revision. Verify the earlier version and perform a DB-backed read before declaring recovery. Record the incident separately if the journal is unavailable.
