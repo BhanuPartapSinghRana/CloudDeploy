@@ -1,0 +1,19 @@
+{
+  "started_at": "2026-12-19T08:44:20.135238+00:00",
+  "url": "http://127.0.0.1:8080/api/releases",
+  "users": 3,
+  "duration_s": 8.004,
+  "requests": 7610,
+  "status": {
+    "200": 7610
+  },
+  "errors": 0,
+  "requests_per_second": 950.81,
+  "latency_ms": {
+    "mean": 3.15,
+    "p50": 3.1,
+    "p95": 4.33,
+    "p99": 5.18,
+    "p100": 12.04
+  }
+}

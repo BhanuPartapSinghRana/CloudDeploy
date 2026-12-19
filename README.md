@@ -1,7 +1,5 @@
 # CloudDeploy
 
-> **GitHub Actions is inactive in this checkout.** The complete workflow is stored in [ci/clouddeploy.yml](ci/clouddeploy.yml). To enable it with a workflow-authorized account, move that file to `.github/workflows/clouddeploy.yml` and commit the change. Review runner costs before enabling CI. Cloud delivery remains opt-in.
-
 A release dashboard and delivery pipeline for a FastAPI workload on Kubernetes. Build, test and package one application, roll it out through Helm, record each deployment in PostgreSQL and inspect the resulting traffic in Prometheus and Grafana.
 
 [Run locally](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md) · [AWS deployment](docs/DEPLOYMENT.md) · [Demo](docs/DEMO.md) · [Measured results](reports/README.md)
@@ -66,7 +64,7 @@ Pull requests run validation and image smoke tests. Main releases require the AW
 | --- | --- |
 | [app](app) | FastAPI, PostgreSQL schema, responsive dashboard |
 | [tests](tests) | API, validation and delivery-controller tests |
-| [GitHub Actions](ci/clouddeploy.yml) | CI, tested image artifact, optional ECR publishing and EKS deployment |
+| [GitHub Actions](.github/workflows/clouddeploy.yml) | CI, tested image artifact, optional ECR publishing and EKS deployment |
 | [helm/clouddeploy](helm/clouddeploy) | Chart and environment overlays |
 | [infra](infra) | Terraform, provider lock and isolated plan tests |
 | [monitoring](monitoring) | Pinned stack configuration, dashboard and five alert rules |
@@ -82,7 +80,7 @@ python scripts/cloud.py test
 python scripts/check_chart.py
 python scripts/infrastructure.py validate
 node --check app/web/dashboard.js
-actionlint ci/clouddeploy.yml
+actionlint
 ```
 
 ## Operating guides

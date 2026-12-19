@@ -39,10 +39,24 @@ The [final Compose check](compose-final.json) used eight clients for 20 seconds 
 | Kubernetes | Helm 3.19.3 lint and render passed for three overlays. Kubernetes accepted server-side dry runs for all three with test Ingress values and ServiceMonitor disabled before CRD installation. The development overlay then ran on kind. |
 | Monitoring | [Live queries](monitoring.json) confirmed the app target, available replicas, node CPU, API memory, request counter and five healthy rule evaluations. Grafana 12.3.0 reported a healthy database. A separate authenticated read returned all six dashboard panels with the registered Prometheus UID. Alertmanager was ready. |
 | Infrastructure | Terraform 1.14.8 with AWS provider 6.75.0 passed formatting, validation and three mocked plan tests for the default topology, HA and unrestricted endpoint rejection. |
-| Workflow | actionlint 1.7.9 passed with the repository's custom runner label. |
+| Workflow | actionlint 1.7.9 passed with the repository's custom runner label. The first GitHub Actions run also passed. |
+
+## GitHub Actions verification
+
+On 19 December 2026, [run 50466655671](https://github.com/BhanuPartapSinghRana/CloudDeploy/actions/runs/50466655671) ran on the push of [d179183](https://github.com/BhanuPartapSinghRana/CloudDeploy/commit/d1791838aa9defaa802120a3262b7a0821c30366) to main. Both CI jobs succeeded on GitHub-hosted Linux runners. The repository variable `AWS_ENABLED` was explicitly set to `false`.
+
+| Job | Result | Evidence |
+| --- | --- | --- |
+| validate | Passed in 50 s | JUnit reported 14 unit tests and 2 PostgreSQL tests with no failures, errors or skips. Lint, Helm and mocked Terraform checks passed. |
+| image | Passed in 63 s | Docker Compose started the production image as UID 10001. The readiness response matched the full commit SHA. Cleanup passed. |
+| publish and deploy | Skipped | No tested-image upload, OIDC exchange, ECR publish or EKS deployment. |
+
+The [remote smoke report](github-actions-50466655671.json) covers three concurrent clients for 8.004 seconds. All 7,610 reads returned HTTP 200. Client p95 was 4.33 ms. This short check exercises the runner's loopback connection to Compose. It cannot establish production capacity.
+
+GitHub reported a Node.js 20 deprecation warning for `actions/upload-artifact@v4`, `azure/setup-helm@v4` and `hashicorp/setup-terraform@v3`. The runner used Node.js 24 successfully.
 
 ## Scope
 
 The first full monitoring install timed out. The smaller local settings disable the bundled default rule collection and default Grafana dashboards. The second installation succeeded. During monitoring setup the demo workload was temporarily limited to one replica. The final Helm upgrade restored the one-to-four HPA bounds. Run heavyweight checks sequentially on a memory-constrained host.
 
-AWS resources were never provisioned. Terraform used provider schema validation and mocked plans. No remote GitHub Actions jobs, real OIDC trust exchange, ECR push, private AWS runner, RDS bootstrap, live EKS rollout, external ingress or notification delivery were exercised. The initial Git push skipped CI. The [demo guide](../docs/DEMO.md) gives commands to generate a fresh set of reports under the ignored runs directory.
+AWS resources were never provisioned. Terraform used provider schema validation and mocked plans. A real OIDC trust exchange, ECR push, private AWS runner, RDS bootstrap, live EKS rollout, external ingress and notification delivery remain untested. The [demo guide](../docs/DEMO.md) gives commands to generate a fresh set of reports under the ignored runs directory.
