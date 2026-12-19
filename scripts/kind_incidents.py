@@ -105,6 +105,38 @@ def stable(state):
     )
 
 
+def isolate_capacity():
+    # A fresh container can briefly exceed the load test's small CPU target. An HPA
+    # scale-in may then remove the very pod whose restart we need to verify.
+    guard()
+    expected = {
+        "/spec/scaleTargetRef": {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "clouddeploy",
+        },
+        "/spec/minReplicas": 2,
+        "/spec/maxReplicas": 4,
+        "/status/currentReplicas": 2,
+        "/status/desiredReplicas": 2,
+    }
+    patch = [{"op": "test", "path": key, "value": value} for key, value in expected.items()]
+    patch.append({"op": "replace", "path": "/spec/maxReplicas", "value": 2})
+    updated = json.loads(
+        read(
+            *K, "patch", "hpa", "clouddeploy", "--type=json", "-p", json.dumps(patch), "-o", "json"
+        )
+    )
+    spec = updated["spec"]
+    require(spec["minReplicas"] == spec["maxReplicas"] == 2, "Unable to isolate incident capacity")
+    print("Held the CI autoscaler at its two-replica baseline after the load test", flush=True)
+    return {
+        "prior_max": expected["/spec/maxReplicas"],
+        "min": spec["minReplicas"],
+        "max": spec["maxReplicas"],
+    }
+
+
 def install_rules(process, loss):
     require(
         process != loss and all(POD.fullmatch(p) for p in (process, loss)), "Invalid drill targets"
@@ -275,30 +307,31 @@ def exercise(incident, prom, am, sha, journal):
             print(row, flush=True)
         timeline.append(row)
         require(row["ready"] >= 1, "Lost all ready API replicas")
-        if healthy and recovered(alert, target, before, state):
-            if "recovered_s" not in incident:
-                incident.update(recovered_s=row["elapsed_s"], after=state)
-                print("Observed automatic recovery", row, flush=True)
-            if (
-                row["prometheus"] == "inactive"
-                and not row["alertmanager"]
-                and any(t["prometheus"] == "firing" for t in timeline)
-            ):
+        restored_now = healthy and recovered(alert, target, before, state)
+        if restored_now and "recovered_s" not in incident:
+            incident.update(recovered_s=row["elapsed_s"], after=state)
+            print("Observed automatic recovery", row, flush=True)
+        if (
+            row["prometheus"] == "inactive"
+            and not row["alertmanager"]
+            and any(t["prometheus"] == "firing" for t in timeline)
+        ):
+            if not receipt_pair(incident):
                 incident["deliveries"] = [
                     e for e in deliveries() if e["alert"] == alert and e["pod"] == target
                 ]
-                pair = receipt_pair(incident)
-                if pair:
-                    incident["deliveries"] = pair
-                    restored = checkpoint(sha)
-                    require(restored["journal"] == journal, "Release journal changed")
-                    incident["verified"] = {
-                        "healthz": restored["healthz"],
-                        "readyz": restored["readyz"],
-                        "journal_unchanged": True,
-                    }
-                    incident["passed"] = True
-                    return
+            pair = receipt_pair(incident)
+            if pair and restored_now:
+                incident["deliveries"] = pair
+                restored = checkpoint(sha)
+                require(restored["journal"] == journal, "Release journal changed")
+                incident["verified"] = {
+                    "healthz": restored["healthz"],
+                    "readyz": restored["readyz"],
+                    "journal_unchanged": True,
+                }
+                incident["passed"] = True
+                return
         time.sleep(1.5)
     raise TimeoutError(f"{alert} lacked verified recovery, firing or matching resolution")
 
@@ -312,6 +345,7 @@ def main():
     try:
         baseline = inventory(sha)
         require(stable(baseline), "Two healthy API replicas required")
+        report["incident_hpa"] = isolate_capacity()
         process, loss = sorted(baseline["pods"])
         journal = checkpoint(sha)["journal"]
         require(journal, "Expected existing release records")

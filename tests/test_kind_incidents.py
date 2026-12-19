@@ -1,5 +1,6 @@
 """Incident checks must distinguish Kubernetes recovery from unrelated activity."""
 
+import json
 import subprocess
 from copy import deepcopy
 from unittest.mock import Mock
@@ -88,6 +89,27 @@ def test_refuse_if_pod_already_changed(monkeypatch):
     with pytest.raises(RuntimeError, match="identities"):
         drills.inject({"alert": drills.RESTART, "target": "a", "before": state()}, "sha")
     run.assert_not_called()
+
+
+def test_only_cap_the_disposable_hpa_after_scale_in(monkeypatch):
+    guard = Mock()
+    read = Mock(return_value='{"spec":{"minReplicas":2,"maxReplicas":2}}')
+    monkeypatch.setattr(drills, "guard", guard)
+    monkeypatch.setattr(drills, "read", read)
+    assert drills.isolate_capacity() == {"prior_max": 4, "min": 2, "max": 2}
+    guard.assert_called_once()
+    args = read.call_args.args
+    assert args[: len(drills.K) + 4] == (*drills.K, "patch", "hpa", "clouddeploy", "--type=json")
+    patch = json.loads(args[args.index("-p") + 1])
+    assert all(op["op"] == "test" for op in patch[:-1])
+    conditions = {op["path"]: op["value"] for op in patch[:-1]}
+    assert conditions["/spec/scaleTargetRef"]["name"] == "clouddeploy"
+    assert conditions["/status/currentReplicas"] == conditions["/status/desiredReplicas"] == 2
+    assert conditions["/spec/minReplicas"] == 2 and conditions["/spec/maxReplicas"] == 4
+    assert patch[-1] == {"op": "replace", "path": "/spec/maxReplicas", "value": 2}
+    read.return_value = '{"spec":{"minReplicas":2,"maxReplicas":4}}'
+    with pytest.raises(RuntimeError, match="isolate"):
+        drills.isolate_capacity()
 
 
 def test_install_scoped_rules(monkeypatch):

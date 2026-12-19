@@ -89,6 +89,11 @@ def save(report):
         "Times start at the fault request. Recovery is the first observation of the expected container or pod identity, two available replicas and a successful Service check. The CI alert rules use a 60-second lookback. A notification can arrive after recovery.",
         "",
     ]
+    if hpa := report.get("incident_hpa"):
+        lines += [
+            f"After the scaling test returned to {hpa['min']} replicas, the job capped the temporary HPA at {hpa['max']} (previously {hpa['prior_max']}). This isolates automatic repair from scaling decisions.",
+            "",
+        ]
     (OUTPUT / "incidents.json").write_text(json.dumps(report, indent=2) + "\n")
     fields = [
         "alert",
