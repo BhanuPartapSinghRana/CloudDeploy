@@ -93,23 +93,41 @@ def test_refuse_if_pod_already_changed(monkeypatch):
 
 def test_only_cap_the_disposable_hpa_after_scale_in(monkeypatch):
     guard = Mock()
-    read = Mock(return_value='{"spec":{"minReplicas":2,"maxReplicas":2}}')
+    lag = '{"status":{"currentReplicas":3,"desiredReplicas":2}}'
+    stable = '{"status":{"currentReplicas":2,"desiredReplicas":2}}'
+    read = Mock(side_effect=[lag, stable, '{"spec":{"minReplicas":2,"maxReplicas":2}}'])
+    sleep = Mock()
+    monkeypatch.setattr(drills.time, "sleep", sleep)
     monkeypatch.setattr(drills, "guard", guard)
     monkeypatch.setattr(drills, "read", read)
     assert drills.isolate_capacity() == {"prior_max": 4, "min": 2, "max": 2}
     guard.assert_called_once()
+    sleep.assert_called_once_with(3)
+    assert [c.args[len(drills.K)] for c in read.call_args_list] == ["get", "get", "patch"]
     args = read.call_args.args
     assert args[: len(drills.K) + 4] == (*drills.K, "patch", "hpa", "clouddeploy", "--type=json")
     patch = json.loads(args[args.index("-p") + 1])
     assert all(op["op"] == "test" for op in patch[:-1])
     conditions = {op["path"]: op["value"] for op in patch[:-1]}
-    assert conditions["/spec/scaleTargetRef"]["name"] == "clouddeploy"
+    assert conditions["/spec/scaleTargetRef/name"] == "clouddeploy"
+    assert conditions["/spec/scaleTargetRef/kind"] == "Deployment"
     assert conditions["/status/currentReplicas"] == conditions["/status/desiredReplicas"] == 2
     assert conditions["/spec/minReplicas"] == 2 and conditions["/spec/maxReplicas"] == 4
     assert patch[-1] == {"op": "replace", "path": "/spec/maxReplicas", "value": 2}
-    read.return_value = '{"spec":{"minReplicas":2,"maxReplicas":4}}'
+    read.side_effect = [stable, '{"spec":{"minReplicas":2,"maxReplicas":4}}']
     with pytest.raises(RuntimeError, match="isolate"):
         drills.isolate_capacity()
+
+
+def test_never_patch_an_unsettled_hpa(monkeypatch):
+    read = Mock(return_value='{"status":{"currentReplicas":2,"desiredReplicas":4}}')
+    monkeypatch.setattr(drills, "guard", lambda: None)
+    monkeypatch.setattr(drills, "read", read)
+    monkeypatch.setattr(drills.time, "monotonic", Mock(side_effect=[0, 1, 61]))
+    monkeypatch.setattr(drills.time, "sleep", Mock())
+    with pytest.raises(TimeoutError, match="HPA"):
+        drills.isolate_capacity()
+    read.assert_called_once_with(*drills.K, "get", "hpa", "clouddeploy", "-o", "json")
 
 
 def test_install_scoped_rules(monkeypatch):

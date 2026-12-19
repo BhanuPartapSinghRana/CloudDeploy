@@ -109,12 +109,23 @@ def isolate_capacity():
     # A fresh container can briefly exceed the load test's small CPU target. An HPA
     # scale-in may then remove the very pod whose restart we need to verify.
     guard()
+    # The HPA can report the count from its previous reconciliation even when
+    # the Deployment and pods are already back at the baseline.
+    deadline = time.monotonic() + 60
+    while time.monotonic() < deadline:
+        hpa = json.loads(read(*K, "get", "hpa", "clouddeploy", "-o", "json"))
+        status = hpa.get("status", {})
+        current, desired = status.get("currentReplicas"), status.get("desiredReplicas")
+        if current == desired == 2:
+            break
+        print("Waiting for HPA status to settle", current, desired, flush=True)
+        time.sleep(3)
+    else:
+        raise TimeoutError("HPA did not confirm two current and desired replicas")
     expected = {
-        "/spec/scaleTargetRef": {
-            "apiVersion": "apps/v1",
-            "kind": "Deployment",
-            "name": "clouddeploy",
-        },
+        "/spec/scaleTargetRef/apiVersion": "apps/v1",
+        "/spec/scaleTargetRef/kind": "Deployment",
+        "/spec/scaleTargetRef/name": "clouddeploy",
         "/spec/minReplicas": 2,
         "/spec/maxReplicas": 4,
         "/status/currentReplicas": 2,
@@ -345,7 +356,6 @@ def main():
     try:
         baseline = inventory(sha)
         require(stable(baseline), "Two healthy API replicas required")
-        report["incident_hpa"] = isolate_capacity()
         process, loss = sorted(baseline["pods"])
         journal = checkpoint(sha)["journal"]
         require(journal, "Expected existing release records")
@@ -355,6 +365,7 @@ def main():
             forward(NAMESPACE, "svc/observability-kube-prometh-alertmanager", 9093) as am,
         ):
             report["queries"] = wait_for_rules(prom, process, loss)
+            report["incident_hpa"] = isolate_capacity()
             for alert, target in [(RESTART, process), (LOSS, loss)]:
                 incident = {
                     "alert": alert,
